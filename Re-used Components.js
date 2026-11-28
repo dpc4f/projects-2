@@ -612,7 +612,9 @@ class DateValues {
      * standardElteDate <-- được gọi là ngày nhì
      * 
      * 
-     * input param will use the format, "Magha 14 current_year+6"
+     * input param will use the format, "Magha 10 current_year+6"
+     * 
+     * 
      */ // --> done in converting Elte values to Gregorian values
 
     fromElteDate(standardElteDate) { 
