@@ -975,10 +975,9 @@ class DateValues {
          * 
          */ // --> done
  
-        let bSuccess = false; // this variable is to denote that the acquire of date-time values has been finished
+        // let bSuccess = false; // this variable is to denote that the acquire of date-time values has been finished
 
         try {
-
             const response = await fetch('http://localhost:8080/api/TimeRequester');
             if (!response.ok) {
                 throw new Error(`HTTP Error: ${response.status}`);
@@ -991,13 +990,14 @@ class DateValues {
                 const [day, month, year] = ngayThang.split("/"); // Fixing a "DD/MM/YYYY" format
 
                 strDate = year + "-" + month + "-" + day;
-                bSuccess = true;
+                // bSuccess = true;
                 
                 console.log("[timeTheDay] Response from DLL: " + strJsonThoiGian);
             }
 
             await doWaiting();
 
+            this.#hereDigiYear = null;
             if (strDate) { // bSuccess == true
                 this.Heredate = new Date(strDate);
                 this.#hdyIdx = this.Heredate.getDay();
@@ -1016,7 +1016,6 @@ class DateValues {
 
                 return;
             }
-
         } catch (error) {
 
             // This catches the "Failed to fetch" error gracefully
@@ -1026,7 +1025,7 @@ class DateValues {
         } finally {
             console.log("[timeTheDay] Finally block executed!");
 
-            if (!this.#hereDigiYear || bSuccess == false) {
+            if (!this.#hereDigiYear) {
                 this.useDefaultValues();
 
                 if (bUpdateGUI == true && this.callbackUpdateGUI) {
