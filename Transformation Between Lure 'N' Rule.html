@@ -341,7 +341,12 @@
         function changeGradient() {
             const ele = document.getElementsByClassName('change-grad');
             let degree = playTheDice(360);
-            document.body.style.background = `linear-gradient(${ degree }deg, #00f2af, #00d5ac, #00f5aa)`;
+            document.body.style.background = // `linear-gradient(${ degree }deg, #00f2af, #00d5ac, #00f5aa)`;
+
+                `radial-gradient(circle at top left, #ff0000 0%, transparent 35%),
+                radial-gradient(circle at bottom right, #15ff00 0%, transparent 85%),
+                linear-gradient(${ degree }deg, #e5ff00, #03f1f1, #00f5ac);`  
+             
             // `linear-gradient(${ degree }deg, #00f5af, #00f5ac, #00f5aa)`;
             
             // let i = 0;
