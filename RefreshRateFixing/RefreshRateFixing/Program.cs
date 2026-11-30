@@ -17,6 +17,7 @@ namespace RefreshRateFixing
         /// if the rate is different than 50Hz; set it back to 50Hz
         /// 
         /// 
+        /// we're heading to AI-axis
         /// 
         /// </summary>
         static void Main()
