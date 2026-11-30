@@ -312,6 +312,7 @@
             let dao = ++nCount % 2 == 0 ? 'yao' : 'yao-1';
             let luuphi = nCount % 2 == 0 ? 'lufi' : 'lufi-1';
             let thoa = 'thoa';
+            let djao = 'yao';
             let ret;
 
             switch (order) {    
@@ -328,7 +329,7 @@
                         // ["Anna Giang", "yao"], 
                         ["Vương Phi", dao], 
                         ["Hoàng Hậu", luuphi], 
-                        ["", "blank"]];
+                        ["các DP", djao]];
                     break;
            
                 case 1:
@@ -471,12 +472,12 @@
                 tr.innerHTML = createQueenCell(order[0][0], order[0][1]) +
                     createQueenCell(order[1][0], order[1][1]) +
                     createQueenCell(order[2][0], order[2][1]) +
-                    createQueenCell(order[3][0], order[3][1], false);
+                    createQueenCell(order[3][0], order[3][1]);
             } else {
                 tr.innerHTML = createQueenCell(order[0][0], order[0][1]) +
                     createQueenCell(order[2][0], order[2][1]) +
                     createQueenCell(order[1][0], order[1][1]) +
-                    createQueenCell(order[3][0], order[3][1], false);
+                    createQueenCell(order[3][0], order[3][1]);
             }
             
             queenBody.appendChild(tr);
