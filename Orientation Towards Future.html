@@ -111,6 +111,15 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
+        function playTheDice(modulo) {
+            let now = new Date();
+            let mSec = now.getMilliseconds();
+            
+            return (mSec * 4 )  % modulo;
+        }
+
+        const random = () => placeTheDice(100) / 100;
+
         /***
          *   Khoa Học Kỹ Thuật (sCienCe)    - shade of Crystal Clear 
          *   Công Nghệ                      - Cyan --> Gray; due to changing canvas background colour
@@ -138,11 +147,11 @@
                 this.x = x;
                 this.y = y;
                 this.color = color;
-                this.size = Math.random() * 3 + 6;
-                this.speedX = (Math.random() - 0.5) * 1.75;
-                this.speedY = (Math.random() - 0.5) * 1.45;
+                this.size = random() * 3 + 6;
+                this.speedX = random() - 0.5 * 1.75;
+                this.speedY = random() - 0.5 * 1.45;
                 this.alpha = 1.1;
-                this.decay = Math.random() * 0.015 + 0.005;
+                this.decay = random() * 0.015 + 0.005;
             }
 
             update() {
@@ -218,7 +227,7 @@
 
             // 1. Emit Particles from vertices
             vertices.forEach(v => {
-                if (Math.random() < 0.5) {
+                if ((playTheDice(100) / 100) < 0.5) {
                     particles.push(new Particle(v.x, v.y, v.color));
                 }
             });
