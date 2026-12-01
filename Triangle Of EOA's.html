@@ -154,10 +154,11 @@
             targetRotationSpeed = 0.025; // Return to slow spin
         });
 
+        const alpha = (0.6778 + 0.15) / 2;
         // Main Animation Loop
         function animate() {
             // Clear screen with a slight trail effect for smoothness
-            ctx.fillStyle = 'rgba(223, 234, 245, .6778)';
+            ctx.fillStyle = 'rgba(253, 250, 240, .98)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             console.log("105/2 == " + (105 / 2).toString());
 
@@ -213,7 +214,7 @@
             });
 
             // 3. Draw outer elegant white stroke line
-            ctx.strokeStyle = 'rgba(253, 234, 245, 0.15)';
+            ctx.strokeStyle = `rgba(253, 234, 245, ${ alpha })`;
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(vertices[0].x, vertices[0].y);
