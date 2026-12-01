@@ -7,9 +7,20 @@ using System.Linq;
 using System.ServiceProcess;
 using System.Text;
 using System.Threading.Tasks;
+using System;
+using System.Collections;
+using System.ComponentModel;
+using System.Configuration.Install;
+using System.ServiceProcess;
 
 namespace RefreshRateFixing
 {
+
+
+
+
+ 
+
     public partial class Service1 : ServiceBase
     {
         public Service1()
@@ -23,6 +34,35 @@ namespace RefreshRateFixing
 
         protected override void OnStop()
         {
+        }
+    }
+}
+
+namespace RefreshRateFixing // Note to change to your project's namespace
+{
+    [RunInstaller(true)]
+    public class ProjectInstaller : Installer
+    {
+        private ServiceProcessInstaller processInstaller;
+        private ServiceInstaller serviceInstaller;
+
+        public ProjectInstaller()
+        {
+            // 1. Instantiate the process installer (shared by all services)
+            processInstaller = new ServiceProcessInstaller();
+            // Set the account under which the service runs, LocalSystem is the most common
+            processInstaller.Account = ServiceAccount.LocalSystem;
+
+            // 2. Instantiate the service installer (specific to the current service)
+            serviceInstaller = new ServiceInstaller();
+            // The following ServiceName must match the ServiceName property in your service code exactly
+            serviceInstaller.ServiceName = "Refresh Rate Fix-ing";
+            serviceInstaller.DisplayName = "Fix Of Monitor-R-Rate";
+            serviceInstaller.StartType = ServiceStartMode.Automatic; // Or Automatic
+
+            // 3. Add them to the installer collection
+            Installers.Add(processInstaller);
+            Installers.Add(serviceInstaller);
         }
     }
 }

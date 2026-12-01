@@ -4,6 +4,9 @@ using System.Linq;
 using System.ServiceProcess;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel;
+using System.Configuration.Install;
+using System.ServiceProcess;
 
 namespace RefreshRateFixing
 {
@@ -30,4 +33,7 @@ namespace RefreshRateFixing
             ServiceBase.Run(ServicesToRun);
         }
     }
+
+
+
 }

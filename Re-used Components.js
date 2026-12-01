@@ -637,9 +637,9 @@ class DateValues {
         this.#setDigiYear = y;
         this.#smtIdx = m;
         this.#sdtIdx = d;
+        this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay(); // index of the day in its week; 0..6
+        this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, this.#smtIdx, this.#sdtIdx, this.#sdyIdx);
         this.useSetValues();
-
-        
 
         if (this.callbackUpdateGUI) {
             this.callbackUpdateGUI(this, false); // to render the calendar when the day's values change
@@ -1254,9 +1254,7 @@ class DateValues {
         this.#digitalYear = this.#setDigiYear;
         this.#mtIdx = this.#smtIdx;
         this.#dtIdx = this.#sdtIdx;
-        this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay(); // index of the day in its week; 0..6
         this.#dyIdx = this.#sdyIdx;
-        this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, this.#smtIdx, this.#sdtIdx, this.#sdyIdx);
         this.#wkNo = this.#swkNo;
     }
 
