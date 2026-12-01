@@ -533,7 +533,8 @@ class DateValues {
 
             this.#setDigiYear = yr; // yr > -1
             this.#smtIdx = mt;
-            this.#sdtIdx = dt;                
+            this.#sdtIdx = dt;
+
             // DateValues.#LeapYear = DateValues.isLeapYear(this.#setDigiYear); // [; nr] why is this variable a static variable .? <-- done
             this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
                             this.#smtIdx, this.#sdtIdx, this.#sdyIdx); // <-- modify OR code a new function 
@@ -636,9 +637,9 @@ class DateValues {
         this.#setDigiYear = y;
         this.#smtIdx = m;
         this.#sdtIdx = d;
-        this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, this.#smtIdx, this.#sdtIdx, this.#sdyIdx);
-
         this.useSetValues();
+
+        
 
         if (this.callbackUpdateGUI) {
             this.callbackUpdateGUI(this, false); // to render the calendar when the day's values change
@@ -959,6 +960,12 @@ class DateValues {
     set CallBackUpdateGUI(f) {
         this.callbackUpdateGUI = f;
     }
+
+    static createDateStrFromGregorian(strYear, strMonth, strDay) {
+        let strDate = strYear + "-" + strMonth + "-" + strDay;
+        
+        return strDate;
+    }
     
 
     /***
@@ -989,8 +996,7 @@ class DateValues {
                 const [ngayThang, ,] = strJsonThoiGian.split(" ");
                 const [day, month, year] = ngayThang.split("/"); // Fixing a "DD/MM/YYYY" format
 
-                strDate = year + "-" + month + "-" + day;
-                // bSuccess = true;
+                strDate = DateValues.createDateStrFromGregorian(year, month, day);
                 
                 console.log("[timeTheDay] Response from DLL: " + strJsonThoiGian);
             }
@@ -1248,7 +1254,9 @@ class DateValues {
         this.#digitalYear = this.#setDigiYear;
         this.#mtIdx = this.#smtIdx;
         this.#dtIdx = this.#sdtIdx;
-        this.#dyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay(); // index of the day in its week; 0..6
+        this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay(); // index of the day in its week; 0..6
+        this.#dyIdx = this.#sdyIdx;
+        this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, this.#smtIdx, this.#sdtIdx, this.#sdyIdx);
         this.#wkNo = this.#swkNo;
     }
 
