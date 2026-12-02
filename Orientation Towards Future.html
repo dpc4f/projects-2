@@ -190,6 +190,7 @@
             targetRotationSpeed = 0.01055; // Return to slow spin
         });
 
+        const alpha = (0.6778 + 0.15) / 2;
         // Main Animation Loop
         function animate() {
             const NUM_VERTEX = 4;
@@ -227,9 +228,8 @@
 
             // 1. Emit Particles from vertices
             vertices.forEach(v => {
-                if ((playTheDice(100) / 100) < 0.5) {
+                if (Math.random() < 0.4)
                     particles.push(new Particle(v.x, v.y, v.color));
-                }
             });
 
             // Update and draw particles
@@ -262,7 +262,7 @@
             });
 
             // 3. Draw outer elegant white stroke line
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+            ctx.strokeStyle = `rgba(253, 234, 245, ${ alpha })`;
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(vertices[0].x, vertices[0].y);
@@ -283,6 +283,12 @@
                 ctx.arc(v.x, v.y, 16, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
+
+                // Core inner white dot
+                // ctx.fillStyle = '#ffffff';
+                // ctx.beginPath();
+                // ctx.arc(v.x, v.y, 2, 0, Math.PI * 2);
+                // ctx.fill();
 
                 // Label Typography
                 ctx.fillStyle = '#ffffff';
@@ -305,8 +311,9 @@
 
             requestAnimationFrame(animate);
         }
-        
-        animate(); // Kick off the loop
+
+        // Kick off the loop
+        animate();
     </script>
     
     <script src='Re-used Components.js'></script>
