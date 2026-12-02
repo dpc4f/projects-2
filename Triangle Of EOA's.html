@@ -87,7 +87,7 @@
         }
 
         const random = () => playTheDice(100) / 100;
-        
+
         const canvas = document.getElementById('diyCanvas');
         const ctx = canvas.getContext('2d');
 
@@ -170,10 +170,9 @@
             // Clear screen with a slight trail effect for smoothness
             ctx.fillStyle = 'rgba(253, 250, 240, .98)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            console.log("105/2 == " + (105 / 2).toString());
 
             // Interpolate rotation speed smoothly
-            currentRotationSpeed += (targetRotationSpeed - currentRotationSpeed) * 0.05;
+            currentRotationSpeed += (targetRotationSpeed - currentRotationSpeed) * 0.15;
             if (!isDragging) {
                 angle -= currentRotationSpeed;
             }
