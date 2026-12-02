@@ -1044,18 +1044,17 @@ class DateValues {
 
     getDuration4SwitchingDateForms() {
         // divide to have time slots equally
-        return Math.floor(DateValues.Constants.ONE_DAY_IN_HOURS 
-            * TimeValues.Constants.WAN_HOUR_IN_MILLISECONDS 
-            / Iteration.DATE_FORMAT_STRINGS.length);
+        
+        return Math.floor(DateValues.Constants.ONE_DAY_IN_HOURS*TimeValues.Constants.WAN_HOUR_IN_MILLISECONDS/Iteration.DATE_FORMAT_STRINGS.length);
     } // <-- a red leopard function
 
-    getTimeStamp() {
-        let hh = this.#timeVal.Hour;
-        let mm = this.#timeVal.Minute;
-        let ss = this.#timeVal.Second;
+    // getTimeStamp() {
+    //     let hh = this.#timeVal.Hour;
+    //     let mm = this.#timeVal.Minute;
+    //     let ss = this.#timeVal.Second;
 
-        return '[' + hh + ':' + mm + ':' + ss + ']\t';
-    }
+    //     return '[' + hh + ':' + mm + ':' + ss + ']\t';
+    // }
 
     get DigitalYear() {
         return this.#digitalYear;
