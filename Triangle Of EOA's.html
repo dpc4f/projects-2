@@ -109,7 +109,7 @@
 
         // Animation and interaction state
         let angle = 0;
-        let targetRotationSpeed = 0.015;
+        let targetRotationSpeed = 2.015;
         let currentRotationSpeed = 0.105;
         let isDragging = false;
         let previousMousePosition = { x: 0, y: 0 };
@@ -172,7 +172,7 @@
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             // Interpolate rotation speed smoothly
-            currentRotationSpeed += (targetRotationSpeed - currentRotationSpeed) * 0.15;
+            currentRotationSpeed += (targetRotationSpeed - currentRotationSpeed) * 1.05;
             if (!isDragging) {
                 angle -= currentRotationSpeed;
             }
