@@ -78,6 +78,16 @@
     </div>
 
     <script>
+
+        function playTheDice(modulo) {
+            let now = new Date();
+            let mSec = now.getMilliseconds();
+            
+            return (mSec * 4 )  % modulo;
+        }
+
+        const random = () => playTheDice(100) / 100;
+        
         const canvas = document.getElementById('diyCanvas');
         const ctx = canvas.getContext('2d');
 
@@ -154,7 +164,7 @@
             targetRotationSpeed = 0.025; // Return to slow spin
         });
 
-        const alpha = (0.6778 + 0.15) / 2;
+        
         // Main Animation Loop
         function animate() {
             // Clear screen with a slight trail effect for smoothness
@@ -181,8 +191,9 @@
 
             // 1. Emit Particles from vertices
             vertices.forEach(v => {
-                if (Math.random() < 0.4)
+                if ((playTheDice(100) / 100) < 0.5) {
                     particles.push(new Particle(v.x, v.y, v.color));
+                }
             });
 
             // Update and draw particles
@@ -214,7 +225,7 @@
             });
 
             // 3. Draw outer elegant white stroke line
-            ctx.strokeStyle = `rgba(253, 234, 245, ${ alpha })`;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(vertices[0].x, vertices[0].y);
@@ -234,12 +245,6 @@
                 ctx.arc(v.x, v.y, 16, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
-
-                // Core inner white dot
-                // ctx.fillStyle = '#ffffff';
-                // ctx.beginPath();
-                // ctx.arc(v.x, v.y, 2, 0, Math.PI * 2);
-                // ctx.fill();
 
                 // Label Typography
                 ctx.fillStyle = '#ffffff';
@@ -262,9 +267,8 @@
 
             requestAnimationFrame(animate);
         }
-
-        // Kick off the loop
-        animate();
+        
+        animate(); // Kick off the loop
     </script>
 
     <script src='Re-used Components.js'></script>
