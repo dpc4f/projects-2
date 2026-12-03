@@ -1969,7 +1969,7 @@ class World {
     static #CULA_SHANGHA_NUMBER = 500;
     static #D0_N0T_USE_NUMBOR = 300;
     static #THẬP_LẼ = 10;
-    static #SHANGHA_NUMBER = 5 * 5 * 5 * World.#THẬP_LẼ; // 5 mũ 3 nhân mười
+    static #SHANGHA_NUMBER = 5 ** 3 * World.#THẬP_LẼ; // 5 mũ 3 nhân 10
 
 
     static getCulaShangha() {
