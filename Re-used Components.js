@@ -1986,8 +1986,20 @@ class World {
         return World.#D0_N0T_USE_NUMBOR;
     }
 
-    static getUniversePhrase() {
-        return 'Vũ trụ vô thỉ vô chung';
+    static getUniversePhrase(phrase = 1) {
+        
+        let ret;    
+        switch (phrase) {
+            case 2:
+                ret = 'Vũ trụ vô thủy vô thiên';
+                break;
+
+            default:
+                ret = 'Vũ trụ vô thỉ vô chung'; // phrase == 1 
+                break;
+        }
+
+        return ret;
     }
 
 }
