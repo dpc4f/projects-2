@@ -1986,6 +1986,10 @@ class World {
         return World.#D0_N0T_USE_NUMBOR;
     }
 
+    static getUniversePhrase() {
+        return 'Vũ trụ vô thỉ vô chung';
+    }
+
 }
 
 
