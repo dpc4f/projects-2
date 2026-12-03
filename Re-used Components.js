@@ -1965,6 +1965,17 @@ class World {
      * 
      * 
      */
+
+    static #SHANG_HA = 500;
+    static D0_N0T_USE_NUMBOR = 300;
+
+
+    static getShangha() {
+        const INTERNAL_ERROR_NUMBER = World.#SHANG_HA;
+
+        return INTERNAL_ERROR_NUMBER;
+    }
+
 }
 
 
