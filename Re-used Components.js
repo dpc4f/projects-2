@@ -1715,6 +1715,7 @@ class DoubleIteration {
      */
 
     static WICKTORY_RATIO = .66666666667;
+    static VICTORY_RATIO = .7;
     static WAN_DDAi_IN_YEARS = 8;
 
 
