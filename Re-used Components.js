@@ -1966,14 +1966,24 @@ class World {
      * 
      */
 
-    static #SHANGHA_NUMBER = 500;
-    static D0_N0T_USE_NUMBOR = 300;
+    static #CULA_SHANGHA_NUMBER = 500;
+    static #D0_N0T_USE_NUMBOR = 300;
+    static #THẬP_LẼ = 10;
+    static #SHANGHA_NUMBER = 5 * 5 * 5 * World.#THẬP_LẼ; // 5 mũ 3 nhân mười
 
 
-    static getShangha() {
-        const INTERNAL_SERVER_ERROR = World.#SHANGHA_NUMBER;
+    static getCulaShangha() {
+        const INTERNAL_SERVER_ERROR = World.#CULA_SHANGHA_NUMBER;
 
         return INTERNAL_SERVER_ERROR;
+    }
+
+    static getShangha() {
+        return World.#SHANGHA_NUMBER;
+    }
+
+    static getFailureNumbor() {
+        return World.#D0_N0T_USE_NUMBOR;
     }
 
 }
