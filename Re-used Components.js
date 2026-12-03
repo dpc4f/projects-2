@@ -499,6 +499,8 @@ class DateValues {
     #cUnit;
     #helpers;
 
+    static ERROR = Number.MIN_SAFE_INTEGER;
+
     constructor(callbackUpdateGUI = null, yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
         if (yr < 0) return; // invalid parameters
@@ -1137,7 +1139,7 @@ class DateValues {
         if (instanceOfDate && instanceOfDate instanceof Date) 
             return instanceOfDate.getFullYear(); // <-- return year number only; not the year in full form 
 
-        return null;
+        return DateValues.ERROR;
     }
 
     getWeekNoWithProvidedParameters(distance, monthIndex, soleDateIndex) {
@@ -1158,9 +1160,9 @@ class DateValues {
         }
 
         /*** monthCount == Month */ 
-        if (distance == Math.abs(dayCount - soleDateIndex))
+        if (distance == Math.abs(dayCount - soleDateIndex)) {
             return weekNo;
-        else {
+        } else {
             while (dayCount <= this.#cUnit.DayCountInElteMonths[monthCount]) { 
                 /*** [; nr] revise to consider the case of leap year */ 
                 // --> done
@@ -1280,8 +1282,8 @@ class DateValues {
         return (dateIndex === this.#hdtIdx && monthIndex === this.#hmtIdx && digiYear === this.#hereDigiYear);
     }
 
-    isSetDay(date, month, year) {
-        return (date === this.#sdtIdx && month === this.#smtIdx && year === this.#setDigiYear);
+    isSetDay(dateIndex, monthIndex, digiYear) {
+        return (dateIndex === this.#sdtIdx && monthIndex === this.#smtIdx && digiYear === this.#setDigiYear);
     }
 }
 
@@ -1291,6 +1293,7 @@ Object.freeze(DateValues.CURRENT_YEAR);
 Object.freeze(DateValues.CURRENT_MONTH);
 Object.freeze(DateValues.CURRENT_DAY);
 Object.freeze(DateValues.USE_HERE_DAY);
+Object.freeze(DateValues.ERROR);
 
 
 DateValues.Constants = class {
@@ -1493,7 +1496,6 @@ class CulaUnit {
     static DIGI_YEAR_OF_FIRST_UNYT = 2024;
 
     static WAN_YEAR_IN_DAYS = 365.25;
-    static ERROR = Number.MIN_SAFE_INTEGER;
 
     static DATE_FORMAT_STRINGS = [
         // **month **{ date in month } year **{ week number } **{{ day in week } **{ shift in day }}
