@@ -50,6 +50,8 @@ class TimeValues {
      * 
      */ // --> done
 
+    static ERROR = 'TIME_ERROR';
+
     #callback = null;
     #h = null;
     #m = null;
@@ -127,30 +129,21 @@ class TimeValues {
         * 
         */ // --> done
         console.log("timeTheRecentMoment gets called");
-        let bSuccess = false;
+        let strJsonThoiGian = TimeValues.ERROR;
         
         try {
 
-            let response = await fetch('http://localhost:8080/api/TimeRequester');
-            
+            let response = await fetch('http://localhost:8080/api/TimeRequester');  
             if (!response.ok) {
                 throw new Error(`HTTP Error: ${response.status}`);
             }
 
-            let strHHMMSS = null;
-            async function doWaiting() {
-                const strJsonThoiGian = await response.json();
-                // const [, gioPhut] = strJsonThoiGian.split(" ");
-                
-                strHHMMSS = strJsonThoiGian.split(" ")[1];
-                console.log("[timeTheRecentMoment] Response from DLL: " + strHHMMSS);
-            }
-
-            await doWaiting();
-
-            const [hh, mm, ss] = strHHMMSS.split(":");
-            bSuccess = TimeValues.isValidGioPhut(hh, mm, ss);
+            const strJsonThoiGian = await response.json();
+            const [, gioPhut] = strJsonThoiGian.split(" ");
             
+            console.log("[timeTheRecentMoment] Response from DLL: " + gioPhut);
+            
+            const [hh, mm, ss] = gioPhut.split(":");    
             this.Hour = parseInt(hh);
             this.Minute = parseInt(mm);
             this.Second = parseInt(ss);
@@ -178,9 +171,9 @@ class TimeValues {
              */ // --> done
 
             // clearTimeout(timeout);
-            console.log("[timeTheRecentMoment] Finally block executed!");
+            console.log("[timeTheRecentMoment] finally block executed!");
 
-            if (bSuccess == false) {
+            if (strJsonThoiGian === TimeValues.ERROR) {
                 this.useDefaultValues();
                 if (bUpdateGUI == true && this.#callback) {
                     this.#callback(this);
@@ -371,6 +364,9 @@ class TimeValues {
     }
 
 }
+
+Object.freeze(TimeValues.ERROR);
+
 
 TimeValues.Constants = class {
 
