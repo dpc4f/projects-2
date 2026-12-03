@@ -138,7 +138,7 @@ class TimeValues {
                 throw new Error(`HTTP Error: ${response.status}`);
             }
 
-            const strJsonThoiGian = await response.json();
+            strJsonThoiGian = await response.json();
             const [, gioPhut] = strJsonThoiGian.split(" ");
             
             console.log("[timeTheRecentMoment] Response from DLL: " + gioPhut);
