@@ -1966,14 +1966,14 @@ class World {
      * 
      */
 
-    static #SHANG_HA = 500;
+    static #SHANGHA_NUMBER = 500;
     static D0_N0T_USE_NUMBOR = 300;
 
 
     static getShangha() {
-        const INTERNAL_ERROR_NUMBER = World.#SHANG_HA;
+        const INTERNAL_SERVER_ERROR = World.#SHANGHA_NUMBER;
 
-        return INTERNAL_ERROR_NUMBER;
+        return INTERNAL_SERVER_ERROR;
     }
 
 }
