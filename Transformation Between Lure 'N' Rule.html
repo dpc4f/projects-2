@@ -368,7 +368,7 @@
             if (idInRecur) clearInterval(idInRecur);
             
             degree = 7; // re-assign the value 4 the completeness purpose
-            idInRecur = setInterval(() => changeGradient, 500);
+            idInRecur = setInterval(() => { changeGradient(); }, 500);
         }
 
         recursive();
