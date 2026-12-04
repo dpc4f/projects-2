@@ -868,7 +868,7 @@ class DateValues {
                 break;
 
             case 9:
-                ret = form == Iteration.FULL_FORM_DATE ? 'DEC' : (form == Iteration.MID_FORM_DATE ? 'DE' : 'D');
+                ret = form == Iteration.FULL_FORM_DATE ? 'DEC' : (form == Iteration.MID_FORM_DATE ? 'Dĉ' : 'D');
                 break;
 
             case 10:
