@@ -359,19 +359,19 @@
             // }
             // d/egree += 10;
              if (degree == 99) {
-                if (idRecur) clearInterval(idRecur);
+                clearInterval(idInRecur);
                 idRecur = setInterval(recursive, 6000); // stay still in 6 seconds
             }
         }
 
         function recursive() {
-            if (idInRecur) clearInterval(idInRecur);
+            clearInterval(idRecur);
             
             degree = 7; // re-assign the value 4 the completeness purpose
-            idInRecur = setInterval(() => { changeGradient(); }, 500);
+            idInRecur = setInterval(() => changeGradient, 500);
         }
 
-        recursive();
+        idRecur = setInterval(() => recursive, 10);
 
     </script>
 
