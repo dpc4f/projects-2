@@ -336,14 +336,19 @@
             return (mSec * 4 )  % modulo;
         }
 
+        setInterval(createParticle, 120);
+
         let degree = 10;
+        let idRecur = null;
+        let idInRecur = null;
+
         function changeGradient() {
             const ele = document.getElementsByClassName('change-grad');
             
             document.body.style.background = // `linear-gradient(${ degree }deg, #00f2af, #00d5ac, #00f5aa)`;
 
                 `radial-gradient(circle at top left, #ff0000 0%, transparent 35%),
-                radial-gradient(circle at bottom right, #15ff00 ${ degree % 100 }%, transparent 75%),
+                radial-gradient(circle at bottom right, #15ff00 ${ ++degree % 100 }%, transparent 75%),
                 linear-gradient(${ degree }deg, #00f2af, #00d5ac, #00f5aa)`;
              
             // `linear-gradient(${ degree }deg, #00f5af, #00f5ac, #00f5aa)`;
@@ -353,29 +358,17 @@
             //     ele[i].style.background = `linear-gradient(${ degree }deg, #00f5af, #00f5ac, #00f5aa)`;
             // }
             // d/egree += 10;
-            if (degree % 100 == 98) { 
-                sleep(10000); // freeze 4, 10 seconds
-            }
-        }
-
-        changeGradient();
-        
-        setInterval(createParticle, 120);
-        
-        let idRecur = null;
-        function recursive() {
-            
-            degree = 7; // re-assign the value 4 the completeness purpose
-            setTimeout(() => {
-                changeGradient();
-                ++degree;
-            }, 500);
-            
-            if (degree == 99) {
+             if (degree == 99) {
                 if (idRecur) clearInterval(idRecur);
                 idRecur = setInterval(recursive, 6000); // stay still in 6 seconds
             }
+        }
 
+        function recursive() {
+            if (idInRecur) clearInterval(idInRecur);
+            
+            degree = 7; // re-assign the value 4 the completeness purpose
+            idInRecur = setInterval(() => changeGradient, 500);
         }
 
     </script>
