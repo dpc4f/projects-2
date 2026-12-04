@@ -77,6 +77,10 @@
         .letter-phi {
             color: red;
         }
+
+        .greek-chars {
+            color: tomato;
+        }
     </style>
 </head>
 
@@ -101,6 +105,21 @@
         Lưu Diệc Phi (Yifei Liu), phi <span class="greek-alphabet letter-phi">Φ</span><br />
         Doyce, { delta; bi } <span class="greek-alphabet">Δ π</span>
     </div>
+    <button onlick="toggleHide()">Unhide Greeks</button>
+    <div id="greeks" hidden class="greek-chars">
+        alpha<br />
+        beta<br />
+        gamma<br />
+        theta<br />
+        delta<br />
+        bi<br />
+        phi<br />
+        omega<br />
+        epsilon<br />
+        muy<br />
+        sigma<br />
+        lambda<br />
+    </div>
 
     <!--
 Source - https://stackoverflow.com/a/23332116
@@ -113,6 +132,14 @@ Retrieved 2026-04-25, License - CC BY-SA 4.0
     <button onclick="clearNote()">Clear</button>
 
     <script>
+
+        let bVisible = false;
+        function toggleHide(bVisible = true) {
+            const ele = document.getElementById('greeks');
+            ele.hidden = bVisible;
+            bVisible = !bVisible;
+        }
+
         function loadChessStatus() {
             const $output = document.getElementById('Note-1');
 
