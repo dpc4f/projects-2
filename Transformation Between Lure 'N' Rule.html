@@ -360,7 +360,9 @@
             // d/egree += 10;
              if (degree == 99) {
                 clearInterval(idInRecur);
-                idRecur = setInterval(recursive, 6000); // stay still in 6 seconds
+                idRecur = setInterval(() => { 
+                    recursive(); 
+                }, 6000); // stay still in 6 seconds
             }
         }
 
@@ -368,11 +370,15 @@
             clearInterval(idRecur);
             
             degree = 7; // re-assign the value 4 the completeness purpose
-            idInRecur = setInterval(() => changeGradient, 500);
+            idInRecur = setInterval(() => { 
+                changeGradient(); 
+            }, 500);
         }
 
-        idRecur = setInterval(() => recursive, 10);
-
+        idRecur = setInterval(() => { 
+            recursive();
+        }, 10);
+        
     </script>
 
     <script src='Re-used Components.js'></script>
