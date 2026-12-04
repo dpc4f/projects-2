@@ -37,7 +37,7 @@ const STR_LEN_ZERO = '';
  */
 
 
-const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms)); // <-- [; nr] double check this function
 let bFullScreen = true;
 
 
