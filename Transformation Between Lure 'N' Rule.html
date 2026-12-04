@@ -326,9 +326,7 @@
             p.style.animationDuration = (Math.random() * 410 + 132) + "s";
             document.body.appendChild(p);
             
-            setTimeout(() => {
-                p.remove();
-            }, 197000);
+            setTimeout(() => p.remove(), 197000);
         }
 
         function playTheDice(modulo) {
@@ -345,7 +343,7 @@
             document.body.style.background = // `linear-gradient(${ degree }deg, #00f2af, #00d5ac, #00f5aa)`;
 
                 `radial-gradient(circle at top left, #ff0000 0%, transparent 35%),
-                radial-gradient(circle at bottom right, #15ff00 ${ ++degree % 100 }%, transparent ${ ++degree % 100 }%),
+                radial-gradient(circle at bottom right, #15ff00 ${ ++degree % 100 }%, transparent 75%),
                 linear-gradient(${ degree }deg, #00f2af, #00d5ac, #00f5aa)`;
              
             // `linear-gradient(${ degree }deg, #00f5af, #00f5ac, #00f5aa)`;
@@ -355,6 +353,9 @@
             //     ele[i].style.background = `linear-gradient(${ degree }deg, #00f5af, #00f5ac, #00f5aa)`;
             // }
             // d/egree += 10;
+            if (degree % 100 == 98) { 
+                sleep(2000);
+            }
         }
 
         changeGradient();
