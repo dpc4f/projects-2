@@ -1535,7 +1535,7 @@ class CulaUnit {
          * 
          */
 
-        if (!dateVal) return STR_LEN_ZERO;
+        if (dateVal instanceof DateValues == false) return STR_LEN_ZERO;
         
         let bMonth = CulaUnit.DATE_FORMAT_STRINGS[index][0]; 
         let bDateInMonth = CulaUnit.DATE_FORMAT_STRINGS[index][1]; 
