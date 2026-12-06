@@ -1375,7 +1375,7 @@ DateValues.Constants = class {
                     ret = 'i-' + (DateValues.Constants.CURRENT_YEAR - digiYear).toString();
             } else {
                 if (digiYear > DateValues.Constants.CURRENT_YEAR)
-                    ret = '-' + (digiYear - DateValues.Constants.CURRENT_YEAR).toString();
+                    ret = '+' + (digiYear - DateValues.Constants.CURRENT_YEAR).toString();
                 else
                     ret = '-' + (DateValues.Constants.CURRENT_YEAR - digiYear).toString();
             }
