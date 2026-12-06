@@ -880,24 +880,36 @@
                  * 
                  * 
                  * */
-                function isAllowedLetter(ch, nx = '') {
-                    let ret = 0;
+                function isAllowedLetter(ch, nextCh = '') {
+                    const VAL_NORMAL_CHARACTER = 2;
+                    const VAL_ERROR = -1;
+                    const VAL_NEW_ANIMAL = 3;
+                    const VAL_DIGIT = 1;
+                    const VAL_ACCEPTABLE = 4;
+                    const VAL_SPACE = 0;
+
+                    let ret = VAL_SPACE;
 
                     if (ch == "'") {
-                        ret = 2;
+                        ret = VAL_NORMAL_CHARACTER;
                     } else if (ch == '~') { 
-                        ret = -1;
+                        ret = VAL_ERROR;
                     } else if (ch >= 'A' && ch <= 'Z') {
-                        if ((nx >= 'A' && nx <= 'Z') || ('a' <= nx && nx <= 'z') || nx == '@' || nx == ')' || nx == '(') 
-                            ret = 2;
-                        else 
-                            ret = 3;
+                        if (('A' <= nextCh && nextCh <= 'Z')
+                                || ('a' <= nextCh && nextCh <= 'z')
+                                || nextCh == ')'
+                                || nextCh == '('
+                                || nextCh == '@') {
+                            ret = VAL_NORMAL_CHARACTER;
+                        } else { 
+                            ret = VAL_NEW_ANIMAL;
+                        }
                     } else if ('0' <= ch && ch <= '9') { 
-                        ret = 1;
+                        ret = VAL_DIGIT;
                     } else if ('a' <= ch && ch <= 'z') {
-                        ret = 2;
+                        ret = VAL_NORMAL_CHARACTER;
                     } else if (ch == '-' || ch == ',' || ch == '(' || ch == ')' || ch == '>' || ch == '=') {
-                        ret = 4;
+                        ret = VAL_ACCEPTABLE;
                     }
 
                     return ret;
@@ -914,23 +926,23 @@
                         bAllowed = isAllowedLetter(chunk[i], i < chunk.length - 1 
                                                                 ? chunk[i + 1] : '@');
 
-                        if (bAllowed == -1) break;
-                        if (bAllowed == 0) continue;
-                        if (bAllowed == 3 && bNew) {
+                        if (bAllowed == VAL_ERROR) break;
+                        if (bAllowed == VAL_SPACE) continue;
+                        if (bAllowed == VAL_NEW_ANIMAL && bNew) {
                             anima += ', ' + chunk[i];
                         } else { 
                             anima += chunk[i];
                         }
 
-                        bNew = (bAllowed == 3);
+                        bNew = (bAllowed == VAL_NEW_ANIMAL);
                     }
 
                     if (anima.length > 1) {
                         let tmp = '', j = 0;
-                        for (; j < anima.length-1; ++j) {
-                            if (anima[j] == '-' && anima[j+1] == '-') tmp += ' ';
+                        for (; j < anima.length - 1; ++j) {
+                            if (anima[j] == '-' && anima[j + 1] == '-') tmp += ' ';
                             tmp += anima[j];
-                            if (j > 1 && anima[j-1] == '-' && anima[j] == '>') tmp += ' ';
+                            if (j > 1 && anima[j - 1] == '-' && anima[j] == '>') tmp += ' ';
                         }
                         anima = tmp + anima[j];
                     }
