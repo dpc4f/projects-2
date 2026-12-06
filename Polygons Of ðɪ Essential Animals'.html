@@ -880,14 +880,15 @@
                  * 
                  * 
                  * */
-                function isAllowedLetter(ch, nextCh = '') {
-                    const VAL_NORMAL_CHARACTER = 2;
-                    const VAL_ERROR = -1;
-                    const VAL_NEW_ANIMAL = 3;
-                    const VAL_DIGIT = 1;
-                    const VAL_ACCEPTABLE = 4;
-                    const VAL_SPACE = 0;
 
+                const VAL_NORMAL_CHARACTER = 2;
+                const VAL_ERROR = -1;
+                const VAL_NEW_ANIMAL = 3;
+                const VAL_DIGIT = 1;
+                const VAL_ACCEPTABLE = 4;
+                const VAL_SPACE = 0;
+
+                function isAllowedLetter(ch, nextCh = '') {
                     let ret = VAL_SPACE;
 
                     if (ch == "'") {
