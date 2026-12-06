@@ -1369,15 +1369,15 @@ DateValues.Constants = class {
         
         if (digiYear !== DateValues.Constants.CURRENT_YEAR) {
             if (bMonth == false) {
-                if (year > DateValues.Constants.CURRENT_YEAR)
-                    ret = 'i+' + (year - DateValues.Constants.CURRENT_YEAR).toString();
+                if (digiYear > DateValues.Constants.CURRENT_YEAR)
+                    ret = 'i+' + (digiYear - DateValues.Constants.CURRENT_YEAR).toString();
                 else
-                    ret = 'i-' + (DateValues.Constants.CURRENT_YEAR - year).toString();
+                    ret = 'i-' + (DateValues.Constants.CURRENT_YEAR - digiYear).toString();
             } else {
-                if (year > DateValues.Constants.CURRENT_YEAR)
-                    ret = '-' + (year - DateValues.Constants.CURRENT_YEAR).toString();
+                if (digiYear > DateValues.Constants.CURRENT_YEAR)
+                    ret = '-' + (digiYear - DateValues.Constants.CURRENT_YEAR).toString();
                 else
-                    ret = '-' + (DateValues.Constants.CURRENT_YEAR - year).toString();
+                    ret = '-' + (DateValues.Constants.CURRENT_YEAR - digiYear).toString();
             }
         }
 
