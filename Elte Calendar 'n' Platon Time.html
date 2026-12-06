@@ -563,6 +563,12 @@
             dateVal.timeTheDay(true);
         }
 
+        /***
+         * [; nr] fix a bug when Elte latter year is a negative digit
+         * 
+         * 
+         * */
+
         function initializeToDateValues(dateVal) {
             const COMMONLY_USED = 2;
             let dateValCommonlyUsedForm = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, COMMONLY_USED); // first time
