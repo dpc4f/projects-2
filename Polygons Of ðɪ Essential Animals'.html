@@ -800,29 +800,6 @@
 
             return states;
         };
-  
-        function isAllowedLetter(ch, nx = '') {
-            let ret = 0;
-
-            if (ch == "'") 
-                ret = 2;
-            else if (ch == '~') 
-                ret = -1;
-            else if (ch >= 'A' && ch <= 'Z') {
-                if ((nx >= 'A' && nx <= 'Z') || ('a' <= nx && nx <= 'z') || nx == '@' || nx == ')' || nx == '(') 
-                    ret = 2;
-                else 
-                    ret = 3;
-            }
-            else if ('0' <= ch && ch <= '9') 
-                ret = 1;
-            else if ('a' <= ch && ch <= 'z') 
-                ret = 2;
-            else if (ch == '-' || ch == ',' || ch == '(' || ch == ')' || ch == '>' || ch == '=')
-                ret = 4;
-
-            return ret;
-        }
 
         const statesData = parseHTMLData();
         let currentStateIndex = 0;
@@ -895,35 +872,56 @@
                 ctx.fillStyle = '#cbd5e1';
                 ctx.font = 'bold 15px "Segoe UI", sans-serif';
                 ctx.textAlign = 'left';
-                
 
-                const textChunks = this.label.split('; ');
 
                 /***
                  * [; nr] consolidate this code segment
                  * 
                  * 
                  * */
+                function isAllowedLetter(ch, nx = '') {
+                    let ret = 0;
+
+                    if (ch == "'") {
+                        ret = 2;
+                    } else if (ch == '~') { 
+                        ret = -1;
+                    } else if (ch >= 'A' && ch <= 'Z') {
+                        if ((nx >= 'A' && nx <= 'Z') || ('a' <= nx && nx <= 'z') || nx == '@' || nx == ')' || nx == '(') 
+                            ret = 2;
+                        else 
+                            ret = 3;
+                    } else if ('0' <= ch && ch <= '9') { 
+                        ret = 1;
+                    } else if ('a' <= ch && ch <= 'z') {
+                        ret = 2;
+                    } else if (ch == '-' || ch == ',' || ch == '(' || ch == ')' || ch == '>' || ch == '=') {
+                        ret = 4;
+                    }
+
+                    return ret;
+                }
+                
+                const textChunks = this.label.split('; ');
                 textChunks.forEach((chunk, idx) => {
-                    let anima = '', i = 0, isNew = false, isAllowed = 0;
+                    let anima = '', i = 0, bNew = false, bAllowed = 0;
 
                     chunk = isHTML(chunk) 
-                            ? createElementFromHTML(chunk).innerText 
-                            : chunk; // take the string
+                            ? createElementFromHTML(chunk).innerText : chunk; // take the string
 
                     for (; i < chunk.length; ++i) {
-                        isAllowed = isAllowedLetter(chunk[i], i < chunk.length-1 
-                                                                    ? chunk[i+1] 
-                                                                    : '@');
+                        bAllowed = isAllowedLetter(chunk[i], i < chunk.length - 1 
+                                                                ? chunk[i + 1] : '@');
 
-                        if (isAllowed == -1) break;
-                        if (isAllowed == 0) continue;
-                        if (isAllowed == 3 && isNew) {
+                        if (bAllowed == -1) break;
+                        if (bAllowed == 0) continue;
+                        if (bAllowed == 3 && bNew) {
                             anima += ', ' + chunk[i];
                         } else { 
                             anima += chunk[i];
                         }
-                        isNew = (isAllowed == 3);
+
+                        bNew = (bAllowed == 3);
                     }
 
                     if (anima.length > 1) {
