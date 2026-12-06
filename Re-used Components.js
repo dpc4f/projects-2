@@ -935,14 +935,14 @@ class DateValues {
 
     }
 
-    static getElteYearFromDigiYear(digiYear = DateValues.Constants.CURRENT_YEAR, form = Iteration.FULL_FORM_DATE, bMonth = false) {
+    static GetElteYearFromDigiYear(digiYear = DateValues.Constants.CURRENT_YEAR, form = Iteration.FULL_FORM_DATE, bMonth = false) {
         let sign = ''; // digiYear is current_year
         let latterElteYearStr = '';
         
-        if (year > DateValues.Constants.CURRENT_YEAR) {
+        if (digiYear > DateValues.Constants.CURRENT_YEAR) {
             latterElteYearStr = (digiYear - DateValues.Constants.CURRENT_YEAR).toString();
             sign = '+';
-        } else if (year < DateValues.Constants.CURRENT_YEAR) {
+        } else if (digiYear < DateValues.Constants.CURRENT_YEAR) {
             latterElteYearStr = (DateValues.Constants.CURRENT_YEAR - digiYear).toString();
             sign = '-';
         }
@@ -1415,7 +1415,7 @@ DateValues.Helpers = class {
         let elteSoleDate = bSoleDate ? soleDate : '';
         // let elteYear = year == DateValues.Constants.CURRENT_YEAR
         //                 ? 'current_year' : 'current_year+' + (year - DateValues.Constants.CURRENT_YEAR).toString();
-        let elteYear = DateValues.Constants.GetElteYearFromDigiYear(year, Iteration.FULL_FORM_DATE);
+        let elteYear = DateValues.GetElteYearFromDigiYear(year, Iteration.FULL_FORM_DATE);
         let dayIndex = bDayIndex ? DateValues.whichDayIsHereday(day) : '';
         let shift = bShiftInADay ? this.#dateValues.getShiftOfTheday(hr, mi) : '';
         let weekNo = bWeekNo ? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
@@ -1438,7 +1438,7 @@ DateValues.Helpers = class {
         let elteSoleDate = bSoleDate ? soleDate : '';
         // let elteYear = year == DateValues.Constants.CURRENT_YEAR
         //                 ? 'cur_yea' : 'cur_yea+' + (year - DateValues.Constants.CURRENT_YEAR).toString();
-        let elteYear = DateValues.Constants.GetElteYearFromDigiYear(year, Iteration.MID_FORM_DATE);
+        let elteYear = DateValues.GetElteYearFromDigiYear(year, Iteration.MID_FORM_DATE);
         let dayIndex = bDayIndex ? DateValues.whichDayIsHereday(day, Iteration.MID_FORM_DATE) : '';
         let shift = bShiftInADay ? this.#dateValues.getShiftOfTheday(hr, mi, MID_FORM_SHIFT) : '';
         let weekNo = bWeekNo ? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
@@ -1461,7 +1461,7 @@ DateValues.Helpers = class {
         let elteSoleDate = bSoleDate ? soleDate : '';
         // let elteYear = year == DateValues.Constants.CURRENT_YEAR 
         //                 ? 'O' : ((bMonth == false ? 'i+' : '+') + (year - DateValues.Constants.CURRENT_YEAR).toString());
-        let elteYear = DateValues.Constants.GetElteYearFromDigiYear(year, Iteration.SHORT_FORM_DATE, bMonth);
+        let elteYear = DateValues.GetElteYearFromDigiYear(year, Iteration.SHORT_FORM_DATE, bMonth);
         let dayIndex = bDayIndex ? DateValues.whichDayIsHereday(day, Iteration.SHORT_FORM_DATE) : '';
         let shift = bShiftInADay ? this.#dateValues.getShiftOfTheday(hr, mi, SHORT_FORM_SHIFT) : '';
         let weekNo = bWeekNo? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
