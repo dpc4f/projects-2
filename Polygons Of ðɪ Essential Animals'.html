@@ -929,7 +929,7 @@
                 
                 const textChunks = this.label.split('; ');
                 textChunks.forEach((chunk, idx) => {
-                    let anima = '', i = 0, bNew = false, bAllowed = 0;
+                    let anima = '', i = 0, bAllowed = 0;
 
                     chunk = isHTML(chunk) 
                             ? createElementFromHTML(chunk).innerText : chunk; // take the string
@@ -939,7 +939,7 @@
 
                         if (bAllowed == VAL_ERROR) break;
                         if (bAllowed == VAL_SPACE) continue;
-                        if (bAllowed == VAL_NEW_ANIMAL && bNew) {
+                        if (bAllowed == VAL_NEW_ANIMAL && i > 0) {
                             anima += ', ' + chunk[i];
                         } else { 
                             anima += chunk[i];
