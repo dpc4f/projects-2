@@ -907,31 +907,34 @@ class DateValues {
             return;
         }
 
-        let month = date.getMonth();
-        let day = date.getDate();
-        let year = DateValues.getYearNumberOnly(date);
+        let monthIdx = date.getMonth();
+        let soleDate = date.getDate();
+        let digiYear = DateValues.getYearNumberOnly(date);
         
-        let elteYear;
-        let elteDOB;
-        let elteMonth = bFromDavid == false
-            ? DateValues.#getElteMonthThroughElte(DateValues.convertToElteMonthIdx(month)) : DateValues.#getElteMonthThroughElte(month);
+        // let elteYear;
+        // let elteDOB;
+        // let elteMonth = bFromDavid == false
+        //     ? DateValues.#getElteMonthThroughElte(DateValues.convertToElteMonthIdx(month)) : DateValues.#getElteMonthThroughElte(month);
 
         if (bFromDavid == true) {
-            year -= 4;
-        } else if (month < 2) { // month is Jan OR Feb
-            year--;
+            digiYear -= 4;
+        } else if (monthIdx < 2) { // month is Jan OR Feb
+            digiYear--;
         }
-        
-        if (year > DateValues.Constants.CURRENT_YEAR)
-            elteYear = 'current_year+' + (year - DateValues.Constants.CURRENT_YEAR).toString();
-        else if (year < DateValues.Constants.CURRENT_YEAR)
-            elteYear = 'current_year-' + (DateValues.Constants.CURRENT_YEAR - year).toString();
-        else
-            elteYear = 'current_year';
-        
-        elteDOB = `${elteMonth} ${day} ${elteYear}`;
 
-        return elteDOB;
+        let dateVal = new DateValues(null, digiYear, monthIdx, soleDate);
+        
+        // if (year > DateValues.Constants.CURRENT_YEAR)
+        //     elteYear = 'current_year+' + (year - DateValues.Constants.CURRENT_YEAR).toString();
+        // else if (year < DateValues.Constants.CURRENT_YEAR)
+        //     elteYear = 'current_year-' + (DateValues.Constants.CURRENT_YEAR - year).toString();
+        // else
+        //     elteYear = 'current_year';
+        
+        // elteDOB = `${elteMonth} ${day} ${elteYear}`;
+
+
+        return CulaUnit.getDateValuesTimeStamp(dateVal);
 
     }
 
