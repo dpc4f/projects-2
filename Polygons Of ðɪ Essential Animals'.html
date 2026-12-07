@@ -893,6 +893,8 @@
                 const VAL_NEW_ANIMAL = 3;
                 const VAL_ACCEPTABLE = 4;
                 const CHARACTER_END_OF_CHUNK = 'Δ';
+                const VALID_CHARACTERS = '() Δ';
+                const ACCEPTABLE_CHARACTERS = '-,()>=';
 
                 function isAllowedLetter(ch, nextCh = CHARACTER_END_OF_CHUNK) {
                     let ret = VAL_SPACE;
@@ -901,27 +903,21 @@
                         ret = VAL_NORMAL_LETTER;
                     } else if (ch == '~') { 
                         ret = VAL_ERROR;
-                    } else if (ch >= 'A' && ch <= 'Z') {
+                    } else if ('A' <= ch && ch <= 'Z') {
                         if (
-                             ('A' <= nextCh && nextCh <= 'Z')
-                                || ('a' <= nextCh && nextCh <= 'z')
-                                || nextCh == ')'
-                                || nextCh == '('
-                                || nextCh == CHARACTER_END_OF_CHUNK
-                                || nextCh == ' '
-                            ) 
-                        {
+                            ('A' <= nextCh && nextCh <= 'Z') || 
+                            ('a' <= nextCh && nextCh <= 'z') ||
+                            VALID_CHARACTERS.indexOf(nextCh) >= 0
+                        ) {
                             ret = VAL_NORMAL_LETTER;
-                        } 
-                        else 
-                        { 
+                        } else { 
                             ret = VAL_NEW_ANIMAL;
                         }
-                    } else if ('0' <= ch && ch <= '9') { 
-                        ret = VAL_DIGIT;
-                    } else if ('a' <= ch && ch <= 'z') {
+                    // } else if ('0' <= ch && ch <= '9') { 
+                    //     ret = VAL_DIGIT;
+                    } else if (('a' <= ch && ch <= 'z') || ('0' <= ch && ch <= '9')) {
                         ret = VAL_NORMAL_LETTER;
-                    } else if (ch == '-' || ch == ',' || ch == '(' || ch == ')' || ch == '>' || ch == '=') {
+                    } else if (ACCEPTABLE_CHARACTERS.indexOf(ch) >= 0) {
                         ret = VAL_ACCEPTABLE;
                     }
 
@@ -1001,7 +997,7 @@
                                 if (idd < anima.length-1 && anima[idd+1] != '-')
                                 break;
                             case '>':
-                                subt += 6;
+                                subt += 2;
                                 break;
                             case '(':
                                 subt += 3;
