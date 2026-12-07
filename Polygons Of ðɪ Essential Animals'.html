@@ -879,36 +879,41 @@
                  * [; nr] consolidate this code segment
                  * 
                  * 
-                 * */
-
-                const VAL_NORMAL_CHARACTER = 2;
+                 * */  
                 const VAL_ERROR = -1;
-                const VAL_NEW_ANIMAL = 3;
-                const VAL_DIGIT = 1;
-                const VAL_ACCEPTABLE = 4;
                 const VAL_SPACE = 0;
+                const VAL_DIGIT = 1;
+                const VAL_NORMAL_LETTER = 2;
+                const VAL_NEW_ANIMAL = 3;
+                const VAL_ACCEPTABLE = 4;
+                const CHARACTER_END_OF_CHUNK = 'Δ';
 
-                function isAllowedLetter(ch, nextCh = '') {
+                function isAllowedLetter(ch, nextCh = CHARACTER_END_OF_CHUNK) {
                     let ret = VAL_SPACE;
 
                     if (ch == "'") {
-                        ret = VAL_NORMAL_CHARACTER;
+                        ret = VAL_NORMAL_LETTER;
                     } else if (ch == '~') { 
                         ret = VAL_ERROR;
                     } else if (ch >= 'A' && ch <= 'Z') {
-                        if (('A' <= nextCh && nextCh <= 'Z')
+                        if (
+                             ('A' <= nextCh && nextCh <= 'Z')
                                 || ('a' <= nextCh && nextCh <= 'z')
                                 || nextCh == ')'
                                 || nextCh == '('
-                                || nextCh == '@') {
-                            ret = VAL_NORMAL_CHARACTER;
-                        } else { 
+                                || nextCh == CHARACTER_END_OF_CHUNK
+                            ) 
+                        {
+                            ret = VAL_NORMAL_LETTER;
+                        } 
+                        else 
+                        { 
                             ret = VAL_NEW_ANIMAL;
                         }
                     } else if ('0' <= ch && ch <= '9') { 
                         ret = VAL_DIGIT;
                     } else if ('a' <= ch && ch <= 'z') {
-                        ret = VAL_NORMAL_CHARACTER;
+                        ret = VAL_NORMAL_LETTER;
                     } else if (ch == '-' || ch == ',' || ch == '(' || ch == ')' || ch == '>' || ch == '=') {
                         ret = VAL_ACCEPTABLE;
                     }
@@ -923,9 +928,8 @@
                     chunk = isHTML(chunk) 
                             ? createElementFromHTML(chunk).innerText : chunk; // take the string
 
-                    for (; i < chunk.length; ++i) {
-                        bAllowed = isAllowedLetter(chunk[i], i < chunk.length - 1 
-                                                                ? chunk[i + 1] : '@');
+                    for (; i < chunk.length - 1; ++i) {
+                        bAllowed = isAllowedLetter(chunk[i], chunk[i + 1]);
 
                         if (bAllowed == VAL_ERROR) break;
                         if (bAllowed == VAL_SPACE) continue;
@@ -936,6 +940,12 @@
                         }
 
                         bNew = (bAllowed == VAL_NEW_ANIMAL);
+                    }
+
+                    // the last letter
+                    bAllowed = isAllowedLetter(chunk[i]);
+                    if (bAllowed == VAL_DIGIT || bAllowed == VAL_NORMAL_LETTER || bAllowed == VAL_ACCEPTABLE) {
+                        anima += chunk[i];
                     }
 
                     if (anima.length > 1) {
