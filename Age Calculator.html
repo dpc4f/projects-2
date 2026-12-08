@@ -164,7 +164,7 @@
                 <span>nó quay quanh Mặt Trời</span>
                 <span>nó chịu tác động của Mặt Trăng</span>
                 <span>nó nằm trong hệ thống mà cái hệ thống này đi vòng vòng trong dải Ngân Hà</span>
-                <span>->> a day's duration [in seconds] can't be fixed :-))</span>
+                <span>--&gt; a day's duration [in seconds] can't be fixed :-))</span>
             </div>
         </div>
 
@@ -246,12 +246,11 @@
             let residuce = retArray[2];
             let roundingYearsOld = retArray[3];
 
-            resultDiv.textContent = `You are ${dayDiff.toLocaleString()} days old`;
+            resultDiv.textContent = `You are ${ dayDiff.toLocaleString() } days old`;
             document.getElementById('reference').textContent = '~' + yearsOld + ' years old';
-            document.getElementById('reference').textContent += '; the age is exactly ' + 
-                                                                (residuce >= 70 
-                                                                    ? roundingYearsOld + 1 
-                                                                    : roundingYearsOld).toString() + ' yrs old';
+            document.getElementById('reference').textContent += '; the age is accurately ' + (residuce >= 70 
+                                                                                                ? roundingYearsOld + 1 
+                                                                                                : roundingYearsOld).toString() + ' yrs old';
         }
 
         function copyPASTE() {
@@ -264,13 +263,15 @@
         }
 
         function injectCheckbox(targetElementId) {
+            const CSS_CONTAINER = 'display: inline-flex; align-items: center; cursor: pointer; font-size: 13px; font-family: sans-serif; gap: 4px';
             const container = document.createElement('label');
-            container.style.cssText = 'display: inline-flex; align-items: center; cursor: pointer; font-size: 13px; font-family: sans-serif; gap: 4px';
+            container.style.cssText = CSS_CONTAINER;
 
+            const CSS_CHKBOX = 'cursor: pointer; width: 15px; height: 15px;';
             const checkbox = document.createElement('input');
             checkbox.type = 'checkbox';
             checkbox.id = 'injectedCheckbox';
-            checkbox.style.cssText = 'cursor: pointer; width: 15px; height: 15px;';
+            checkbox.style.cssText = CSS_CHKBOX;
             checkbox.disabled = true;
 
             const label = document.createElement('span');
