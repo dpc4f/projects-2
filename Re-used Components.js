@@ -42,6 +42,12 @@ let bFullScreen = true;
 
 
 
+/***
+ * [; ] check the coding convention to see if using all capitalized first letter 4 words in static method naming
+ * 
+ * 
+ */
+
 class TimeValues {
 
     /***
@@ -910,11 +916,6 @@ class DateValues {
         let monthIdx = date.getMonth();
         let soleDate = date.getDate();
         let digiYear = DateValues.getYearNumberOnly(date);
-        
-        // let elteYear;
-        // let elteDOB;
-        // let elteMonth = bFromDavid == false
-        //     ? DateValues.#getElteMonthThroughElte(DateValues.convertToElteMonthIdx(month)) : DateValues.#getElteMonthThroughElte(month);
 
         if (bFromDavid == true) {
             digiYear -= 4;
@@ -923,19 +924,8 @@ class DateValues {
         }
 
         let dateVal = new DateValues(null, digiYear, monthIdx, soleDate);
-        
-        // if (year > DateValues.Constants.CURRENT_YEAR)
-        //     elteYear = 'current_year+' + (year - DateValues.Constants.CURRENT_YEAR).toString();
-        // else if (year < DateValues.Constants.CURRENT_YEAR)
-        //     elteYear = 'current_year-' + (DateValues.Constants.CURRENT_YEAR - year).toString();
-        // else
-        //     elteYear = 'current_year';
-        
-        // elteDOB = `${elteMonth} ${day} ${elteYear}`;
-
 
         return CulaUnit.getDateValuesTimeStamp(dateVal);
-
     }
 
     static GetElteYearFromDigiYear(digiYear = DateValues.Constants.CURRENT_YEAR, form = Iteration.FULL_FORM_DATE, bMonth = false) {
