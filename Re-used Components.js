@@ -325,6 +325,11 @@ class TimeValues {
         }, duration);
     }
 
+    /***
+     * [; nr] check the usage of this method
+     * 
+     * 
+     */
     updateTimeWithIntervalOneMinute() { // for time value; in HH:MM
         
         /*** [; nr] consider to implement using milliseconds instead  */ 

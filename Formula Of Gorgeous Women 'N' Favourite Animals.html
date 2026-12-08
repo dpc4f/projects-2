@@ -592,8 +592,9 @@
         }
 
         function updateTimeToRecentMoment() {
-            if (tVal)
+            if (tVal) {
                 tVal.clearTimerId();
+            }
 
             tVal = new TimeValues(callback_time);
             tVal.timeTheRecentMoment();
