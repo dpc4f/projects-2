@@ -43,10 +43,10 @@ let bFullScreen = true;
 
 
 /***
- * [; ] check the coding convention to see if using all capitalized first letter 4 words in static method naming
+ * [; nr] check the coding convention to see if using all capitalized first letter 4 words in static method naming
  * 
  * 
- */
+ */ // --> done [use the existing method naming convention]
 
 class TimeValues {
 
@@ -56,7 +56,7 @@ class TimeValues {
      * 
      */ // --> done
 
-    static ERROR = 'TIME_ERROR';
+    static ERROR = 'TIME_ERROR'; // in fact; define constant(s)
 
     #callback = null;
     #h = null;
@@ -361,11 +361,11 @@ class TimeValues {
     }
 
     useDefaultValues() {
-        let Hereday = new Date();
+        let hereDay = new Date();
         
-        this.#h = Hereday.getHours();
-        this.#m = Hereday.getMinutes();
-        this.#s = Hereday.getSeconds();
+        this.#h = hereDay.getHours();
+        this.#m = hereDay.getMinutes();
+        this.#s = hereDay.getSeconds();
         // this.#ms = this.Hereday.getMilliseconds();
     }
 
@@ -928,7 +928,7 @@ class DateValues {
         return CulaUnit.getDateValuesTimeStamp(dateVal);
     }
 
-    static GetElteYearFromDigiYear(digiYear = DateValues.Constants.CURRENT_YEAR, form = Iteration.FULL_FORM_DATE, bMonth = false) {
+    static getElteYearFromDigiYear(digiYear = DateValues.Constants.CURRENT_YEAR, form = Iteration.FULL_FORM_DATE, bMonth = false) {
         let sign = ''; // digiYear is current_year
         let latterElteYearStr = '';
         
@@ -1408,7 +1408,7 @@ DateValues.Helpers = class {
         let elteSoleDate = bSoleDate ? soleDate : '';
         // let elteYear = year == DateValues.Constants.CURRENT_YEAR
         //                 ? 'current_year' : 'current_year+' + (year - DateValues.Constants.CURRENT_YEAR).toString();
-        let elteYear = DateValues.GetElteYearFromDigiYear(year, Iteration.FULL_FORM_DATE);
+        let elteYear = DateValues.getElteYearFromDigiYear(year, Iteration.FULL_FORM_DATE);
         let dayIndex = bDayIndex ? DateValues.whichDayIsHereday(day) : '';
         let shift = bShiftInADay ? this.#dateValues.getShiftOfTheday(hr, mi) : '';
         let weekNo = bWeekNo ? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
@@ -1431,7 +1431,7 @@ DateValues.Helpers = class {
         let elteSoleDate = bSoleDate ? soleDate : '';
         // let elteYear = year == DateValues.Constants.CURRENT_YEAR
         //                 ? 'cur_yea' : 'cur_yea+' + (year - DateValues.Constants.CURRENT_YEAR).toString();
-        let elteYear = DateValues.GetElteYearFromDigiYear(year, Iteration.MID_FORM_DATE);
+        let elteYear = DateValues.getElteYearFromDigiYear(year, Iteration.MID_FORM_DATE);
         let dayIndex = bDayIndex ? DateValues.whichDayIsHereday(day, Iteration.MID_FORM_DATE) : '';
         let shift = bShiftInADay ? this.#dateValues.getShiftOfTheday(hr, mi, MID_FORM_SHIFT) : '';
         let weekNo = bWeekNo ? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
@@ -1454,7 +1454,7 @@ DateValues.Helpers = class {
         let elteSoleDate = bSoleDate ? soleDate : '';
         // let elteYear = year == DateValues.Constants.CURRENT_YEAR 
         //                 ? 'O' : ((bMonth == false ? 'i+' : '+') + (year - DateValues.Constants.CURRENT_YEAR).toString());
-        let elteYear = DateValues.GetElteYearFromDigiYear(year, Iteration.SHORT_FORM_DATE, bMonth);
+        let elteYear = DateValues.getElteYearFromDigiYear(year, Iteration.SHORT_FORM_DATE, bMonth);
         let dayIndex = bDayIndex ? DateValues.whichDayIsHereday(day, Iteration.SHORT_FORM_DATE) : '';
         let shift = bShiftInADay ? this.#dateValues.getShiftOfTheday(hr, mi, SHORT_FORM_SHIFT) : '';
         let weekNo = bWeekNo? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
@@ -1669,13 +1669,13 @@ class CulaUnit {
         return this.#digiYear;
     }
 
-    GetDigiYearInUnit(incr = 0) { // get years 4b DigiYear
+    requestDigiYearInUnit(incr = 0) { // get years 4b DigiYear
         let ret = incr >= 0 ? incr < 4 ? this.#digiYear + incr : -1 : -1;
         
         return ret;
     }
 
-    GetDaysOfYearInUnit(pos = 0) {
+    requestDaysOfYearInUnit(pos = 0) {
         if (pos == 0) return 366; // the first year which is a leap year 
         
         let ret = pos > 0 ? pos < 4 ? 365 : ZERO : ZERO;
@@ -1886,7 +1886,7 @@ class Life {
         this.#tdob = timeDurationOfBirth;
     }
 
-    static LifeSpan() {
+    static lifeSpan() {
         // each 100 years LifeSpan reduces by 1
         let digiYear = DateValues.getYearNumberOnly(new Date());
 
