@@ -350,6 +350,11 @@
             display: none;
         }
 
+        .hidden-right {
+            color: #f9f9f9; /* temporarily; revise later */
+            text-align: right;
+        }
+
         #dateWithoutTime {
             color: #DE5D4E; /* decent tomato <-- Date w/o Time */
         }
@@ -378,6 +383,7 @@
 </head>
 
 <body allowfullscreen class="main-bckgrd-colo">
+    <div class="hidden-right">Lau Dai be'l Anna</div>
     <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullscreen()"></button>
     <div class="flex-container">   
         <div class="flex-months month" id="monthNames">
@@ -834,7 +840,6 @@
 
     </script>
 
-    <div class="hidden invisible">Lau Dai be'l Anna</div>
     <div class="hidden">Hài Mộng Hy</div>
     <div class="hidden">cứ theo lệ thường thoai; nếu chọn 2 trong 3 thì, {{ 27; 28 } && -{ 26 }} .! :-))</div>
 </body>
