@@ -112,7 +112,7 @@
         Lưu Diệc Phi (Yifei Liu), phi <span class="greek-alphabet letter-phi">φ Φ</span><br />
         Doyce, { delta; bi } <span class="greek-alphabet">δ Δ π Π</span>
     </div>
-    <button onclick="toggleHide()">Unhide Greeks</button>
+    <button id="btnHide" onclick="toggleHide()">Unhide Greeks</button>
     <div id="greeks" hidden class="greek-chars">
         alpha<br />
         beta<br />
@@ -143,8 +143,16 @@ Retrieved 2026-04-25, License - CC BY-SA 4.0
         let bVisible = false;
         function toggleHide() {
             const ele = document.getElementById('greeks');
+            const btn = document.getElementById('btnHide');
+            
             ele.hidden = bVisible;
             bVisible = !bVisible;
+            
+            if (bVisible) {
+                btn.innerText = 'Hide Greeks';
+            } else {
+                btn.innerText = 'Unhide Greeks';
+            }
         }
 
         function loadChessStatus() {
