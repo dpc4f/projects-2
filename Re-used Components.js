@@ -13,7 +13,7 @@ const STR_LEN_ZERO = '';
 
 
 /***
- * [; nr] replace Today by Hereday 'N' etc.
+ * [; nr] replace Today by hereDay 'N' etc.
  * 
  * 
  */ // --> done
@@ -291,7 +291,7 @@ class TimeValues {
                 ++this.#h;
                 if (this.#h == 24) {
                     this.#h = 0;
-                    // this.#Hereday = new Date();
+                    // this.#hereDay = new Date();
                 }
             }
         }
@@ -306,7 +306,7 @@ class TimeValues {
             ++this.#h;
             if (this.#h == 24) {
                 this.#h = 0;
-                // this.#Hereday = new Date();
+                // this.#hereDay = new Date();
             }
         }
 
@@ -336,14 +336,14 @@ class TimeValues {
         /// --> done
 
         /***
-         * [; nr] fix a bug which can be in Hereday.getSeconds()
+         * [; nr] fix a bug which can be in hereDay.getSeconds()
          * 
          * 
          */ // --> done [the bug's not here; it is handled by, focus event handler of the calling page's]
 
-        let Hereday = new Date();
-        let PassingSeconds = Hereday.getSeconds(); // passed seconds of the current minute
-        let PassingMilliseconds = Hereday.getMilliseconds(); // passing milliseconds of the current second
+        let hereDay = new Date();
+        let PassingSeconds = hereDay.getSeconds(); // passed seconds of the current minute
+        let PassingMilliseconds = hereDay.getMilliseconds(); // passing milliseconds of the current second
 
         // elapsed time to be used in setTimeout
         const OneMinute = TimeValues.Constants.WAN_MINUTE_IN_MILLISECONDS;
@@ -371,7 +371,7 @@ class TimeValues {
         this.#h = hereDay.getHours();
         this.#m = hereDay.getMinutes();
         this.#s = hereDay.getSeconds();
-        // this.#ms = this.Hereday.getMilliseconds();
+        // this.#ms = this.hereDay.getMilliseconds();
     }
 
 }
@@ -493,7 +493,7 @@ class DateValues {
     #swkNo;
 
     #timeVal;
-    Hereday;
+    hereDay;
 
     static CURRENT_YEAR = 2020;
     static CURRENT_MONTH = 'Cô Độc Mình Ên';
@@ -1228,10 +1228,10 @@ class DateValues {
     }
 
     whichDayIsTheDay(form = Iteration.FULL_FORM_DATE) {
-        return DateValues.whichDayIsHereday(this.#dyIdx, form);
+        return DateValues.whichDayIshereDay(this.#dyIdx, form);
     }
 
-    static whichDayIsHereday(heredayIndex, form = Iteration.FULL_FORM_DATE) {
+    static whichDayIshereDay(heredayIndex, form = Iteration.FULL_FORM_DATE) {
         let ret = '';
 
         switch (heredayIndex) {
@@ -1414,7 +1414,7 @@ DateValues.Helpers = class {
         // let elteYear = year == DateValues.Constants.CURRENT_YEAR
         //                 ? 'current_year' : 'current_year+' + (year - DateValues.Constants.CURRENT_YEAR).toString();
         let elteYear = DateValues.getElteYearFromDigiYear(year, Iteration.FULL_FORM_DATE);
-        let dayIndex = bDayIndex ? DateValues.whichDayIsHereday(day) : '';
+        let dayIndex = bDayIndex ? DateValues.whichDayIshereDay(day) : '';
         let shift = bShiftInADay ? this.#dateValues.getShiftOfTheday(hr, mi) : '';
         let weekNo = bWeekNo ? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
 
@@ -1437,7 +1437,7 @@ DateValues.Helpers = class {
         // let elteYear = year == DateValues.Constants.CURRENT_YEAR
         //                 ? 'cur_yea' : 'cur_yea+' + (year - DateValues.Constants.CURRENT_YEAR).toString();
         let elteYear = DateValues.getElteYearFromDigiYear(year, Iteration.MID_FORM_DATE);
-        let dayIndex = bDayIndex ? DateValues.whichDayIsHereday(day, Iteration.MID_FORM_DATE) : '';
+        let dayIndex = bDayIndex ? DateValues.whichDayIshereDay(day, Iteration.MID_FORM_DATE) : '';
         let shift = bShiftInADay ? this.#dateValues.getShiftOfTheday(hr, mi, MID_FORM_SHIFT) : '';
         let weekNo = bWeekNo ? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
 
@@ -1460,7 +1460,7 @@ DateValues.Helpers = class {
         // let elteYear = year == DateValues.Constants.CURRENT_YEAR 
         //                 ? 'O' : ((bMonth == false ? 'i+' : '+') + (year - DateValues.Constants.CURRENT_YEAR).toString());
         let elteYear = DateValues.getElteYearFromDigiYear(year, Iteration.SHORT_FORM_DATE, bMonth);
-        let dayIndex = bDayIndex ? DateValues.whichDayIsHereday(day, Iteration.SHORT_FORM_DATE) : '';
+        let dayIndex = bDayIndex ? DateValues.whichDayIshereDay(day, Iteration.SHORT_FORM_DATE) : '';
         let shift = bShiftInADay ? this.#dateValues.getShiftOfTheday(hr, mi, SHORT_FORM_SHIFT) : '';
         let weekNo = bWeekNo? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
 
