@@ -1637,7 +1637,7 @@ class CulaUnit {
 
     static convertToElteYear(year, month = 12) {
         let d = year - DateValues.Constants.CURRENT_YEAR - (month < 2 ? 1 : 0);
-        let c_y_str = DateValues.Constants.CURRENT_YEAR_STRING;
+        let c_y_str = DateValues.Constants.GetCurrentYearString();
         let str = d > 0 ? '+' + d.toString() : d.toString();
 
         return d == 0 ? c_y_str : c_y_str + str;
@@ -1672,7 +1672,7 @@ class CulaUnit {
 
     static convertToElteMonthYear(year, month = DateValues.Constants.ONE_YEAR_IN_MONTHS) {
         let d = year - DateValues.Constants.CURRENT_YEAR - (month < 2 ? 1 : 0);
-        let c_y_str = DateValues.Constants.CURRENT_YEAR_STRING;
+        let c_y_str = DateValues.Constants.GetCurrentYearString();
         let str = d > 0 ? '+'+d.toString() : d.toString();
 
         return [DateValues.getElteMonth(month), (d == 0 ? c_y_str : c_y_str+str)];
@@ -2117,7 +2117,7 @@ class VoCuc { // Vô Cực
     }
 
     getLastElteYearOfVoCuc() {
-        return DateValues.Constants.CURRENT_YEAR_STRING + '+' + (this.#digiYear + 23 - DateValues.CURRENT_YEAR);
+        return DateValues.Constants.GetCurrentYearString() + '+' + (this.#digiYear + 23 - DateValues.CURRENT_YEAR);
     }
 
 }
