@@ -126,8 +126,8 @@
 
   <div class="controls">
     <button id="toggle" onclick="toggleFullscreen()">Full Screen</button>
-    <label disabled>Speed:
-      <select id="speed">
+    <label>Speed:
+      <select id="speed" disabled>
         <option value="0.5">0.5× (slow)</option>
         <option value="1" selected>1× (normal)</option>
         <option value="1.5">1.5×</option>
@@ -145,7 +145,7 @@
      * 
      */ // --> done [work-around]
 
-    document.getElementById("motion2").setAttribute("dur", 2.8 + "s");
+    document.getElementById("motion2").setAttribute("dur", 2.3 + "s");
 
     speed.addEventListener("change", () => {
       const rate = Number(speed.value);
@@ -157,7 +157,7 @@
       if (typeof svg.setCurrentTime === "function") {
         // Rebuild the two motion durations while preserving the selected rate.
         document.getElementById("motion1").setAttribute("dur", (14 / rate) + "s");
-        document.getElementById("motion2").setAttribute("dur", (14 / (rate + 2.8)) + "s");
+        document.getElementById("motion2").setAttribute("dur", (14 / (rate + 2.2)) + "s");
       }
       if (!paused) svg.unpauseAnimations();
     });
