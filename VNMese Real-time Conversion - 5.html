@@ -301,13 +301,23 @@
                         convertedText = convertedText.replace(rule.regex, rule.replacement);
                   });
 
+                  
+
                   // Update the output
                   // outputText.value = convertedText;
 
                   // for ... loop
                   outputText.value = "";
+                  let bOddSign = false;
                   const len = convertedText.length;
                   for (let i = 0; i < len - 1; ++i) {
+                        if (convertedText[i] === '\'') {
+                              bOddSign = !bOddSign;
+                        }
+                        if (bOddSign == false && convertedText[i] === '\'' && i > 0 && convertedText[i - 1] === ' ') {
+                              outputText.value = outputText.value.trim() + '\'';
+                              continue;
+                        }
                         outputText.value += convertedText[i];
                   }
 
