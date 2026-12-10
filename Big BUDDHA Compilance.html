@@ -125,8 +125,8 @@
   </div>
 
   <div class="controls">
-    <button id="toggle">Full Screen</button>
-    <label>Speed:
+    <button id="toggle" onclick="toggleFullscreen()">Full Screen</button>
+    <label disabled>Speed:
       <select id="speed">
         <option value="0.5">0.5× (slow)</option>
         <option value="1" selected>1× (normal)</option>
@@ -137,23 +137,15 @@
     <span class="hint">The two figures follow the brown route in sequence. The original drawing stays unchanged.</span>
   </div>
 
+  <script src='Re-used Components.js'></script>
   <script>
 
     /***
      * [; nr] research to find a way to make the SVG rotate 
      * 
-     */
+     */ // --> done [work-around]
 
-    const svg = document.querySelector("svg");
-    const toggle = document.getElementById("toggle");
-    const speed = document.getElementById("speed");
-    let paused = false;
-
-    toggle.addEventListener("click", () => {
-        
-    });
-
-    document.getElementById("motion2").setAttribute("dur", 4 + "s");
+    document.getElementById("motion2").setAttribute("dur", 2.8 + "s");
 
     speed.addEventListener("change", () => {
       const rate = Number(speed.value);
@@ -165,20 +157,11 @@
       if (typeof svg.setCurrentTime === "function") {
         // Rebuild the two motion durations while preserving the selected rate.
         document.getElementById("motion1").setAttribute("dur", (14 / rate) + "s");
-        document.getElementById("motion2").setAttribute("dur", (14 / (rate + 14)) + "s");
+        document.getElementById("motion2").setAttribute("dur", (14 / (rate + 2.8)) + "s");
       }
       if (!paused) svg.unpauseAnimations();
     });
 
-    function redrawSVG() {
-      // Your redraw logic here — e.g. re-render, force reflow, swap content
-      svg.style.display = 'none';
-      void svg.offsetWidth;   // force reflow so the browser re-renders
-      svg.style.display = 'inline';
-    }
-    
-    window.addEventListener('focus', redrawSVG);
-    window.addEventListener('blur', redrawSVG);
   </script>
 </body>
 
