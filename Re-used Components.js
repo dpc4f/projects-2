@@ -333,8 +333,7 @@ class TimeValues {
     /***
      * [; nr] check the usage of this method
      * 
-     * 
-     */
+     */ // --> done
     updateTimeWithIntervalOneMinute() { // for time value; in HH:MM
         
         /*** [; nr] consider to implement using milliseconds instead  */ 
@@ -1012,6 +1011,11 @@ class DateValues {
         // let bSuccess = false; // this variable is to denote that the acquire of date-time values has been finished
 
         try {
+
+            if (isNetworkThrough() == false) {
+                throw new Error(`Cannot access the network through Wi-Fi`);
+            }
+
             const response = await fetch('http://localhost:8080/api/TimeRequester');
             if (!response.ok) {
                 throw new Error(`HTTP Error: ${response.status}`);
