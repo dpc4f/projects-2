@@ -84,6 +84,9 @@
       </div>
 
       <script>
+
+            let singleQuotePos = 0;
+            let previousQuotePos = -1;
             function convertText() {
                   // Get the input and output elements
                   const inputText = document.getElementById("inputText");
@@ -298,6 +301,13 @@
                   // Perform replacements
                   let convertedText = strInput;
                   rules.forEach((rule) => {
+                        previousQuotePos = singleQuotePos;
+                        singleQuotePos = convertedText.indexOf("'", singleQuotePos);
+                        if (singleQuotePos > -1) {
+                              previousQuotePos = singleQuotePos;
+                              if (convertedText[convertedText.length - 1] === "'")
+                                    return;
+                        }
                         convertedText = convertedText.replace(rule.regex, rule.replacement);
                   });
 
