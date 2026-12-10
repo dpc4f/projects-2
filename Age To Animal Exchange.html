@@ -235,7 +235,7 @@
 
             let month = date.getMonth();
             let day = date.getDate();
-            let year = date.getFullYear();
+            let year = DateValues.getYearNumberOnly(date);
             let checkbox = document.getElementById('injectedCheckbox');
             
             if (month == 10 && (day == 27 || day == 28) && year == 1982)
