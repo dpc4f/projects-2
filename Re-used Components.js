@@ -33,10 +33,11 @@ const STR_LEN_ZERO = '';
 /***
  * [; nr] research 'N' apply logging component(s) instead of simple default console.log()
  * 
- * VERBOSE
+ * INFO
  * DEBUG
+ * DETAILEDLY
  * LOG_SYSTEM
- * IN_DEPTH
+ * 
  * 
  */
 
