@@ -125,7 +125,7 @@
   </div>
 
   <div class="controls">
-    <button id="toggle">Repaint</button>
+    <button id="toggle">Full Screen</button>
     <label>Speed:
       <select id="speed">
         <option value="0.5">0.5× (slow)</option>
@@ -145,18 +145,12 @@
      */
 
     const svg = document.querySelector("svg");
-    svg.remove();
     const toggle = document.getElementById("toggle");
     const speed = document.getElementById("speed");
     let paused = false;
 
     toggle.addEventListener("click", () => {
-        // document.body.appendChild(svg);
-        requestAnimationFrame(() => {
-          // mutate something in the SVG so the renderer actually repaints
-          const circle = document.querySelector('#mySvg circle');
-          circle.setAttribute('r', circle.getAttribute('r')); // touch it
-        });
+        
     });
 
     speed.addEventListener("change", () => {
