@@ -169,7 +169,7 @@ class TimeValues {
         {
 
             // This catches the "Failed to fetch" error gracefully
-            console.error('Network error or CORS issue occurred:', error);
+            // console.error('Network error or CORS issue occurred:', error);
             console.log('Use the time queried from Windows OS as a replacement ...');
 
         }
@@ -500,6 +500,7 @@ class DateValues {
     hereDay;
 
     static CURRENT_YEAR = 2020;
+    static CURRENT_YEAR_STRING = 'current_year';
     static CURRENT_MONTH = 'Cô Độc Mình Ên';
     static CURRENT_DAY = 'Đang Ngồi Thư Viện'; // today
 
@@ -1012,6 +1013,7 @@ class DateValues {
 
         try {
 
+            this.#hereDigiYear = null;
             if (isNetworkThrough() == false) {
                 throw new Error(`Cannot access the network through Wi-Fi`);
             }
@@ -1034,7 +1036,6 @@ class DateValues {
 
             await doWaiting();
 
-            this.#hereDigiYear = null;
             if (strDate) { // bSuccess == true
                 this.Heredate = new Date(strDate);
                 this.#hdyIdx = this.Heredate.getDay();
@@ -1056,7 +1057,7 @@ class DateValues {
         } catch (error) {
 
             // This catches the "Failed to fetch" error gracefully
-            console.error('Network error or CORS issue occurred:', error);
+            // console.error('Network error or CORS issue occurred:', error);
             console.log('Use the day of current_year as a replacement ...');
 
         } finally {
@@ -1319,10 +1320,12 @@ class DateValues {
 // make class' properties constants
 Object.freeze(DateValues.HOSE);
 Object.freeze(DateValues.CURRENT_YEAR);
+Object.freeze(DateValues.CURRENT_YEAR_STRING);
 Object.freeze(DateValues.CURRENT_MONTH);
 Object.freeze(DateValues.CURRENT_DAY);
 Object.freeze(DateValues.USE_HERE_DAY);
 Object.freeze(DateValues.ERROR);
+
 
 
 DateValues.Constants = class {
