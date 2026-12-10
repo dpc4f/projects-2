@@ -98,9 +98,9 @@
         C 17,280 30,273 46,270" />
       </defs>
 
-      <!-- Person 1 -->
+      <!-- Person 2: same route, following Person 1 -->
       <g>
-        <circle cx="0" cy="-12" r="7" fill="orange" stroke="white" stroke-width="2" />
+        <circle cx="0" cy="-12" r="7" fill="yellow" stroke="white" stroke-width="2" />
         <path d="M0,-4 L0,13 M-8,3 L0,-1 L8,3 M0,13 L-7,23 M0,13 L7,23" fill="none" stroke="#f08a24" stroke-width="4"
           stroke-linecap="round" />
         <text x="12" y="5" class="person-label">Person 2</text>
@@ -110,9 +110,9 @@
       </g>
       <text class="person-label" x="0" y="0">Person 1</text>
 
-      <!-- Person 2: same route, following Person 1 -->
+      <!-- Person 1 -->
       <g>
-        <circle cx="0" cy="-12" r="7" fill="yellow" stroke="white" stroke-width="2" />
+        <circle cx="0" cy="-12" r="7" fill="orange" stroke="white" stroke-width="2" />
         <path d="M0,-4 L0,13 M-8,3 L0,-1 L8,3 M0,13 L-7,23 M0,13 L7,23" fill="none" stroke="#2878d0" stroke-width="4"
           stroke-linecap="round" />
         <text x="12" y="5" class="person-label">Person 1</text>
@@ -169,10 +169,14 @@
     });
 
     function redrawSVG() {
-      svg.animate();
+      // Your redraw logic here — e.g. re-render, force reflow, swap content
+      svg.style.display = 'none';
+      void svg.offsetWidth;   // force reflow so the browser re-renders
+      svg.style.display = 'inline';
     }
-
+    
     window.addEventListener('focus', redrawSVG);
+    window.addEventListener('blur', redrawSVG);
   </script>
 </body>
 
