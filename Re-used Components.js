@@ -526,6 +526,7 @@ class DateValues {
 
             this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(this.Heredate));
             this.timeTheDay(callbackUpdateGUI ? true : false); // use Here Date Values
+          
 
         } else {
             /* use Set Date Values */
@@ -560,6 +561,7 @@ class DateValues {
                 this.callbackUpdateGUI(this); // to render the calendar when the day's values change
                 console.log('function callback is called; to render the calendar');
             }
+           
         }
 
         // when an instance of this class is created it will know when the current day ends
@@ -1304,6 +1306,7 @@ class DateValues {
         this.#hereDigiYear = DateValues.CURRENT_YEAR;
         this.#cUnit = new CulaUnit(DateValues.CURRENT_YEAR); // luckily 2020 is a leap year :-)
         this.#wkNo = 1;
+        this.#timeVal = new TimeValues();
 
         this.useHereValues();
     }
