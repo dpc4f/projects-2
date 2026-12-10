@@ -100,11 +100,11 @@
 
       <!-- Person 1 -->
       <g>
-        <circle cx="0" cy="-12" r="7" fill="#f08a24" stroke="white" stroke-width="2" />
+        <circle cx="0" cy="-12" r="7" fill="#2878d0" stroke="white" stroke-width="2" />
         <path d="M0,-4 L0,13 M-8,3 L0,-1 L8,3 M0,13 L-7,23 M0,13 L7,23" fill="none" stroke="#f08a24" stroke-width="4"
           stroke-linecap="round" />
-        <text x="12" y="5" class="person-label">Person 1</text>
-        <animateMotion id="motion1" dur="14s" repeatCount="indefinite" rotate="0">
+        <text x="12" y="5" class="person-label">Person 2</text>
+        <animateMotion id="motion1" dur="14s" repeatCount="1" rotate="0">
           <mpath href="#journeyPath" />
         </animateMotion>
       </g>
@@ -112,11 +112,11 @@
 
       <!-- Person 2: same route, following Person 1 -->
       <g>
-        <circle cx="0" cy="-12" r="7" fill="#2878d0" stroke="white" stroke-width="2" />
+        <circle cx="0" cy="-12" r="7" fill="#a08a24" stroke="white" stroke-width="2" />
         <path d="M0,-4 L0,13 M-8,3 L0,-1 L8,3 M0,13 L-7,23 M0,13 L7,23" fill="none" stroke="#2878d0" stroke-width="4"
           stroke-linecap="round" />
-        <text x="12" y="5" class="person-label">Person 2</text>
-        <animateMotion id="motion2" dur="14s" begin="-7s" repeatCount="indefinite" rotate="0">
+        <text x="12" y="5" class="person-label">Person 1</text>
+        <animateMotion id="motion2" dur="14s" begin="-7s" repeatCount="1" rotate="0">
           <mpath href="#journeyPath" />
         </animateMotion>
       </g>
