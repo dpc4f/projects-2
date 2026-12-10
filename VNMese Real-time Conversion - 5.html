@@ -305,7 +305,8 @@
                         singleQuotePos = convertedText.indexOf("'", singleQuotePos);
                         if (singleQuotePos > -1) {
                               previousQuotePos = singleQuotePos;
-                              if (convertedText[convertedText.length - 1] === "'")
+                              let temp = convertedText.trim();
+                              if (temp[temp.length - 1] === "'")
                                     return;
                         }
                         convertedText = convertedText.replace(rule.regex, rule.replacement);
