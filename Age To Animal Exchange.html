@@ -114,7 +114,10 @@
 <body allowfullscreen class="main-bckgrd-colo">
     <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullscreen()"></button>
     <h1 class="center">Exchange To Animals</h1>
-    <input type="text" id="gregorianDOB" placeholder="Dec 13 2011" oninput="checkValues()">
+    <div id="tdob-holder">
+        <input type="text" id="gregorianDOB" placeholder="Dec 13 2011" oninput="checkValues()">
+    </div>
+    <button class="inputElte" onclick="placeDOBIntoArray()">Place Into Array</button>
     <button class="inputElte" onclick="copypaste2BirthYear(document.getElementById('gregorianDOB').value)">COPYpaste</button>
     <input type="text" id="birthYear" value="current_year, 2020" disabled>
     <input id="birthYear-2" disabled value="">
@@ -183,6 +186,17 @@
         window.onload = function() {
             document.getElementById('birthYear-2').value = DateValues.convertToStandardElteDate(new Date());
             doCalculation();
+        }
+
+        const count = 1;
+        function placeDOBIntoArray() {
+            let inp = document.createElement('input');
+            inp.type = 'text';
+            inp.id = "gregorianDOB" + (++count).toString();
+            inp.placeholder = "Dec 13 2011";
+            inp.oninput = "checkValue()";
+            let di = document.getElementById('tdob-holder');
+            di.appendChild(inp);
         }
         
         let bFromDavid;
