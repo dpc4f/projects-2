@@ -65,7 +65,7 @@
             margin-top: 140px;
         }
 
-        .inputElte {
+        .inputElte, .removeElte {
             padding: 10px;
             background: #667eea;
             color: white;
@@ -75,6 +75,10 @@
             font-size: 14px;
             margin-left: 10px;
             margin-bottom: 40px;
+        }
+
+        .removeElte {
+            color: red;
         }
 
         .inputElte-2 {
@@ -118,6 +122,7 @@
         <input type="text" id="gregorianDOB-1" placeholder="Dec 13 2011" oninput="checkValues()">
     </div>
     <button class="inputElte" onclick="placeDOBIntoArray()">Place Into Array</button>
+    <button class="removeElte" onclick="excludeDOBOutofArra()">Exclude From Array</button>
     <button class="inputElte" onclick="copypaste2BirthYear(document.getElementById('gregorianDOB').value)">COPYpaste</button>
     <input type="text" id="birthYear" value="current_year, 2020" disabled>
     <input id="birthYear-2" disabled value="">
@@ -197,6 +202,15 @@
             inp.oninput = "checkValue()";
             let di = document.getElementById('tdob-holder');
             di.appendChild(inp);
+        }
+
+        function excludeDOBOutofArray() {
+            let btnId = "gregorianDOB" + (count - 1).toString();
+            let di = document.getElementById('tdob-holder');
+            let btn = document.getElementById(btnId);
+            
+            di.removeChild(btn);
+            count--;
         }
         
         let bFromDavid;
