@@ -13,10 +13,29 @@
             font-family: Arial, sans-serif;
             margin: 10px;
             background: #f9f9f9;
-            width: 50%;
+            width: 80%;
             margin: auto;
             margin-top: 100px;
             overflow: auto;
+        }
+
+        .flex-container {
+            display: flex;
+            height: 100vh;
+            /* optional: full viewport height */
+            width: auto;
+        }
+
+        .flex-gio-giac {
+            flex: 0 0 20%;
+            padding-top: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-panel {
+            flex: 1 0 80%;
+            /* fixed 300px width */
         }
 
         .buttonCalculate {
@@ -78,7 +97,7 @@
         }
 
         .removeElte {
-            color: tomato;
+            color: red;
         }
 
         .inputElte-2 {
@@ -118,30 +137,35 @@
 <body allowfullscreen class="main-bckgrd-colo">
     <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullscreen()"></button>
     <h1 class="center">Exchange To Animals</h1>
-    <div id="tdob-holder">
-        <input type="text" id="gregorianDOB-1" placeholder="Dec 13 2011" oninput="checkValues()">
-    </div>
-    <button class="inputElte" onclick="placeDOBIntoArray()">Place Into Array</button>
-    <button class="removeElte" onclick="excludeDOBOutOfArray()">Exclude From Array</button>
-    <button class="inputElte" onclick="copypaste2BirthYear(document.getElementById('gregorianDOB').value)">COPYpaste</button>
-    <input type="text" id="birthYear" value="current_year, 2020" disabled>
-    <input id="birthYear-2" disabled value="">
-    <button id="fromDavis" class="inputElte-2" onclick="doCalculation('true')" disabled>Of David</button>
-    <input id="animal" disabled value="">
-    <div class="giac-trong-ngay">
-        <div>4..5 giờ tờ mờ sáng</div>
-        <div>6 giờ sáng</div>
-        <div>10 giờ sáng</div>
-        <div>11 giờ trưa</div>
-        <div>12 h giờ ngọ</div>
-        <div>2 giờ trưa trờ trưa trợ</div>
-        <div>3 giờ trưa</div>
-        <div>4 giờ rưỡi chiều</div>
-        <div>6 giờ chiều</div>
-        <div>7..8 giờ tối</div>
-        <div>9 giờ tối</div>
-        <div>nửa đêm</div>
-        <div>1..2 giờ khuya</div>
+    <div class="flex-container">
+        <div class="flex-gio-giac giac-trong-ngay">
+            <div>4..5 giờ tờ mờ sáng</div>
+            <div>6 giờ sáng</div>
+            <div>10 giờ sáng</div>
+            <div>11 giờ trưa</div>
+            <div>12 h giờ ngọ</div>
+            <div>2 giờ trưa trờ trưa trợ</div>
+            <div>3 giờ trưa</div>
+            <div>4 giờ rưỡi chiều</div>
+            <div>6 giờ chiều</div>
+            <div>7..8 giờ tối</div>
+            <div>9 giờ tối</div>
+            <div>nửa đêm</div>
+            <div>1..2 giờ khuya</div>
+        </div>
+        <div class="main-panel">
+            <div id="tdob-holder">
+                <input type="text" id="gregorianDOB-1" placeholder="Dec 13 2011" oninput="checkValues()">
+            </div>
+            <button class="inputElte" onclick="placeDOBIntoArray()">Place Into Array</button>
+            <button class="removeElte" onclick="excludeDOBOutOfArray()">Exclude From Array</button>
+            <button class="inputElte" onclick="copypaste2BirthYear(document.getElementById('gregorianDOB').value)">COPYpaste</button>
+            <input type="text" id="birthYear" value="current_year, 2020" disabled>
+            <input id="birthYear-2" disabled value="">
+            <button id="fromDavis" class="inputElte-2" onclick="doCalculation('true')" disabled>Of David</button>
+            <input id="animal" disabled value="">
+        </div>
+        
     </div>
     <div hidden>
         [a/c/e, a/e]<br />
