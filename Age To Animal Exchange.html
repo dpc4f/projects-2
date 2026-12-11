@@ -115,7 +115,7 @@
     <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullscreen()"></button>
     <h1 class="center">Exchange To Animals</h1>
     <div id="tdob-holder">
-        <input type="text" id="gregorianDOB" placeholder="Dec 13 2011" oninput="checkValues()">
+        <input type="text" id="gregorianDOB-1" placeholder="Dec 13 2011" oninput="checkValues()">
     </div>
     <button class="inputElte" onclick="placeDOBIntoArray()">Place Into Array</button>
     <button class="inputElte" onclick="copypaste2BirthYear(document.getElementById('gregorianDOB').value)">COPYpaste</button>
@@ -140,7 +140,7 @@
     </div>
     <div hidden>
         [a/c/e, a/e]<br />
-        { chó; mèo; chuột; thỏ } là các a/c/e .! <3 hahah ...
+        { chó; mèo; chuột; thỏ } là các a/c/e .! &lt;3 hahah ...
     </div>
 
     <script src='Re-used Components.js'></script>
@@ -188,7 +188,7 @@
             doCalculation();
         }
 
-        const count = 1;
+        let count = 1;
         function placeDOBIntoArray() {
             let inp = document.createElement('input');
             inp.type = 'text';
