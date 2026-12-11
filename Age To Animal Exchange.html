@@ -78,7 +78,7 @@
         }
 
         .removeElte {
-            color: red;
+            color: tomato;
         }
 
         .inputElte-2 {
@@ -122,7 +122,7 @@
         <input type="text" id="gregorianDOB-1" placeholder="Dec 13 2011" oninput="checkValues()">
     </div>
     <button class="inputElte" onclick="placeDOBIntoArray()">Place Into Array</button>
-    <button class="removeElte" onclick="excludeDOBOutofArra()">Exclude From Array</button>
+    <button class="removeElte" onclick="excludeDOBOutOfArray()">Exclude From Array</button>
     <button class="inputElte" onclick="copypaste2BirthYear(document.getElementById('gregorianDOB').value)">COPYpaste</button>
     <input type="text" id="birthYear" value="current_year, 2020" disabled>
     <input id="birthYear-2" disabled value="">
@@ -204,13 +204,11 @@
             di.appendChild(inp);
         }
 
-        function excludeDOBOutofArray() {
-            let btnId = "gregorianDOB" + (count - 1).toString();
-            let di = document.getElementById('tdob-holder');
+        function excludeDOBOutOfArray() {
+            let btnId = "gregorianDOB" + (count--).toString();
             let btn = document.getElementById(btnId);
             
-            di.removeChild(btn);
-            count--;
+            btn.remove();
         }
         
         let bFromDavid;
