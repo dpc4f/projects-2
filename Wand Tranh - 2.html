@@ -187,9 +187,27 @@ Retrieved 2026-04-25, License - CC BY-SA 4.0
         }
 
         function saveState() {
-            localStorage.setItem("tdob_rows", document.getElementById('htmlSource').value);
-            // localStorage.setItem("davios_counter", rowCounter);
-            // localStorage.setItem("davios_king_status", document.getElementById("kingStatus").innerHTML);
+            let str = document.getElementById('htmlSource').value;
+
+            let arr = str.trim().split(' ');
+            let result = '';
+            arr.forEach((str, idx) => {
+                let tmp = str.trim(/\s+/);
+                
+                if (tmp[0] === '[') {
+                    result += '|';
+                }
+                result += tmp;
+
+            });
+
+            result = result.slice(1);
+            localStorage.setItem("tdob_rows", result);
+        }
+
+        function formatHTML(tdobs) {
+            
+            return tdobs;
         }
 
     
