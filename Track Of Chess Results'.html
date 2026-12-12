@@ -306,8 +306,10 @@
 
             const rows = localStorage.getItem("davios_rows");
 
-            if (rows !== null) 
+            if (rows !== null) {
                 queenBody.innerHTML = rows;
+            }
+            
             rowCounter = parseInt(localStorage.getItem("davios_counter") || "0");
 
             let status = localStorage.getItem("davios_king_status");
