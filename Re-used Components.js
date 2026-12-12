@@ -624,6 +624,28 @@ class DateValues {
         return 0 <= paramMonth && paramMonth < DateValues.Constants.ONE_YEAR_IN_MONTHS;
     }
 
+    static isValidElteDateString(strDOB) {
+        let bValid = true;
+        let errorMsg = null;
+        let elteDOB = strDOB.trim().split(' ');
+        
+        if (elteDOB.split(/\s+/).length < 3) {
+            errorMsg = 'Please use the format "M1 27 current_year+6"';
+            bValid = false;
+        } else if (DateValues.getElteFromElteMonth(elteDOB[0]) == DateValues.ERROR) {
+            errorMsg = 'Wrong Elte month entered';
+            bValid = false;
+        }
+         // check day index
+         //  else if (el)
+
+
+            // check year 
+            //
+
+        return [bValid, errorMsg];
+    }
+
     /***
      * [; nr] code a function to convert back && forth from Gregorian to Elte Calendar date
      * standardElteDate <-- được gọi là ngày nhì
@@ -675,7 +697,7 @@ class DateValues {
     }
 
     static getElteFromElteMonth(elteMonth) {
-        let ret = -1;
+        let ret = DateValues.ERROR;
 
         switch (elteMonth) {
             case 'Athen':
