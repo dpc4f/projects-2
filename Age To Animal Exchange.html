@@ -226,8 +226,12 @@
             doCalculation();
         }
 
-        let count = 1;
+        let count = 0;
         function placeDOBIntoArray() {
+            if (count == 0) {
+                // clear content of placeholder due to new value arrives
+                document.getElementById('birthYear-2').value = '';
+            }
             let inp = document.createElement('input');
             inp.type = 'text';
             inp.id = "gregorianDOB-" + (++count).toString();
@@ -240,11 +244,15 @@
         }
 
         function excludeDOBOutOfArray() {
-            if (count < 1) return;
+            if (count == 0) { 
+                document.getElementById('birthYear-2').value = DateValues.convertToStandardElteDate(new Date());
+                doCalculation();
+                
+                return;
+            }
 
             let btnId = "gregorianDOB-" + (count--).toString();
             let btn = document.getElementById(btnId);
-            
             btn.remove();
         }
 
@@ -288,6 +296,7 @@
              * */ // --> done // --> revise the 2nd time
 
             const elteDOBArray = document.getElementById('birthYear-2').value.trim().split('|');
+            document.getElementById('animal').value = '';
             
             elteDOBArray.forEach((elteDOB, idx) => {
                 let [bRightFormat, validateMessage] = DateValues.isValidElteDateString(elteDOB);
@@ -298,7 +307,7 @@
                 }
 
                 let life = new Life(elteDOB);
-                document.getElementById('animal').value += `<br />` + life.exchange2AnimalByLunar(bFromDavid ? 4 : 0);
+                document.getElementById('animal').value += life.exchange2AnimalByLunar(bFromDavid ? 4 : 0) + "\n";
             });
         }
 
