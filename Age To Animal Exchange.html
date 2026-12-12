@@ -165,7 +165,7 @@
 
         <div class="main-panel">
             <div id="tdob-holder">
-                <input type="text" id="gregorianDOB-1" placeholder="Dec 13 2011">
+                <input type="text" id="gregorianDOB-0" placeholder="Dec 13 2011">
             </div>
             <button class="inputElte" onclick="placeDOBIntoArray()">Place Into Array</button>
             <button class="removeElte" onclick="excludeDOBOutOfArray()">Exclude From Array</button>
@@ -235,7 +235,7 @@
 
             let inp = document.createElement('input');
             inp.type = 'text';
-            inp.id = "gregorianDOB-" + (count++).toString();
+            inp.id = "gregorianDOB-" + (++count).toString();
             inp.placeholder = "Dec 13 2011";
             inp.oninput = "checkValue()";
             let di = document.getElementById('tdob-holder');
@@ -262,10 +262,13 @@
             let divID = 'gregorianDOB-';
             
             try {
-                for (; i < count; ++i) {    
+                document.getElementById('birthYear-2').value = '';
+                for (; i < count; i++) {    
                     let ele = document.getElementById(divID + i.toString());
-                    if (ele.value )
-                    convertToAnimal(ele.value);
+                    
+                    if (ele.value ) {
+                        convertToAnimal(ele.value);
+                    }
                 }
             } catch (ex) {
                 console.log('Error happens: ' + ex.toString());
