@@ -189,16 +189,18 @@ Retrieved 2026-04-25, License - CC BY-SA 4.0
         function saveState() {
             let str = document.getElementById('htmlSource').value;
 
-            let arr = str.trim().split(' ');
+            let arr = str.trim().split(/\n/);
             let result = '';
             arr.forEach((str, idx) => {
-                let tmp = str.trim(/\s+/);
+                let tmp = str.trim();
                 
                 if (tmp[0] === '[') {
                     result += '|';
+                } else if (tmp.length >= 1 && tmp[tmp.length - 1] === ']') {
+                    result += '>';
                 }
-                result += tmp;
 
+                result += tmp;
             });
 
             result = result.slice(1);
@@ -206,11 +208,26 @@ Retrieved 2026-04-25, License - CC BY-SA 4.0
         }
 
         function formatHTML(tdobs) {
+            let arr = tdobs.split(/|+/);
+            let result = '';
             
-            return tdobs;
-        }
+            arr.forEach((str, idx) => {
+                let tmp = str.trim().split('>');
+                
+                if (tmp.length <= 1) return;
+                
+                result += tmp[0].trim();
+                result += '\n';
 
-    
+                let tmp2 = tmp.split(/\n/);
+                tmp2.forEach((s, i) => {
+                    result += s.trim()
+                    result += '\n';
+                });
+            });
+
+            return result;
+        }
 
         let myHtmlString = localStorage.getItem("tdob_rows");
         const $output = document.getElementById('Note-1');
