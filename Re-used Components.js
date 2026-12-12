@@ -639,6 +639,7 @@ class DateValues {
             bValid = false;
         } else { 
             let [bVlid, grMonthIdx] = CulaUnit.isValidElteYear(elteMonth, arrayDOBStr[2]);
+            
             if (bVlid == DateValues.ERROR) { 
                 errorMsg = 'Wrong Elte year entered';
                 bValid = false;
