@@ -2010,7 +2010,7 @@ class Life {
             result = Life.ANIMAL_NAMES[DateValues.Constants.ONE_YEAR_IN_MONTHS - tempo];
         }
 
-        if (bDavid == true && result.indexOf('Monkey') >= 0) {
+        if (bDavid == true && result.indexOf('Ki-ki') >= 0) {
             result = CROCO_THE_ANIMAL;
         } 
 
