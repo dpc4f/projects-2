@@ -624,15 +624,15 @@ class DateValues {
         return 0 <= paramMonth && paramMonth < DateValues.Constants.ONE_YEAR_IN_MONTHS;
     }
 
-    static isValidElteDateString(strDOB) {
+    static isValidElteDateString(strNgayNhi) {
         let bValid = true;
         let errorMsg = null;
-        let elteDOB = strDOB.trim().split(' ');
+        // let elteDOB = strDOB.trim().split(' ');
         
-        if (elteDOB.split(/\s+/).length < 3) {
+        if (strNgayNhi.split(/\s+/).length < 3) {
             errorMsg = 'Please use the format "M1 27 current_year+6"';
             bValid = false;
-        } else if (DateValues.getElteFromElteMonth(elteDOB[0]) == DateValues.ERROR) {
+        } else if (DateValues.getElteFromElteMonth(strNgayNhi[0]) == DateValues.ERROR) {
             errorMsg = 'Wrong Elte month entered';
             bValid = false;
         }
