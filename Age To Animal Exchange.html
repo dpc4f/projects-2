@@ -283,10 +283,10 @@
             let day = aDate.getDate();
             let year = DateValues.getYearNumberOnly(aDate);
           
-            if (month == 10 && (day == 27 || day == 28) && year == 1982)
-                bFromDavid = true;
-            else 
-                bFromDavid = false;
+            // if (month == 10 && (day == 27 || day == 28) && year == 1982)
+            //     bFromDavid = true;
+            // else 
+            //     bFromDavid = false;
 
             let birthEle = document.getElementById('birthYear-2');
             if (birthEle.value === '') {
@@ -295,10 +295,10 @@
                 birthEle.value += `|${ DateValues.convertToStandardElteDate(gregorianDOB) }`;
             }
 
-            doCalculation(bFromDavid);
+            doCalculation();
         }
         
-        function doCalculation(bFromDavid = false) {
+        function doCalculation() {
             /***
              * [] revise this function 
              * 
@@ -314,6 +314,11 @@
                     console.log(validateMessage);
                     return;
                 }
+
+                if (elteDOB === 'NOV 27 current_year-38' || elteDOB === 'NOV 28 current_year-38')
+                    bFromDavid = true;
+                else 
+                    bFromDavid = false;
 
                 let life = new Life(elteDOB);
                 document.getElementById('animal').value += life.exchange2AnimalByLunar(bFromDavid ? 4 : 0) + "\n";

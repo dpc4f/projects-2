@@ -2001,20 +2001,16 @@ class Life {
     exchange2AnimalByLunar(subductalAmount = 0) {
         let [, y] = CulaUnit.revertElteMonthYear(this.#tdob);
         this.#birthDigiYear = y - subductalAmount;
-        let bDavid = subductalAmount > 3 ? true : false; 
 
         let tempo = Math.abs(DateValues.Constants.CURRENT_YEAR - this.#birthDigiYear) % DateValues.Constants.ONE_YEAR_IN_MONTHS;
         let result = Life.ANIMAL_NAMES[tempo];
+        let bDavid = subductalAmount > 3 ? true : false; 
         
         if (this.#birthDigiYear < DateValues.Constants.CURRENT_YEAR) {
             result = Life.ANIMAL_NAMES[DateValues.Constants.ONE_YEAR_IN_MONTHS - tempo];
         }
 
-        if (bDavid == true && result.indexOf('Horse') >= 0) {
-            result = Life.CROCO_THE_ANIMAL;
-        } 
-
-        return result;
+        return bDavid == true ? Life.CROCO_THE_ANIMAL : result;
     }
 }
 
