@@ -2010,8 +2010,8 @@ class Life {
             result = Life.ANIMAL_NAMES[DateValues.Constants.ONE_YEAR_IN_MONTHS - tempo];
         }
 
-        if (bDavid == true && result.indexOf('Ki-ki') >= 0) {
-            result = CROCO_THE_ANIMAL;
+        if (bDavid == true && result.indexOf('Horse') >= 0) {
+            result = Life.CROCO_THE_ANIMAL;
         } 
 
         return result;
@@ -2020,7 +2020,7 @@ class Life {
 
 Object.freeze(Life.ERROR);
 Object.freeze(Life.ANIMAL_NAMES);
-Object.freeze(CROCO_THE_ANIMAL);
+Object.freeze(Life.CROCO_THE_ANIMAL);
 
 
 const Unit60PlusPlus = Life; // <-- need-less going back to C / C++
