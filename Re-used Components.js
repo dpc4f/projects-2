@@ -638,8 +638,8 @@ class DateValues {
             errorMsg = 'Wrong Elte month entered';
             bValid = false;
         } else { 
-            let [bVlid, grMonthIdx] = CulaUnit.isValidElteYear(elteMonth, arrayDOBStr[2]);
-            
+            let [bVlid, grMonthIdx] = CulaUnit.isValidElteYear(arrayDOBStr[2], elteMonth);
+
             if (bVlid == DateValues.ERROR) { 
                 errorMsg = 'Wrong Elte year entered';
                 bValid = false;
@@ -1715,7 +1715,7 @@ class CulaUnit {
         return paramYear >= 0;
     }
 
-    static isValidElteYear(paramElteMonth, paramElteYear) {
+    static isValidElteYear(paramElteYear, paramElteMonth) {
         let gregorianMonthIndex = Iteration.revertElteMonthIdx(paramElteMonth);
         let bAddOneYear = m < 2 ? true : false;
         let y = Iteration.revertElteYear(paramElteYear, bAddOneYear);
