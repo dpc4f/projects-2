@@ -1933,6 +1933,7 @@ class Life {
      * 
      */
 
+    static CROCO_THE_ANIMAL = 'Crocodile';
     static #NUMBER_OF_YEARS_STARTING_CURRENT_YEAR = 76; // 100 - (500 + 2000) / 100 + 1
     static ERROR = -1;
 
@@ -2000,6 +2001,7 @@ class Life {
     exchange2AnimalByLunar(subductalAmount = 0) {
         let [, y] = CulaUnit.revertElteMonthYear(this.#tdob);
         this.#birthDigiYear = y - subductalAmount;
+        let bDavid = subductalAmount > 3 ? true : false; 
 
         let tempo = Math.abs(DateValues.Constants.CURRENT_YEAR - this.#birthDigiYear) % DateValues.Constants.ONE_YEAR_IN_MONTHS;
         let result = Life.ANIMAL_NAMES[tempo];
@@ -2008,12 +2010,18 @@ class Life {
             result = Life.ANIMAL_NAMES[DateValues.Constants.ONE_YEAR_IN_MONTHS - tempo];
         }
 
+        if (bDavid == true && result.indexOf('Monkey') >= 0) {
+            result = CROCO_THE_ANIMAL;
+        } 
+
         return result;
     }
 }
 
 Object.freeze(Life.ERROR);
 Object.freeze(Life.ANIMAL_NAMES);
+Object.freeze(CROCO_THE_ANIMAL);
+
 
 const Unit60PlusPlus = Life; // <-- need-less going back to C / C++
 const DDAi = DoubleIteration; // <-- /đi ai/
