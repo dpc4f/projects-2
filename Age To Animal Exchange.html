@@ -169,7 +169,7 @@
             </div>
             <button class="inputElte" onclick="placeDOBIntoArray()">Place Into Array</button>
             <button class="removeElte" onclick="excludeDOBOutOfArray()">Exclude From Array</button>
-            <button class="inputElte" onclick="copypaste2BirthYear(document.getElementById('gregorianDOB').value)">COPYpaste</button>
+            <button class="inputElte" onclick="copypaste2BirthYear()">COPYpaste</button>
             <input type="text" id="birthYear" value="current_year, 2020" disabled>
             <input id="birthYear-2" disabled value="">
             <button id="fromDavis" class="inputElte-2" onclick="doCalculation('true')" disabled>Of David</button>
@@ -230,11 +230,13 @@
         function placeDOBIntoArray() {
             let inp = document.createElement('input');
             inp.type = 'text';
-            inp.id = "gregorianDOB" + (++count).toString();
+            inp.id = "gregorianDOB-" + (++count).toString();
             inp.placeholder = "Dec 13 2011";
             inp.oninput = "checkValue()";
             let di = document.getElementById('tdob-holder');
             di.appendChild(inp);
+
+            // let 
         }
 
         function excludeDOBOutOfArray() {
@@ -243,9 +245,19 @@
             
             btn.remove();
         }
+
+        function copypaste2BirthYear() {
+            let i = 0;
+            let divID = 'gregorianDOB-';
+
+            for (; i < count; ++i) {    
+                let ele = document.getElementById(divID + i.toString());
+                convertToAnimal(ele.value);
+            }
+        }
         
         let bFromDavid;
-        function copypaste2BirthYear(gregorianDOB)
+        function convertToAnimal(gregorianDOB)
         {
             const aDate = new Date(gregorianDOB);
             let month = aDate.getMonth();
@@ -257,7 +269,7 @@
             else 
                 bFromDavid = false;
 
-            document.getElementById('birthYear-2').value = DateValues.convertToStandardElteDate(gregorianDOB);
+            document.getElementById('birthYear-2').value += `|${ DateValues.convertToStandardElteDate(gregorianDOB) }`;
 
             doCalculation();
         }
@@ -268,16 +280,19 @@
              * 
              * */ // --> done // --> revise the 2nd time
 
-            const elteDOB = document.getElementById('birthYear-2').value.trim();
-            const [birthMonth, birthYear] = UnytValues.revertElteMonthYear(elteDOB);
+            const elteDOBArray = document.getElementById('birthYear-2').value.trim().split('|');
+            
+            for (let elteDOB in elteDOBArray) {
+                const [birthMonth, birthYear] = UnytValues.revertElteMonthYear(elteDOB);
 
-            if (birthMonth === -1 || elteDOB.split(/\s+/).length < 3) {
-                alert('Please use the format "M1 27 current_year+6"');
-                return;
+                if (birthMonth === -1 || elteDOB.split(/\s+/).length < 3) {
+                    alert('Please use the format "M1 27 current_year+6"');
+                    return;
+                }
+
+                let life = new Life(elteDOB);
+                document.getElementById('animal').value += life.exchange2AnimalByLunar(bFromDavid ? 4 : 0);
             }
-
-            let life = new Life(elteDOB);
-            document.getElementById('animal').value = life.exchange2AnimalByLunar(bFromDavid ? 4 : 0);
         }
 
       
