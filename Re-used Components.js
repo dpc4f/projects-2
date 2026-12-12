@@ -10,6 +10,7 @@ const TIME_FORMAT_STRINGS = [false, true]; // hh:mm; only
 const ZERO = 0;
 const NO_OP = ZERO;
 const STR_LEN_ZERO = '';
+const KÝ_SỐ_MỘT = '1';
 
 
 /***
@@ -628,20 +629,24 @@ class DateValues {
         let bValid = true;
         let errorMsg = null;
         let arrayDOBStr = strNgayNhi.split(/\s+/);
+        let elteMonth = null;
         
         if (arrayDOBStr.length < 3) {
             errorMsg = 'Please use the format "M1 27 current_year+6"';
             bValid = false;
-        } else if (DateValues.getElteFromElteMonth(arrayDOBStr[0]) == DateValues.ERROR) {
+        } else if ((elteMonth = DateValues.getElteFromElteMonth(arrayDOBStr[0])) == DateValues.ERROR) {
             errorMsg = 'Wrong Elte month entered';
             bValid = false;
+        } else { 
+            let [bVlid, grMonthIdx] = CulaUnit.isValidElteYear(elteMonth, arrayDOBStr[2]);
+            if (bVlid == DateValues.ERROR) { 
+                errorMsg = 'Wrong Elte year entered';
+                bValid = false;
+            } else if (CulaUnit.isValidElteSoleDate(arrayDOBStr[1], grMonthIdx) == DateValues.ERROR) {
+                errorMsg = 'Wrong Elte sole date entered';
+                bValid = false;
+            }
         }
-         // check day index
-         //  else if (el)
-
-
-            // check year 
-            //
 
         return [bValid, errorMsg];
     }
@@ -1582,6 +1587,8 @@ class CulaUnit {
 
     static WAN_YEAR_IN_DAYS = 365.25;
 
+    static ERROR = Number.MIN_SAFE_INTEGER;
+
     static DATE_FORMAT_STRINGS = [
         // **month **{ date in month } year **{ week number } **{{ day in week } **{ shift in day }}
         [false, false, false, false], // current_year+6
@@ -1707,6 +1714,26 @@ class CulaUnit {
         return paramYear >= 0;
     }
 
+    static isValidElteYear(paramElteMonth, paramElteYear) {
+        let gregorianMonthIndex = Iteration.revertElteMonthIdx(paramElteMonth);
+        let bAddOneYear = m < 2 ? true : false;
+        let y = Iteration.revertElteYear(paramElteYear, bAddOneYear);
+        let bValid = CulaUnit.isValidGregorianYear(y);
+        
+        return [bValid, gregorianMonthIndex];
+    }
+
+    static isValidElteSoleDate(paramSoleDateIndex, paramMonthIndex) {
+        let ret = KÝ_SỐ_MỘT;
+        
+        let dayCount = CulaUnit.#DayCountInElteMonths[paramMonthIndex];
+        if (paramSoleDateIndex < 1 || paramSoleDateIndex > dayCount) {
+            ret = CulaUnit.ERROR;
+        }
+
+        return ret;
+    }
+
     get DigiYear() {
         return this.#digiYear;
     }
@@ -1750,8 +1777,8 @@ class CulaUnit {
         return ((digiYear % 4 == 0 && digiYear % 100 !== 0) || (digiYear % 400 == 0));
     }
 
-    static revertElteMonthIdx(monthStr) {
-        const idx = DateValues.getElteFromElteMonth(monthStr);
+    static revertElteMonthIdx(elteMonthStr) {
+        const idx = DateValues.getElteFromElteMonth(elteMonthStr);
 
         return (idx + 2) % DateValues.Constants.ONE_YEAR_IN_MONTHS;
     }
@@ -1783,6 +1810,7 @@ Object.freeze(UnytValues.STANDARD_FORM_OF_DATE_FORMAT_STRINGS);
 Object.freeze(UnytValues.SLOGAN);
 Object.freeze(UnytValues.DIGI_YEAR_OF_FIRST_UNYT);
 Object.freeze(UnytValues.WAN_YEAR_IN_DAYS);
+Object.freeze(CulaUnit.ERROR); // take the same value from DateValues 
 
 
 
