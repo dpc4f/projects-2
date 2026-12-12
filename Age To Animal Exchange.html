@@ -266,7 +266,7 @@
                 for (; i < count; i++) {    
                     let ele = document.getElementById(divID + i.toString());
                     
-                    if (ele.value ) {
+                    if (ele.value !== '') {
                         convertToAnimal(ele.value);
                     }
                 }
@@ -288,7 +288,12 @@
             else 
                 bFromDavid = false;
 
-            document.getElementById('birthYear-2').value += `|${ DateValues.convertToStandardElteDate(gregorianDOB) }`;
+            let birthEle = document.getElementById('birthYear-2');
+            if (birthEle.value === '') {
+                birthEle.value = DateValues.convertToStandardElteDate(gregorianDOB);
+            } else {
+                birthEle.value += `|${ DateValues.convertToStandardElteDate(gregorianDOB) }`;
+            }
 
             doCalculation();
         }

@@ -627,12 +627,12 @@ class DateValues {
     static isValidElteDateString(strNgayNhi) {
         let bValid = true;
         let errorMsg = null;
-        // let elteDOB = strDOB.trim().split(' ');
+        let arrayDOBStr = strNgayNhi.split(/\s+/);
         
-        if (strNgayNhi.split(/\s+/).length < 3) {
+        if (arrayDOBStr.length < 3) {
             errorMsg = 'Please use the format "M1 27 current_year+6"';
             bValid = false;
-        } else if (DateValues.getElteFromElteMonth(strNgayNhi[0]) == DateValues.ERROR) {
+        } else if (DateValues.getElteFromElteMonth(arrayDOBStr[0]) == DateValues.ERROR) {
             errorMsg = 'Wrong Elte month entered';
             bValid = false;
         }
