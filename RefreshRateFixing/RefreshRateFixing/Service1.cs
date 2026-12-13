@@ -15,12 +15,6 @@ using System.ServiceProcess;
 
 namespace RefreshRateFixing
 {
-
-
-
-
- 
-
     public partial class Service1 : ServiceBase
     {
         public Service1()
@@ -30,6 +24,25 @@ namespace RefreshRateFixing
 
         protected override void OnStart(string[] args)
         {
+            /*
+             * 
+             * static DIGI_YEAR_OF_FIRST_UNYT = 2024;
+             * --> the first DDAi began from 2024
+             *
+             * [algorithm]
+             *   + get the first year of the recent DDAi
+             *   + add to 5
+             *   + check if it's the recent year
+             *     - case YES <-- print a log message
+             *     - case NO <-- each week begun by Thaw print remaining months 'N' days
+             * 
+             */
+
+            // [; nr] implement the algorithm
+            //          --> investigate the logging utility NLogger
+            //
+
+
         }
 
         protected override void OnStop()
