@@ -2233,6 +2233,7 @@ class VoCuc { // Vô Cực
     static FIRST_CANCHI_YEAR_OF_THE_FIRST_VOCUC = '丙午'; // Bính Ngọ
 
     #digiYear; // first year of the VoCuc
+    #textFileOfRules = '';
 
     constructor(nCount = 0) { // nCount == 0, VoCuc dau tien
 
@@ -2246,12 +2247,18 @@ class VoCuc { // Vô Cực
 
 
     /***
-     * 
-     * [; nr] implement method to manage rules
+     * [; nr] implement methods to manage rules
      * 
      * 
      */
 
+    get TextFile() {
+        return this.#textFileOfRules;
+    }
+
+    set TextFile(value) {
+        this.#textFileOfRules = value;
+    }
 
     readRulesFromTextFile() {
 
