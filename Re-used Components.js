@@ -1974,7 +1974,7 @@ class Life {
         if (!this.#elteDobArray || this.#elteDobArray.length == 0) return;
 
         let subductalAmount = 0;
-        this.#elteDobArray.foreach((dob, idx) => {
+        this.#elteDobArray.forEach((dob, idx) => {
             if (dob === 'NOV 27 current_year-38' || dob === 'NOV 28 current_year-38') {
                 bDavid ? subductalAmount = 4 : subductalAmount = 0;
             }
