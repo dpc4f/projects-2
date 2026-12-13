@@ -53,7 +53,7 @@ namespace MiddleDDAiNotifier
         protected void WriteToTex(string data = null)
         {
             // Set a variable to the Documents path.
-            string docPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string docPath = "C:\\DDAiNotifier\\";
 
             // Write the string array to a new file named "WriteLines.txt".
             using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiNotifier.tex"), true))
@@ -95,8 +95,8 @@ namespace MiddleDDAiNotifier // Note to change to your project's namespace
             // 2. Instantiate the service installer (specific to the current service)
             serviceInstaller = new ServiceInstaller();
             // The following ServiceName must match the ServiceName property in your service code exactly
-            serviceInstaller.ServiceName = "Refresh Rate Fix-ing";
-            serviceInstaller.DisplayName = "Fix Of Monitor-R-Rate";
+            serviceInstaller.ServiceName = "DDAiNotifier";
+            serviceInstaller.DisplayName = "Middle Of DDAi Announcer";
             serviceInstaller.StartType = ServiceStartMode.Automatic; // Or Automatic
 
             // 3. Add them to the installer collection
