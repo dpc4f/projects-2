@@ -2260,13 +2260,56 @@ class VoCuc { // Vô Cực
         this.#textFileOfRules = value;
     }
 
-    readRulesFromTextFile() {
+    readRulesFromTextFile(txtFile = null) {
 
     }
 
-    exportRuleToText() {
+    exportRuleToText(txtFile = null) {
 
     }
+
+     function loadNote() {
+            const $output = document.getElementById('note');
+            const $source = document.getElementById('htmlSource');
+            document.getElementById('file').onchange = function () {
+                var file = this.files[0];
+
+                var reader = new FileReader();
+
+                reader.onload = function () {
+                    const text = this.result;
+                    $source.value = text;
+                    $output.innerHTML = text;
+
+                    var lines = text.split('\r\n');
+                    for (var line = 0; line < lines.length; line++) {
+                        console.log(lines[line]);
+                    }
+                };
+
+                reader.readAsText(file);
+            };
+        }
+
+        function clearNote() {
+            document.getElementById("note").innerHTML = "";
+            document.getElementById("htmlSource").value = "";
+            document.getElementById("file").value = "";
+        }
+
+        function exportText() {
+            var text = document.getElementById("htmlSource").value;
+            var blob = new Blob([text], { type: "text/plain" });
+            var link = document.createElement("a");
+
+            link.href = URL.createObjectURL(blob);
+            link.download = "wand tranh's note.tex";
+            document.body.appendChild(link);
+            link.click();
+
+            document.body.removeChild(link);
+        }
+
 
 }
 

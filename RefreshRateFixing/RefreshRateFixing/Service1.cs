@@ -17,6 +17,8 @@ namespace RefreshRateFixing
 {
     public partial class Service1 : ServiceBase
     {
+        public const int FIRST_YEAR_FIRST_DDAi = 2024;
+
         public Service1()
         {
             InitializeComponent();
