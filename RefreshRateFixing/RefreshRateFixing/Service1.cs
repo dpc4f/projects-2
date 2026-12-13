@@ -44,6 +44,7 @@ namespace MiddleDDAiNotifier
             // [; nr] implement the algorithm
             //          --> investigate the logging utility NLogger
             //
+           
 
             string strTime = await TimeServerReader.ReadTime();
             WriteToTex(strTime);
@@ -52,19 +53,28 @@ namespace MiddleDDAiNotifier
         protected void WriteToTex(string data = null)
         {
             // Set a variable to the Documents path.
-            string docPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string docPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
 
             // Write the string array to a new file named "WriteLines.txt".
-            using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiTracker.tex")))
+            using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiNotifier.tex"), true))
             {
-                    outputFile.WriteLine(data ?? string.Empty);
+                outputFile.WriteLine(data ?? string.Empty);
+                outputFile.Close();
             }
         }
 
         protected override void OnStop()
         {
         }
+
+        
     }
+
+    /***
+     *[ref link]
+     *  https://www.aspsnippets.com/Articles/1442/Write-to-Log-File-Text-File-using-Windows-Service-in-C-and-VBNet/#google_vignette
+     *
+     */
 }
 
 namespace MiddleDDAiNotifier // Note to change to your project's namespace
