@@ -28,10 +28,22 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            this.components = new System.ComponentModel.Container();
+            this.tmrCounter = new System.Windows.Forms.Timer(this.components);
+            // 
+            // tmrCounter
+            // 
+            this.tmrCounter.Interval = 10000;
+            this.tmrCounter.Tick += new System.EventHandler(this.tmrCounter_Tick);
+            // 
+            // Service1
+            // 
             this.ServiceName = "Service1";
+
         }
 
         #endregion
+
+        private System.Windows.Forms.Timer tmrCounter;
     }
 }

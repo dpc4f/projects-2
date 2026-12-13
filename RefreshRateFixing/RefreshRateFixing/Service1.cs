@@ -65,9 +65,14 @@ namespace MiddleDDAiNotifier
 
         protected override void OnStop()
         {
+            tmrCounter.Dispose();
         }
 
-        
+        private async void tmrCounter_Tick(object sender, EventArgs e)
+        {
+            string strTime = await TimeServerReader.ReadTime();
+            WriteToTex(strTime);
+        }
     }
 
     /***
