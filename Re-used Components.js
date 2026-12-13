@@ -1944,8 +1944,11 @@ class Life {
      * tdob is an Elte array; will have update(s) ...
      *
      */
-    #tdob;
+    #tdobString;
     #birthDigiYear; // Gregorian value
+    #elteDobArray;
+    #correspondingAnimalArray;
+    #cdob;
 
     static ANIMAL_NAMES = [
         "Mouse / Rat / Capybara", "Ox / Bull / Buffalo / Cow / Bison",
@@ -1954,30 +1957,19 @@ class Life {
         "Rooster / Chicken / Hen", "Dodge / Deer / Reindeer / Duck / Ki-ki", "Pig / Boar in ð Wilderness"
     ];
 
-    constructor(timeDurationOfBirth) {
-        this.#tdob = timeDurationOfBirth;
+    constructor(timeDurationOfBirth, bElteDateForm = true) {
+        this.#tdobString = timeDurationOfBirth.trim();
 
-        /*
-        const elteDOBArray = document.getElementById('birthYear-2').value.trim().split('|');
-            document.getElementById('animal').value = '';
-            
-            elteDOBArray.forEach((elteDOB, idx) => {
-                let [bRightFormat, validateMessage] = DateValues.isValidElteDateString(elteDOB);
-                
-                if (bRightFormat == false) {
-                    console.log(validateMessage);
-                    return;
-                }
-
-                if (elteDOB === 'NOV 27 current_year-38' || elteDOB === 'NOV 28 current_year-38')
-                    bFromDavid = true;
-                else 
-                    bFromDavid = false;
-
-                let life = new Life(elteDOB);
-                document.getElementById('animal').value += life.exchange2AnimalByLunar(bFromDavid ? 4 : 0) + "\n";
+        if (bElteDateForm == true) {
+            this.#elteDobArray = this.#tdobString.split('|');
+        } else {
+            /* convert from Gregorian date format to Elte date format */
+            let tmpArray = timeDurationOfBirth.trim().split('|');
+            tmpArray.forEach((dob) => {
+                this.#elteDobArray += DateValues.convertToStandardElteDate(dob);
+                this.#elteDobArray += '|';
             });
-        */
+        }
     }
 
     static lifeSpan() {
@@ -1987,13 +1979,45 @@ class Life {
         return Life.#NUMBER_OF_YEARS_STARTING_CURRENT_YEAR - Math.floor((digiYear - DateValues.CURRENT_YEAR) / 100);
     }
 
-    calculateAge() { // Time Duration Of Birth
+    acquireBirthDate(dateOfBirth = null) {
+        let ret = false;
 
-        if (!this.#tdob || typeof this.#tdob !== 'string') {
+        if (dateOfBirth !== null) {
+            if (typeof dateOfBirth === "string" && DateValues.isValidElteDateString(dateOfBirth)) {
+                this.#cdob = dateOfBirth;
+                ret = true;
+            } else {
+                try { // dateOfBirth might be an index
+                    this.#cdob = this.#cdob = this.#elteDobArray[dateOfBirth];
+                    ret = true;
+                } catch (ex) {
+                    console.log('dateOfBirth might not a number OR several-thing else happens ...')
+                }
+
+                return ret;
+            }
+        }
+
+        // dateOfBirth == null
+        if (this.#elteDobArray && this.#elteDobArray.length > 0) { // get the default which is the first element of #elteDobArray
+            this.#cdob = this.#elteDobArray[ZERO];
+            ret = true;
+        }
+
+        return ret;
+    }
+
+     /***
+      * dateOfBirth might be an elte date string; a number used as the index; a null value
+      * 
+      */
+    calculateAge(dateOfBirth = ZERO) { // Time Duration Of Birth
+
+        if (acquireBirthDate(dateOfBirth) == false) {
             return [Life.ERROR, 'Please enter a birth date'];
         }
 
-        const arr = this.#tdob.trim().split(/\s+/);
+        const arr = this.#cdob.trim().split(/\s+/);
         const m = DateValues.getElteFromElteMonth(arr[0]);
 
         if (m === -1 || arr.length < 3) {
@@ -2020,8 +2044,17 @@ class Life {
         return [dayDiff, yearsOld, residuce, roundingYearsOld];
     }
 
-    exchange2AnimalByLunar(subductalAmount = 0) {
-        let [, y] = CulaUnit.revertElteMonthYear(this.#tdob);
+    exchange2AnimalByLunar(subductalAmount = 0, index = ZERO) {
+
+        if (!this.#elteDobArray || typeof this.#elteDobArray.length == ZERO) {
+            return [Life.ERROR, 'Please enter certain birth date'];
+        }
+
+        if (!acquireBirthDate(index)) {
+            return [Life.ERROR, 'Mistake occurrs in acquiring the birth date'];
+        }
+
+        let [, y] = CulaUnit.revertElteMonthYear(this.#cdob);
         this.#birthDigiYear = y - subductalAmount;
 
         let tempo = Math.abs(DateValues.Constants.CURRENT_YEAR - this.#birthDigiYear) % DateValues.Constants.ONE_YEAR_IN_MONTHS;
