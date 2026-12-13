@@ -172,7 +172,7 @@
             <button class="inputElte" onclick="copypaste2BirthYear()">COPYpaste</button>
             <input type="text" id="birthYear" value="current_year, 2020" disabled>
             <input id="birthYear-2" disabled value="">
-            <button id="fromDavis" class="inputElte-2" onclick="doCalculation('true')" disabled>Of David</button>
+            <button id="fromDavis" class="inputElte-2" onclick="doCalculation('true')" disabled hidden>Of David</button>
             <textarea id="animal" class="html-viewer" disabled placeholder="Loading ..."></textarea>
         </div>
     </div>
@@ -229,7 +229,7 @@
         let count = 0;
         function placeDOBIntoArray() {
             if (count == 0) {
-                // clear content of placeholder due to new value arrives
+                // clear content of input birthYear-2 due to new value arrives
                 document.getElementById('birthYear-2').value = '';
             }
 
@@ -352,4 +352,3 @@
 </html>
 
 
-<input type="text" id="gregorianDOB-1" placeholder="Dec 13 2011" oninput="checkValues()">
