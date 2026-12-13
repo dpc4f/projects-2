@@ -1978,9 +1978,11 @@ class Life {
             if (dob === 'NOV 27 current_year-38' || dob === 'NOV 28 current_year-38') {
                 bDavid ? subductalAmount = 4 : subductalAmount = 0;
             }
-            this.#correspondingAnimalArray.push(this.exchangeToAnimalByLunar(subductalAmount, idx));
-        });
-        
+
+            this.#correspondingAnimalArray 
+                ? this.#correspondingAnimalArray = this.exchangeToAnimalByLunar(subductalAmount, idx)
+                : this.#correspondingAnimalArray.push(this.exchangeToAnimalByLunar(subductalAmount, idx));
+        });  
     }
 
     static lifeSpan() {
