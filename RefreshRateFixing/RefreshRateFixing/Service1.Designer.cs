@@ -1,4 +1,4 @@
-﻿namespace RefreshRateFixing
+﻿namespace MiddleDDAiNotifier
 {
     partial class Service1
     {

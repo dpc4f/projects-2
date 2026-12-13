@@ -8,7 +8,7 @@ using System.ComponentModel;
 using System.Configuration.Install;
 using System.ServiceProcess;
 
-namespace RefreshRateFixing
+namespace MiddleDDAiNotifier
 {
     static class Program
     {

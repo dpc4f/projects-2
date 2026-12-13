@@ -12,8 +12,9 @@ using System.Collections;
 using System.ComponentModel;
 using System.Configuration.Install;
 using System.ServiceProcess;
+using System.IO;
 
-namespace RefreshRateFixing
+namespace MiddleDDAiNotifier
 {
     public partial class Service1 : ServiceBase
     {
@@ -24,7 +25,7 @@ namespace RefreshRateFixing
             InitializeComponent();
         }
 
-        protected override void OnStart(string[] args)
+        protected override async void OnStart(string[] args)
         {
             /*
              * 
@@ -44,7 +45,20 @@ namespace RefreshRateFixing
             //          --> investigate the logging utility NLogger
             //
 
+            string strTime = await TimeServerReader.ReadTime();
+            WriteToTex(strTime);
+        }
 
+        protected void WriteToTex(string data = null)
+        {
+            // Set a variable to the Documents path.
+            string docPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+            // Write the string array to a new file named "WriteLines.txt".
+            using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiTracker.tex")))
+            {
+                    outputFile.WriteLine(data ?? string.Empty);
+            }
         }
 
         protected override void OnStop()
@@ -53,7 +67,7 @@ namespace RefreshRateFixing
     }
 }
 
-namespace RefreshRateFixing // Note to change to your project's namespace
+namespace MiddleDDAiNotifier // Note to change to your project's namespace
 {
     [RunInstaller(true)]
     public class ProjectInstaller : Installer
