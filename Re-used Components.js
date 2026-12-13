@@ -2244,6 +2244,23 @@ class VoCuc { // Vô Cực
         return DateValues.Constants.GetCurrentYearString() + '+' + (this.#digiYear + 23 - DateValues.CURRENT_YEAR);
     }
 
+
+    /***
+     * 
+     * [; nr] implement method to manage rules
+     * 
+     * 
+     */
+
+
+    readRulesFromTextFile() {
+
+    }
+
+    exportRuleToText() {
+
+    }
+
 }
 
 
