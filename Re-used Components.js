@@ -1956,6 +1956,28 @@ class Life {
 
     constructor(timeDurationOfBirth) {
         this.#tdob = timeDurationOfBirth;
+
+        /*
+        const elteDOBArray = document.getElementById('birthYear-2').value.trim().split('|');
+            document.getElementById('animal').value = '';
+            
+            elteDOBArray.forEach((elteDOB, idx) => {
+                let [bRightFormat, validateMessage] = DateValues.isValidElteDateString(elteDOB);
+                
+                if (bRightFormat == false) {
+                    console.log(validateMessage);
+                    return;
+                }
+
+                if (elteDOB === 'NOV 27 current_year-38' || elteDOB === 'NOV 28 current_year-38')
+                    bFromDavid = true;
+                else 
+                    bFromDavid = false;
+
+                let life = new Life(elteDOB);
+                document.getElementById('animal').value += life.exchange2AnimalByLunar(bFromDavid ? 4 : 0) + "\n";
+            });
+        */
     }
 
     static lifeSpan() {
