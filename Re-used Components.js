@@ -1957,7 +1957,7 @@ class Life {
         "Rooster / Chicken / Hen", "Dodge / Deer / Reindeer / Duck / Ki-ki", "Pig / Boar in ð Wilderness"
     ];
 
-    constructor(timeDurationOfBirth, bElteDateForm = true) {
+    constructor(timeDurationOfBirth, bElteDateForm = true, bDavid = false) {
         this.#tdobString = timeDurationOfBirth.trim();
 
         if (bElteDateForm == true) {
@@ -1970,6 +1970,17 @@ class Life {
                 this.#elteDobArray += '|';
             });
         }
+
+        if (!this.#elteDobArray || this.#elteDobArray.length == 0) return;
+
+        let subductalAmount = 0;
+        this.#elteDobArray.foreach((dob, idx) => {
+            if (dob === 'NOV 27 current_year-38' || dob === 'NOV 28 current_year-38') {
+                bDavid ? subductalAmount = 4 : subductalAmount = 0;
+            }
+            this.#correspondingAnimalArray.push(this.exchangeToAnimalByLunar(subductalAmount, idx));
+        });
+        
     }
 
     static lifeSpan() {
@@ -2044,7 +2055,7 @@ class Life {
         return [dayDiff, yearsOld, residuce, roundingYearsOld];
     }
 
-    exchange2AnimalByLunar(subductalAmount = 0, index = ZERO) {
+    exchangeToAnimalByLunar(subductalAmount = 0, index = ZERO) {
 
         if (!this.#elteDobArray || typeof this.#elteDobArray.length == ZERO) {
             return [Life.ERROR, 'Please enter certain birth date'];
