@@ -13,12 +13,14 @@ using System.ComponentModel;
 using System.Configuration.Install;
 using System.ServiceProcess;
 using System.IO;
+using System.Threading;
 
 namespace MiddleDDAiNotifier
 {
     public partial class Service1 : ServiceBase
     {
         public const int FIRST_YEAR_FIRST_DDAi = 2024;
+        private System.Threading.Timer stateTimer = null;
 
         public Service1()
         {
@@ -45,34 +47,41 @@ namespace MiddleDDAiNotifier
             //          --> investigate the logging utility NLogger
             //
            
+            //string strTime = await TimeServerReader.ReadTime();
+            //WriteToTex(strTime);
 
-            string strTime = await TimeServerReader.ReadTime();
-            WriteToTex(strTime);
+            //timer = new System.Timers.Timer(10000);
+            //timer.Elapsed += new ElapsedEventHandler(OnTimedEvent);
+            //timer.Enabled = true;
+
+            // Create an AutoResetEvent to signal the timeout threshold in the
+            // timer callback has been reached.
+            var autoEvent = new AutoResetEvent(false);
+
+            var statusChecker = new StatusChecker(1000000);
+
+            // Create a timer that invokes CheckStatus after one second, 
+            // and every 1/4 second thereafter.
+            Console.WriteLine("{0:h:mm:ss.fff} Creating timer.\n", DateTime.Now);
+            var stateTimer = new Timer(statusChecker.CheckStatus, autoEvent, 1000, 250);
+
+            // When autoEvent signals, change the period to every half second.
+            autoEvent.WaitOne();
+            stateTimer.Change(0, 500);
+            Console.WriteLine("\nChanging period to .5 seconds.\n");
         }
 
-        protected void WriteToTex(string data = null)
-        {
-            // Set a variable to the Documents path.
-            string docPath = "C:\\DDAiNotifier\\";
+        
 
-            // Write the string array to a new file named "WriteLines.txt".
-            using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiNotifier.tex"), true))
-            {
-                outputFile.WriteLine(data ?? string.Empty);
-                outputFile.Close();
-            }
-        }
+ 
 
         protected override void OnStop()
         {
-            tmrCounter.Dispose();
+            stateTimer.Dispose();
+            Console.WriteLine("\nDestroying timer.");
         }
 
-        private async void tmrCounter_Tick(object sender, EventArgs e)
-        {
-            string strTime = await TimeServerReader.ReadTime();
-            WriteToTex(strTime);
-        }
+      
     }
 
     /***
