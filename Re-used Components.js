@@ -1947,7 +1947,7 @@ class Life {
     #tdobString;
     #birthDigiYear; // Gregorian value
     #elteDobArray;
-    #correspondingAnimalArray;
+    #correspondingAnimalArray = [];
     #cdob;
 
     static ANIMAL_NAMES = [
@@ -1979,9 +1979,7 @@ class Life {
                 bDavid ? subductalAmount = 4 : subductalAmount = 0;
             }
 
-            this.#correspondingAnimalArray 
-                ? this.#correspondingAnimalArray = this.exchangeToAnimalByLunar(subductalAmount, idx)
-                : this.#correspondingAnimalArray.push(this.exchangeToAnimalByLunar(subductalAmount, idx));
+            this.#correspondingAnimalArray.push(this.exchangeToAnimalByLunar(subductalAmount, idx));
         });  
     }
 
