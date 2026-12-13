@@ -2013,7 +2013,7 @@ class Life {
       */
     calculateAge(dateOfBirth = ZERO) { // Time Duration Of Birth
 
-        if (acquireBirthDate(dateOfBirth) == false) {
+        if (this.acquireBirthDate(dateOfBirth) == false) {
             return [Life.ERROR, 'Please enter a birth date'];
         }
 
@@ -2050,7 +2050,7 @@ class Life {
             return [Life.ERROR, 'Please enter certain birth date'];
         }
 
-        if (!acquireBirthDate(index)) {
+        if (!this.acquireBirthDate(index)) {
             return [Life.ERROR, 'Mistake occurrs in acquiring the birth date'];
         }
 
