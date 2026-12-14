@@ -23,6 +23,7 @@ namespace MiddleDDAiNotifier
         public const int FIRST_YEAR_FIRST_DDAi = 2024;
         private static System.Timers.Timer aTimer;
         private static bool boolRequestFinished = false;
+        private static int count = 0;
 
         public Service1()
         {
@@ -49,42 +50,65 @@ namespace MiddleDDAiNotifier
             //          --> investigate the logging utility NLogger
             //
 
+            TimeServerReader.Initialize();
             SetTimer();
         }
 
-        private static void SetTimer()
+        private void SetTimer()
         {
             // Create a timer with a two second interval.
-            aTimer = new System.Timers.Timer(3000);
+            aTimer = new System.Timers.Timer(1000);
             // Hook up the Elapsed event for the timer. 
-            aTimer.Elapsed += OnTimedEvent;
+            aTimer.Elapsed += this.OnTimedEvent;
             aTimer.AutoReset = true;
             aTimer.Enabled = true;
         }
 
-        private static void OnTimedEvent(Object source, ElapsedEventArgs e)
+        private void OnTimedEvent(Object source, ElapsedEventArgs e)
         {
             boolRequestFinished = false;
-            int count = 0;
 
             do
             {
                 WriteToTex();
-                System.Threading.Thread.Sleep(500);
-                string docPath = "C:\\DDAiNotifier\\";
-                // Write the string array to a new file named "WriteLines.txt".
-                using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiNotifier.tex"), true))
-                {
-                    outputFile.WriteLine("so lan thread sleep: " + (++count).ToString());
-                    outputFile.Close();
-                }
+                System.Threading.Thread.Sleep(2500);
             } while (boolRequestFinished == false);
         }
 
-        private static void OnTimedEvent_2(Object source, ElapsedEventArgs e)
+        protected async Task WriteToTex()
         {
-            //await WriteToTex();
-            WriteToTexLocalTime();
+            try
+            {
+                // Set a variable to the Documents path.
+                string docPath = "C:\\DDAiNotifier\\";
+                string fname = "DDAiNotifier-" + count.ToString() + ".tex";
+                string data = string.Empty;
+
+                using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiNotifier.tex"), true))
+                {
+                    outputFile.WriteLine(count.ToString());
+                    outputFile.Close();
+                }
+
+                data = await TimeServerReader.ReadTime();
+
+                // Write the string array to a new file named "WriteLines.txt".
+                using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, fname), true))
+                {
+                    // outputFile.WriteLine(data);
+                    Console.WriteLine(data);
+                    outputFile.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                // Console.Write(ex.ToString());
+            }
+            finally
+            {
+                boolRequestFinished = true;
+                ++count;
+            }
         }
 
         protected static void WriteToTexLocalTime()
@@ -97,26 +121,6 @@ namespace MiddleDDAiNotifier
                 outputFile.WriteLine(dt.ToString());
                 outputFile.Close();
             }
-        }
-
-        protected async static Task WriteToTex(string data = null)
-        {
-            // Set a variable to the Documents path.
-            string docPath = "C:\\DDAiNotifier\\";
-
-            if (data == null)
-            {
-                data = await TimeServerReader.ReadTime();
-            }
-
-            // Write the string array to a new file named "WriteLines.txt".
-            using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiNotifier.tex"), true))
-            {
-                outputFile.WriteLine(data ?? string.Empty);
-                outputFile.Close();
-            }
-
-            boolRequestFinished = true;
         }
 
         protected override void OnStop()
