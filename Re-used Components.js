@@ -2098,7 +2098,7 @@ class World {
      * 
      * 
      * 1000 thế giới rung động --> 300000 the number
-     * --> a BUDDHA has 3000 lives ~ 3 a tăng kỳ (3 tháng)
+     * --> a Big BUDDHA has 3000 lives ~ 3 a tăng kỳ (3 tháng)
      * --> { 1 a tăng kỳ, 1000 lives } ~ 1 tháng
      * --> 300 lives ~ .33 tháng ~ .33 x 30 == 9.9 ngày
      * 
@@ -2169,6 +2169,30 @@ class World {
 
     static getFailureNumbor() {
         return World.#D0_N0T_USE_NUMBOR;
+    }
+
+    static getATangKy() {
+        return '1k lives of a BUĐHA';
+    }
+
+    static getSevenDays() {
+        return "that's a friend we can call";
+    }
+
+    static getTwelveDays() {
+        return 'a closed friend';
+    }
+
+    static getHalfAMonth() {
+        return 'a relative';
+    }
+
+    static getAMonth(bRelationship = false) {
+        if (!bRelationship) {
+            return getATangKy();
+        }
+
+        return 'a relative';
     }
 
     static getUniversePhrase(phrase = 1) {
