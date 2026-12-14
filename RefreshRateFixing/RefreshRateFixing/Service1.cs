@@ -14,20 +14,22 @@ using System.Configuration.Install;
 using System.ServiceProcess;
 using System.IO;
 using System.Threading;
+using System.Timers;
 
 namespace MiddleDDAiNotifier
 {
     public partial class Service1 : ServiceBase
     {
         public const int FIRST_YEAR_FIRST_DDAi = 2024;
-        private System.Threading.Timer stateTimer = null;
+        private static System.Timers.Timer aTimer;
+        private static bool boolRequestFinished = false;
 
         public Service1()
         {
             InitializeComponent();
         }
 
-        protected override async void OnStart(string[] args)
+        protected async override void OnStart(string[] args)
         {
             /*
              * 
@@ -46,42 +48,83 @@ namespace MiddleDDAiNotifier
             // [; nr] implement the algorithm
             //          --> investigate the logging utility NLogger
             //
-           
-            //string strTime = await TimeServerReader.ReadTime();
-            //WriteToTex(strTime);
 
-            //timer = new System.Timers.Timer(10000);
-            //timer.Elapsed += new ElapsedEventHandler(OnTimedEvent);
-            //timer.Enabled = true;
-
-            // Create an AutoResetEvent to signal the timeout threshold in the
-            // timer callback has been reached.
-            var autoEvent = new AutoResetEvent(false);
-
-            var statusChecker = new StatusChecker(1000000);
-
-            // Create a timer that invokes CheckStatus after one second, 
-            // and every 1/4 second thereafter.
-            Console.WriteLine("{0:h:mm:ss.fff} Creating timer.\n", DateTime.Now);
-            var stateTimer = new Timer(statusChecker.CheckStatus, autoEvent, 1000, 250);
-
-            // When autoEvent signals, change the period to every half second.
-            autoEvent.WaitOne();
-            stateTimer.Change(0, 500);
-            Console.WriteLine("\nChanging period to .5 seconds.\n");
+            SetTimer();
         }
 
-        
+        private static void SetTimer()
+        {
+            // Create a timer with a two second interval.
+            aTimer = new System.Timers.Timer(3000);
+            // Hook up the Elapsed event for the timer. 
+            aTimer.Elapsed += OnTimedEvent;
+            aTimer.AutoReset = true;
+            aTimer.Enabled = true;
+        }
 
- 
+        private static void OnTimedEvent(Object source, ElapsedEventArgs e)
+        {
+            boolRequestFinished = false;
+            int count = 0;
+
+            do
+            {
+                WriteToTex();
+                System.Threading.Thread.Sleep(500);
+                string docPath = "C:\\DDAiNotifier\\";
+                // Write the string array to a new file named "WriteLines.txt".
+                using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiNotifier.tex"), true))
+                {
+                    outputFile.WriteLine("so lan thread sleep: " + (++count).ToString());
+                    outputFile.Close();
+                }
+            } while (boolRequestFinished == false);
+        }
+
+        private static void OnTimedEvent_2(Object source, ElapsedEventArgs e)
+        {
+            //await WriteToTex();
+            WriteToTexLocalTime();
+        }
+
+        protected static void WriteToTexLocalTime()
+        {
+            DateTime dt = DateTime.Now;
+            string docPath = "C:\\DDAiNotifier\\";
+            // Write the string array to a new file named "WriteLines.txt".
+            using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiNotifier.tex"), true))
+            {
+                outputFile.WriteLine(dt.ToString());
+                outputFile.Close();
+            }
+        }
+
+        protected async static Task WriteToTex(string data = null)
+        {
+            // Set a variable to the Documents path.
+            string docPath = "C:\\DDAiNotifier\\";
+
+            if (data == null)
+            {
+                data = await TimeServerReader.ReadTime();
+            }
+
+            // Write the string array to a new file named "WriteLines.txt".
+            using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiNotifier.tex"), true))
+            {
+                outputFile.WriteLine(data ?? string.Empty);
+                outputFile.Close();
+            }
+
+            boolRequestFinished = true;
+        }
 
         protected override void OnStop()
         {
-            stateTimer.Dispose();
+            aTimer.Enabled = false;
+            aTimer.Dispose();
             Console.WriteLine("\nDestroying timer.");
         }
-
-      
     }
 
     /***
