@@ -2152,9 +2152,10 @@ class World {
      */
 
     static #CULA_SHANGHA_NUMBER = 500;
+    static #DUO_SHANGHA_NUMBER = 10 ** 3;
     static #D0_N0T_USE_NUMBOR = 300;
     static #THẬP_LẼ = 10;
-    static #SHANGHA_NUMBER = 5 ** 3 * World.#THẬP_LẼ; // 5 mũ 3 nhân 10
+    static #GOTAMA_SHANGHA_NUMBER = 5 ** 3 * World.#THẬP_LẼ; // 5 mũ 3 nhân 10
 
 
     static getCulaShangha() {
@@ -2163,8 +2164,12 @@ class World {
         return INTERNAL_SERVER_ERROR;
     }
 
+    static getDuoShangha() {
+        return World.#DUO_SHANGHA_NUMBER;
+    }
+
     static getShangha() {
-        return World.#SHANGHA_NUMBER;
+        return World.#GOTAMA_SHANGHA_NUMBER;
     }
 
     static getFailureNumbor() {
