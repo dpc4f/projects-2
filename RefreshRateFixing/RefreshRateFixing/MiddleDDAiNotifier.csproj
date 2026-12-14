@@ -6,8 +6,8 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{FE15A20C-E148-4D5F-8BB4-4961FF5EE983}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>RefreshRateFixing</RootNamespace>
-    <AssemblyName>RefreshRateFixing</AssemblyName>
+    <RootNamespace>MiddleDDAiNotifier</RootNamespace>
+    <AssemblyName>MiddleDDAiNotifier</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
