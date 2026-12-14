@@ -30,7 +30,7 @@ namespace MiddleDDAiNotifier
             InitializeComponent();
         }
 
-        protected async override void OnStart(string[] args)
+        protected override void OnStart(string[] args)
         {
             /*
              * 
