@@ -2187,6 +2187,12 @@ class World {
         return ret;
     }
 
+    /***
+     * [; nr] implement class methods 'about sutta phrases related to digital amount
+     * 
+     * 
+     */
+
 }
 
 
