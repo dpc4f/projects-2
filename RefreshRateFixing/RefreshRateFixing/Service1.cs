@@ -57,7 +57,7 @@ namespace MiddleDDAiNotifier
         private void SetTimer()
         {
             // Create a timer with a two second interval.
-            aTimer = new System.Timers.Timer(1000);
+            aTimer = new System.Timers.Timer(10000);
             // Hook up the Elapsed event for the timer. 
             aTimer.Elapsed += this.OnTimedEvent;
             aTimer.AutoReset = true;
@@ -71,7 +71,7 @@ namespace MiddleDDAiNotifier
             do
             {
                 WriteToTex();
-                System.Threading.Thread.Sleep(2500);
+                System.Threading.Thread.Sleep(12500);
             } while (boolRequestFinished == false);
         }
 
@@ -81,28 +81,21 @@ namespace MiddleDDAiNotifier
             {
                 // Set a variable to the Documents path.
                 string docPath = "C:\\DDAiNotifier\\";
-                string fname = "DDAiNotifier-" + count.ToString() + ".tex";
+                string fname = "DDAiNotifier.tex";
                 string data = string.Empty;
-
-                using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, "DDAiNotifier.tex"), true))
-                {
-                    outputFile.WriteLine(count.ToString());
-                    outputFile.Close();
-                }
 
                 data = await TimeServerReader.ReadTime();
 
                 // Write the string array to a new file named "WriteLines.txt".
                 using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, fname), true))
                 {
-                    // outputFile.WriteLine(data);
-                    Console.WriteLine(data);
+                    outputFile.WriteLine(data);
                     outputFile.Close();
                 }
             }
             catch (Exception ex)
             {
-                // Console.Write(ex.ToString());
+                Console.Write(ex.ToString());
             }
             finally
             {
