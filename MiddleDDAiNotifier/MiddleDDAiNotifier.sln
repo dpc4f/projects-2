@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Express 15 for Windows Desktop
 VisualStudioVersion = 15.0.37611.6
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiddleDDAiNotifier", "RefreshRateFixing\MiddleDDAiNotifier.csproj", "{FE15A20C-E148-4D5F-8BB4-4961FF5EE983}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiddleDDAiNotifier", "MiddleDDAiNotifier\MiddleDDAiNotifier.csproj", "{FE15A20C-E148-4D5F-8BB4-4961FF5EE983}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
