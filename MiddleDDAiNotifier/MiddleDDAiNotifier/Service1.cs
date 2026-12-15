@@ -62,7 +62,8 @@ namespace MiddleDDAiNotifier
         private void SetTimer()
         {
             // Create a timer with a one week interval.
-            aTimer = new System.Timers.Timer(1000 * 60 * 60 * 24 * 7);
+            // aTimer = new System.Timers.Timer(1000 * 60 * 60 * 24 * 7);
+            aTimer = new System.Timers.Timer(1000 * 60 * 7); // <-- 7 minutes 4 testing purpose
             // Hook up the Elapsed event for the timer. 
             aTimer.Elapsed += this.OnTimedEvent;
             aTimer.AutoReset = true;

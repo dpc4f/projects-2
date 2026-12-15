@@ -1240,6 +1240,12 @@ class DateValues {
     static toTuesdayFirst(dayIndex) { // it is, 'Thaw day'
         return (dayIndex + 5) % 7;
     }
+
+
+    /***
+     * [; nr] double check the method getWeekNumber() to calculate week No
+     * 
+     */
     
     static getWeekNumber(dateVal, digitalYear, monthIndex, soleDateIndex, elteDayIndex) {
 
