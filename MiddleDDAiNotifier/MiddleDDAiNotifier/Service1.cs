@@ -20,7 +20,12 @@ namespace MiddleDDAiNotifier
 {
     public partial class Service1 : ServiceBase
     {
-        public const int FIRST_YEAR_FIRST_DDAi = 2024;
+        public const int FIRST_DIGI_YEAR_FIRST_DDAi = 2024;
+        public const int DIGIT_FIVE = 5;
+        public const int WAN_DDAi_IN_YEARS = 8;
+        public const string SUCCESS_STR = "1";
+        public const string FAILURE_STR = "0";
+
         private static System.Timers.Timer aTimer;
         private static bool boolRequestFinished = false;
         private static int count = 0;
@@ -56,12 +61,53 @@ namespace MiddleDDAiNotifier
 
         private void SetTimer()
         {
-            // Create a timer with a two second interval.
-            aTimer = new System.Timers.Timer(10000);
+            // Create a timer with a one week interval.
+            aTimer = new System.Timers.Timer(1000 * 60 * 60 * 24 * 7);
             // Hook up the Elapsed event for the timer. 
             aTimer.Elapsed += this.OnTimedEvent;
             aTimer.AutoReset = true;
             aTimer.Enabled = true;
+        }
+
+        protected async Task<string> CheckYearNoInRecentDDAi()
+        {
+            string data = string.Empty;
+
+            try
+            {
+                data = await TimeServerReader.ReadTime();
+                DateTime date = DateTime.Parse(data);
+
+                int digiYear = date.Year;
+                int monthIdx = date.Month;
+                int soleDateIdx = date.Day;
+
+                int yearNo = (digiYear - FIRST_DIGI_YEAR_FIRST_DDAi) % WAN_DDAi_IN_YEARS;
+
+                if (yearNo == DIGIT_FIVE)
+                {
+                    // Set a variable to the Documents path.
+                    //string docPath = "C:\\DDAiNotifier\\";
+                    //string fname = "DDAiNotifier.tex";
+                    string message = "cheer it up";
+
+                    //// Write the string array to a new file named "WriteLines.txt".
+                    //using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, fname), true))
+                    //{
+                    //    outputFile.WriteLine(message);
+                    //    outputFile.Close();
+                    //}
+
+                    WriteToTex(message);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.ToString());
+                return FAILURE_STR;
+            }
+
+            return data;
         }
 
         private void OnTimedEvent(Object source, ElapsedEventArgs e)
@@ -70,26 +116,53 @@ namespace MiddleDDAiNotifier
 
             do
             {
-                WriteToTex();
+                string ret = CheckYearNoInRecentDDAi().Result;
+                if (ret != FAILURE_STR)
+                {
+                    ret = CalculateDayDiff(ret);
+                }
+
+                WriteToTex(ret);
+
                 System.Threading.Thread.Sleep(12500);
             } while (boolRequestFinished == false);
         }
 
-        protected async Task WriteToTex()
+        protected string CalculateDayDiff(string dayStr)
+        {
+            DateTime serverDate = DateTime.Parse(dayStr);
+
+            int year = FIRST_DIGI_YEAR_FIRST_DDAi;
+            int hereYear = DateTime.Now.Year;
+            while (year < hereYear)
+            {
+                year += WAN_DDAi_IN_YEARS;
+            }
+            DateTime ddaiNearestYear = new DateTime(year);
+
+            System.TimeSpan diff = ddaiNearestYear.Subtract(serverDate);
+
+            int months = diff.Days / 30;
+            int days = diff.Days - months * 30;
+
+
+            return "~" + months.ToString() + " months w/ " + days.ToString() + " days";
+        }
+
+        protected void WriteToTex(string message)
         {
             try
             {
                 // Set a variable to the Documents path.
                 string docPath = "C:\\DDAiNotifier\\";
                 string fname = "DDAiNotifier.tex";
-                string data = string.Empty;
 
-                data = await TimeServerReader.ReadTime();
+                //data = await TimeServerReader.ReadTime();
 
                 // Write the string array to a new file named "WriteLines.txt".
                 using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, fname), true))
                 {
-                    outputFile.WriteLine(data);
+                    outputFile.WriteLine(message);
                     outputFile.Close();
                 }
             }
