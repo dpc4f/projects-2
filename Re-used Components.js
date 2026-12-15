@@ -1914,7 +1914,7 @@ Object.freeze(GrandUnytValues.YEAR_COUNT);
 class Life {
 
     /***
-     * 1 { GrandUnyt, MahaUnit }+ == 1 Unit60++ == 1 Unit60 + 15 years + 1 year == 1 life
+     * 1 { GrandUnyt, MahaUnit }+ == 1 Unit60++ == 1 Unit60 + 15 years + 15/4 year == 1 life
      * Life == Unit60++
      * 
      * người ta theo lẽ thường tính dư chứ chẳng ai tính thiếu
@@ -1934,7 +1934,7 @@ class Life {
      */
 
     static CROCO_THE_ANIMAL = 'Crocodile';
-    static #NUMBER_OF_YEARS_STARTING_CURRENT_YEAR = 76; // 100 - (500 + 2000) / 100 + 1
+    static #NUMBER_OF_LIFE_SPAN_IN_YEARS_CALCULATING_FROM_CURRENT_YEAR = 60 + 60/4 + 60/(4*4); // 100 - (500 + 2000) / 100 + 1
     static ERROR = -1;
 
     /***
@@ -1987,7 +1987,7 @@ class Life {
         // each 100 years LifeSpan reduces by 1
         let digiYear = DateValues.getYearNumberOnly(new Date());
 
-        return Life.#NUMBER_OF_YEARS_STARTING_CURRENT_YEAR - Math.floor((digiYear - DateValues.CURRENT_YEAR) / 100);
+        return Life.#NUMBER_OF_LIFE_SPAN_IN_YEARS_CALCULATING_FROM_CURRENT_YEAR - Math.floor((digiYear - DateValues.CURRENT_YEAR) / 100);
     }
 
     acquireBirthDate(dateOfBirth = null) {
