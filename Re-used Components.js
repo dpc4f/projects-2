@@ -1900,7 +1900,7 @@ class MahaUnit {
      * 
      */
 
-    static YEAR_COUNT = 75; // 15 * 4 + 15
+    static YEARS_COUNT = 75; // 15 * 4 + 15
 
 
 
@@ -1908,7 +1908,7 @@ class MahaUnit {
 
 const GrandUnytValues = MahaUnit;
 
-Object.freeze(GrandUnytValues.YEAR_COUNT);
+Object.freeze(GrandUnytValues.YEARS_COUNT);
 
 
 class Life {
@@ -1934,7 +1934,7 @@ class Life {
      */
 
     static CROCO_THE_ANIMAL = 'Crocodile';
-    static #NUMBER_OF_LIFE_SPAN_IN_YEARS_CALCULATED_FROM_CURRENT_YEAR = 60 + 60/4 + 60/(4*4); // 100 - (500 + 2000) / 100 + 1
+    static #NUMBER_OF_LIFE_SPAN_IN_YEARS_CALCULATED_FROM_CURRENT_YEAR = 60 + 60/4 + 60/4/4; // 100 - (500 + 2000) / 100 + 1
     static ERROR = -1;
 
     /***
@@ -1991,7 +1991,7 @@ class Life {
     }
 
     static get LifeSpanCalculatedFromCurYear() {
-        return Life.#NUMBER_OF_LIFE_SPAN_IN_YEARS_CALCULATED_FROM_CURRENT_YEAR
+        return Life.#NUMBER_OF_LIFE_SPAN_IN_YEARS_CALCULATED_FROM_CURRENT_YEAR;
     }
 
     acquireBirthDate(dateOfBirth = null) {
