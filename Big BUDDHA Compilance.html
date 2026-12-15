@@ -35,6 +35,10 @@
       height: auto;
     }
 
+    canvas {
+      border: 1px solid #ccc;
+    }
+
     .stage svg {
       position: absolute;
       inset: 0;
@@ -138,12 +142,17 @@
     </label>
     <span class="hint">The two figures follow the brown route in sequence. The original drawing stays unchanged.</span>
   </div>
+
+  <canvas id="canvas" width="600" height="400"></canvas>
+
   <div class="sutta" hidden>
     cho đến tháng nửa tháng<br />
     thì gọi là bà con<br />
     quãng đường có dài hơn<br />
     mới gọi là bằng ta
   </div>
+
+
 
   <script src='Re-used Components.js'></script>
   <script>
@@ -153,11 +162,11 @@
      * 
      */ // --> done [work-around]
 
-     /***
-      * [; nr] draw circle w/ triangle representing Hereyear of HereUnit60 
-      * 
-      * 
-      */
+    /***
+     * [; nr] draw circle w/ triangle representing Hereyear of HereUnit60 
+     * 
+     * 
+     */
 
     document.getElementById("motion2").setAttribute("dur", (14 / 1.8) + "s");
 
@@ -176,7 +185,90 @@
       if (!paused) svg.unpauseAnimations();
     });
 
+
+
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    // Triangle vertices
+    const A = { x: 120, y: 100 };
+    const B = { x: 450, y: 120 };
+    const C = { x: 250, y: 300 };
+
+    // Compute circumcentre
+    function circumcentre(A, B, C) {
+      const d =
+        2 * (
+          A.x * (B.y - C.y) +
+          B.x * (C.y - A.y) +
+          C.x * (A.y - B.y)
+        );
+
+      const ux =
+        (
+          (A.x * A.x + A.y * A.y) * (B.y - C.y) +
+          (B.x * B.x + B.y * B.y) * (C.y - A.y) +
+          (C.x * C.x + C.y * C.y) * (A.y - B.y)
+        ) / d;
+
+      const uy =
+        (
+          (A.x * A.x + A.y * A.y) * (C.x - B.x) +
+          (B.x * B.x + B.y * B.y) * (A.x - C.x) +
+          (C.x * C.x + C.y * C.y) * (B.x - A.x)
+        ) / d;
+
+      return { x: ux, y: uy };
+    }
+
+    function distance(p1, p2) {
+      return Math.hypot(p1.x - p2.x, p1.y - p2.y);
+    }
+
+    const O = circumcentre(A, B, C);
+    const radius = distance(O, A);
+
+    // Draw circumcircle
+    ctx.beginPath();
+    ctx.arc(O.x, O.y, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = "blue";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Draw triangle
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y);
+    ctx.lineTo(B.x, B.y);
+    ctx.lineTo(C.x, C.y);
+    ctx.closePath();
+    ctx.strokeStyle = "red";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Draw vertices
+    [A, B, C].forEach((p, i) => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = "black";
+      ctx.fill();
+
+      ctx.fillText(
+        ["A", "B", "C"][i],
+        p.x + 8,
+        p.y - 8
+      );
+    });
+
+    // Draw circumcentre
+    ctx.beginPath();
+    ctx.arc(O.x, O.y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "green";
+    ctx.fill();
+    ctx.fillText("O", O.x + 8, O.y - 8);
   </script>
+
+
+
 </body>
 
 </html>
