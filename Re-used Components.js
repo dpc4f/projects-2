@@ -2202,18 +2202,15 @@ class World {
 
     static getUniversePhrase(phrase = 1) {
         
-        let ret;    
+        if (!phrase || typeof phrase !== 'number') return STR_LEN_ZERO;
+
         switch (phrase) {
             case 2:
-                ret = 'Vũ trụ vô thủy vô thiên';
-                break;
+                return 'Vũ trụ vô thủy vô thiên';
 
             default:
-                ret = 'Vũ trụ vô thỉ vô chung'; // phrase == 1 
-                break;
+                return 'Vũ trụ vô thỉ vô chung'; // phrase == 1 
         }
-
-        return ret;
     }
 
     /***
