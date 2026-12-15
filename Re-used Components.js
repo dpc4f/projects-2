@@ -1857,12 +1857,30 @@ class Unit60 {
      * 
      */
 
+    #hereIndex = 0;
+
+    static SLOGAN = 'Strengthen Four-stand the Rule';
+
+    get RecentIndex() {
+        return this.#hereIndex;
+    }
+
+    set RecentIndex(value) {
+
+        if (0 <= value && value < 4) {
+            this.#hereIndex = value;
+        }
+        
+    }
   
 
 
 }
 
-const GroupUnytValues = Unit60;
+const GroupUnyt = Unit60;
+
+Object.freeze(Unit60.SLOGAN);
+
 
 
 class MahaUnit {
