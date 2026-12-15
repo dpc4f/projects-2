@@ -1857,9 +1857,14 @@ class Unit60 {
      * 
      */
 
-    #hereIndex = 0;
+    #hereIndex;
 
     static SLOGAN = 'Strengthen Four-stand the Rule';
+
+
+    construtor() {
+        this.#hereIndex = 0;
+    }
 
     get RecentIndex() {
         return this.#hereIndex;
@@ -1872,9 +1877,6 @@ class Unit60 {
         }
         
     }
-  
-
-
 }
 
 const GroupUnyt = Unit60;
