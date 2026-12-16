@@ -2212,6 +2212,7 @@ class World {
     static #D0_N0T_USE_NUMBOR = 300;
     static #THẬP_LẼ = 10;
     static #GOTAMA_SHANGHA_NUMBER = 5 ** 3 * World.#THẬP_LẼ; // 5 mũ 3 nhân 10
+    static #THREE_THOUSAND = 3000;
 
 
     static getCulaShangha() {
@@ -2234,6 +2235,15 @@ class World {
 
     static getATangKy() {
         return '1k lives of a BUĐHA';
+    }
+
+    static getAllLivesOfGotamaBigBUDDHA(bWording = false) {
+        ret = World.#THREE_THOUSAND;
+        if (bWording) {
+            ret = '3k lives of a BUĐHA';
+        }
+
+        return ret;
     }
 
     static getSevenDays() {
