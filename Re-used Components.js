@@ -70,7 +70,7 @@ class TimeValues {
     #m = null;
     #s = null;
     // #ms;
-    #freshTimeLevels;
+    // #freshTimeLevels;
 
     constructor(updatePlatonTime = null) {
 
@@ -85,7 +85,7 @@ class TimeValues {
         this.#callback = updatePlatonTime;
         this.idcb = null;
 
-        this.#freshTimeLevels = new TimeValues.Constants.FreshTimeLevels();
+        // this.#freshTimeLevels = new TimeValues.Constants.FreshTimeLevels();
         setInterval(() => this.timeTheRecentMoment(), TimeValues.Constants.CANH_GIỜ_TÍNH_THEO_MIÊU_LY_GIÂY);
     }
 
