@@ -518,14 +518,13 @@ class DateValues {
 
         if (yr < 0) return; // invalid parameters
         
-        this.Heredate = new Date();
         this.callbackUpdateGUI = callbackUpdateGUI;
         this.useDefaultValues();
         this.#helpers = new DateValues.Helpers(this);
 
         if (yr == DateValues.USE_HERE_DAY) { // == 0
 
-            this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(this.Heredate));
+            this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(DateValues.#Now));
             this.timeTheDay(callbackUpdateGUI ? true : false); // use Here Date Values
           
 
@@ -552,11 +551,15 @@ class DateValues {
             this.#sdtIdx = dt;
 
             // DateValues.#LeapYear = DateValues.isLeapYear(this.#setDigiYear); // [; nr] why is this variable a static variable .? <-- done
-            this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
-                            this.#smtIdx, this.#sdtIdx, this.#sdyIdx); // <-- modify OR code a new function 
+            
             // --> new function implemented
 
+            this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay();
+
             this.useSetValues();
+
+            this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
+                            this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx)); // <-- modify OR code a new function 
     
             if (this.callbackUpdateGUI) {
                 this.callbackUpdateGUI(this); // to render the calendar when the day's values change
@@ -682,7 +685,8 @@ class DateValues {
         this.#smtIdx = m;
         this.#sdtIdx = d;
         this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay(); // index of the day in its week; 0..6
-        this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, this.#smtIdx, this.#sdtIdx, this.#sdyIdx);
+        this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
+                        this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx));
         this.useSetValues();
 
         if (this.callbackUpdateGUI) {
@@ -1067,11 +1071,11 @@ class DateValues {
             await doWaiting();
 
             if (strDate) { // bSuccess == true
-                this.Heredate = new Date(strDate);
-                this.#hdyIdx = this.Heredate.getDay();
-                this.#hdtIdx = this.Heredate.getDate();
-                this.#hmtIdx = this.Heredate.getMonth();
-                this.#hereDigiYear = DateValues.getYearNumberOnly(this.Heredate);
+                const Heredate = new Date(strDate);
+                this.#hdyIdx = Heredate.getDay();
+                this.#hdtIdx = Heredate.getDate();
+                this.#hmtIdx = Heredate.getMonth();
+                this.#hereDigiYear = DateValues.getYearNumberOnly(Heredate);
                 this.#cUnit = new CulaUnit(this.#hereDigiYear);
                 this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hmtIdx, this.#hdtIdx, this.#hdyIdx);
 
@@ -1117,6 +1121,10 @@ class DateValues {
 
     //     return '[' + hh + ':' + mm + ':' + ss + ']\t';
     // }
+
+    static get #Now() {
+        return new Date();
+    }
 
     get DigitalYear() {
         return this.#digitalYear;
@@ -1265,12 +1273,14 @@ class DateValues {
           * 
           */ // --> done
 
-        const TheYear = digitalYear; 
-        const FirstDateOfTheYear = new Date(TheYear, 0, 1);
+        // let TheYear = digitalYear;
+        let TheYear = digitalYear > DateValues.getYearNumberOnly(DateValues.#Now) ? digitalYear - 1 : digitalYear;
+        
+        const FirstDateOfTheYear = new Date(TheYear, 2, 1); // March becomes Athen
         const FirstDateIndex = DateValues.toTuesdayFirst(FirstDateOfTheYear.getDay()); // the year's first day's index in the first week; 0..6
         
         const TheMonth = DateValues.convertToElteMonthIdx(monthIndex);
-        const TheDayIndex = DateValues.revertOfTuesdayFirst(elteDayIndex); // index of the day in its week; in 0..6
+        const TheDayIndex = elteDayIndex; // index of the day in its week; in 0..6
         const TheSoleDate = soleDateIndex; // only the date's number in its month; starts from 1
         const Distance = Math.abs(FirstDateIndex - TheDayIndex);
 
@@ -1372,7 +1382,7 @@ Object.freeze(DateValues.ERROR);
 DateValues.Constants = class {
     #oneDayInHours = 24;
     #oneDayInMilliseconds = 86400000;
-    #wanWeekInDays = 7;
+    static #wanWeekInDays = 7;
     static #MÃI_MÃI_LÀ_ĐANG_Ở_THỜI_KHẮC_CỦA_NĂM_2020 = 2020; /** CURRENT_YEAR */
     
     get WAN_DAY_IN_HOURS() {
@@ -1399,8 +1409,8 @@ DateValues.Constants = class {
         return this.#oneDayInMilliseconds;
     }
 
-    get ONE_WEEK_IN_DAYS() {
-        return this.#wanWeekInDays;
+    static get ONE_WEEK_IN_DAYS() {
+        return DateValues.Constants.#wanWeekInDays;
     }
 
     /*** 
