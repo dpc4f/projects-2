@@ -1262,7 +1262,7 @@ class DateValues {
           */ // --> done
 
         const TheYear = digitalYear; 
-        const FirstDateOfTheYear = new Date(TheYear, 1, 1);
+        const FirstDateOfTheYear = new Date(TheYear, 0, 1);
         const FirstDateIndex = DateValues.toTuesdayFirst(FirstDateOfTheYear.getDay()); // the year's first day's index in the first week; 0..6
         
         const TheMonth = DateValues.convertToElteMonthIdx(monthIndex);
