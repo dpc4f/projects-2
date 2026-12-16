@@ -24,7 +24,7 @@ namespace MiddleDDAiNotifier
         public const int DIGIT_FIVE = 5;
         public const int WAN_DDAi_IN_YEARS = 8;
         public const string SUCCESS_STR = "Success";
-        public const string WRONG_TIME_STR = "Wrong Time";
+        public const string WRONG_TIME_4_MIKE_STR = "Wrong Time (thoi gian chuot chua toi)";
         public const string FAILURE_STR = "-1";
 
         private static System.Timers.Timer aTimer;
@@ -89,7 +89,7 @@ namespace MiddleDDAiNotifier
 
         protected async void CheckYearNoInRecentDDAi()
         {
-            string data = WRONG_TIME_STR;
+            string data = WRONG_TIME_4_MIKE_STR;
             string message = "cheer it up";
             DateTime parsedDate = DateTime.MinValue;
 
@@ -109,7 +109,7 @@ namespace MiddleDDAiNotifier
                 if (yearNo != DIGIT_FIVE)
                 {
                     message = "we are @" + yearNo.ToString() + " of the recent DDAi";
-                    data = WRONG_TIME_STR;
+                    data = WRONG_TIME_4_MIKE_STR;
                 }
                 else
                 { 
@@ -128,7 +128,7 @@ namespace MiddleDDAiNotifier
             finally
             {
                 if (parsedDate != DateTime.MinValue)
-                    CalculateDayDiff(parsedDate);
+                    WriteToTex(CalculateDayDiff(parsedDate));
             }
 
             returnStr = data;
@@ -145,12 +145,11 @@ namespace MiddleDDAiNotifier
             DateTime ddaiNearestYear = new DateTime(year);
 
             TimeSpan diff = ddaiNearestYear.Subtract(serverDate);
+            int totalDays = (int) diff.TotalDays;
+            int months = totalDays / 30;
+            int days = totalDays - (months * 30);
 
-            int months = diff.Days / 30;
-            int days = diff.Days - months * 30;
-
-
-            return "~" + months.ToString() + " months w/ " + days.ToString() + " days";
+            return "~" + months.ToString("N1") + " months w/ " + days.ToString("N1") + " days";
         }
 
         protected void WriteToTex(string message)
