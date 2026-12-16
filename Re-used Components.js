@@ -2155,16 +2155,33 @@ class World {
      * 
      * 1000 thế giới rung động --> 300000 the number
      * --> a Big BUDDHA has 3000 lives ~ 3 a tăng kỳ (3 tháng)
+     * --> từ khi phát tâm cầu Vô Thượng Bồ Đề tới đắc dc chính Đẳng Chính Giác ~ 3 a tăng kỳ
      * --> { 1 a tăng kỳ, 1000 lives } ~ 1 tháng
      * --> 300 lives ~ .33 tháng ~ .33 x 30 == 9.9 ngày
      * 
      * 
-     * --> a Buddha has, { 300 lives ~ a world }
+     * --> a Buddha has, { 300 lives, an able-to-be-acchieved world }
+     * 
+     * 
+     * 
+     * 
      * 
      * 1 Buddha life == 500 { arahant, buddha }
      * 
+     * the World has been established .! :-)
+     * >>>>
+     * the World is world of a Big BUDDHA's
+     * therefore no-need to read the sutta, 'Thế Giới Thành Tựu'
+     * <<<<
+     * Thế giới thành tựu .! <3
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
      * 1 Big BUDDHA, 1250 x 300 == 375000 
-     * --> 1 Shang-ha headed by a Big BUDDHA will have 1250 Buddha (A-la-hán Ứng Cúng tất cả là Bậc Lậu tận)
+     * --> current Shang-ha headed by a Big BUDDHA Gotama will have 1250 Buddha (A-la-hán Ứng Cúng tất cả là Bậc Lậu tận)
      * 
      * [7 x 1.30 == 9.1]
      * 9.9 / 1.25 > 7
@@ -2175,21 +2192,7 @@ class World {
      * 
      * 
      * 
-     * BIG_BUDDHA's Buddha Gotama who is >Big_BUDDHA that there are only 8 people of all time
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * the World has been established .! :-)
-     * >>>>
-     * the World is world of a Big BUDDHA's
-     * therefore no-need to read the sutta, 'Thế Giới Thành Tựu'
-     * <<<<
-     * Thế giới thành tựu .! <3
-     * 
-     * 
+     * BIG BUDDHA's Buddha Gotama who is greater than Big BUDDHAs that there are only 8 people of all time
      * 
      * 
      * a friend is a known person 4, seven days (a week)
