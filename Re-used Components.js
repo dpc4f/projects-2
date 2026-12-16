@@ -13,6 +13,7 @@ const NO_OP = ZERO;
 const STR_LEN_ZERO = '';
 const KÝ_SỐ_MỘT = '1';
 
+let bFullScreen = true;
 
 /***
  * [; nr] replace Today by hereDay 'N' etc.
@@ -44,9 +45,8 @@ const KÝ_SỐ_MỘT = '1';
  */
 
 
-const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms)); // <-- [; nr] double check this function
-let bFullScreen = true;
-
+// const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms)); // <-- [; nr] double check this function
+// --> done [comment out the function]
 
 
 /***
@@ -1258,7 +1258,7 @@ class DateValues {
     /***
      * [; nr] double check the method getWeekNumber() to calculate week No
      * 
-     */
+     */ // --> done
     
     static getWeekNumber(dateVal, digitalYear, monthIndex, soleDateIndex, elteDayIndex) {
 
