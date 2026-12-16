@@ -8,6 +8,7 @@ const DATE_SHORT_FORM = 2;
 
 const TIME_FORMAT_STRINGS = [false, true]; // hh:mm; only
 const ZERO = 0;
+const ZERO_PLAIN_TEXT = 'zero';
 const NO_OP = ZERO;
 const STR_LEN_ZERO = '';
 const KÝ_SỐ_MỘT = '1';

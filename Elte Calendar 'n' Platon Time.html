@@ -726,6 +726,8 @@
 
             if (bHereDay == true) {
                 updateToHereDate();
+                let wosyDiv = document.getElementById("weekOfSetYear");
+                wosyDiv.textContent = ZERO_PLAIN_TEXT;
             } else {
                 let elteDateStr = document.getElementById('dateTextbox').value;
                 
