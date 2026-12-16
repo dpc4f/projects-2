@@ -1241,6 +1241,10 @@ class DateValues {
         return (dayIndex + 5) % 7;
     }
 
+    static revertOfTuesdayFirst(dayIndex) { // it is, revert of Thaw the fist Day
+
+    }
+
 
     /***
      * [; nr] double check the method getWeekNumber() to calculate week No
