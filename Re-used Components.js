@@ -1238,11 +1238,11 @@ class DateValues {
     }
 
     static toTuesdayFirst(dayIndex) { // it is, 'Thaw day'
-        return (dayIndex + 5) % 7;
+        return (dayIndex + 5) % DateValues.Constants.ONE_WEEK_IN_DAYS;
     }
 
-    static revertOfTuesdayFirst(dayIndex) { // it is, revert of Thaw the fist Day
-
+    static revertOfTuesdayFirst(elteDayIndex) { // it is, revert of Thaw the fist Day
+        return (elteDayIndex + 9) % DateValues.Constants.ONE_WEEK_IN_DAYS;
     }
 
 
@@ -1270,7 +1270,7 @@ class DateValues {
         const FirstDateIndex = DateValues.toTuesdayFirst(FirstDateOfTheYear.getDay()); // the year's first day's index in the first week; 0..6
         
         const TheMonth = DateValues.convertToElteMonthIdx(monthIndex);
-        const TheDayIndex = elteDayIndex; // index of the day in its week; in 0..6
+        const TheDayIndex = DateValues.revertOfTuesdayFirst(elteDayIndex); // index of the day in its week; in 0..6
         const TheSoleDate = soleDateIndex; // only the date's number in its month; starts from 1
         const Distance = Math.abs(FirstDateIndex - TheDayIndex);
 
@@ -1372,6 +1372,7 @@ Object.freeze(DateValues.ERROR);
 DateValues.Constants = class {
     #oneDayInHours = 24;
     #oneDayInMilliseconds = 86400000;
+    #wanWeekInDays = 7;
     static #MÃI_MÃI_LÀ_ĐANG_Ở_THỜI_KHẮC_CỦA_NĂM_2020 = 2020; /** CURRENT_YEAR */
     
     get WAN_DAY_IN_HOURS() {
@@ -1396,6 +1397,10 @@ DateValues.Constants = class {
 
     get WAN_DAY_IN_MILLISECONDS() {
         return this.#oneDayInMilliseconds;
+    }
+
+    get ONE_WEEK_IN_DAYS() {
+        return this.#wanWeekInDays;
     }
 
     /*** 
