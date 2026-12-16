@@ -528,7 +528,6 @@ class DateValues {
             this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(DateValues.#Now));
             this.timeTheDay(callbackUpdateGUI ? true : false); // use Here Date Values
           
-
         } else {
             /* use Set Date Values */
 
@@ -550,18 +549,13 @@ class DateValues {
             this.#setDigiYear = yr; // yr > -1
             this.#smtIdx = mt;
             this.#sdtIdx = dt;
-
             // DateValues.#LeapYear = DateValues.isLeapYear(this.#setDigiYear); // [; nr] why is this variable a static variable .? <-- done
-            
-            // --> new function implemented
-
             this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay();
-
+            this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
+                            this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx)); // <-- modify OR code a new function
+                                                                                                    // --> new function implemented
             this.useSetValues();
 
-            this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
-                            this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx)); // <-- modify OR code a new function 
-    
             if (this.callbackUpdateGUI) {
                 this.callbackUpdateGUI(this); // to render the calendar when the day's values change
                 console.log('function callback is called; to render the calendar');
@@ -688,6 +682,7 @@ class DateValues {
         this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay(); // index of the day in its week; 0..6
         this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
                         this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx));
+        
         this.useSetValues();
 
         if (this.callbackUpdateGUI) {
@@ -707,7 +702,18 @@ class DateValues {
         return ret;
     }
 
-    static getElteFromElteMonth(elteMonth) {
+    static getElteFromElteMonth(elteMonth) { 
+        
+        /***
+         * if year then Year No
+         * if sole date then Sole Date Idx
+         * if day then Day Index
+         * if week then Week No <-- yes we don't use Week Index !!
+         * --> [month, month being displayed in string data type] if month then Month Index OR Month No .?
+         * --> therefore; name the method, 'getElteFromElteMonth()' which will return position of the month in year 
+         * 
+         */
+        
         let ret = DateValues.ERROR;
 
         switch (elteMonth) {
@@ -1171,7 +1177,7 @@ class DateValues {
         return this.#dyIdx;
     }
 
-    get ElteDayIdx() {
+    get ElteDayIndex() {
         return DateValues.toTuesdayFirst(this.DayIndex);
     }
 
@@ -1179,7 +1185,7 @@ class DateValues {
         return this.whichDayIsTheDay(this.#dyIdx);
     }
 
-    get SoleDateIndex() {
+    get SoleDateIdx() {
         return this.#dtIdx; // sole-date index in the month
     }
 
@@ -1211,7 +1217,7 @@ class DateValues {
         return DateValues.ERROR;
     }
 
-    getWeekNoWithProvidedParameters(distance, monthIndex, soleDateIndex) {
+    getWeekNoWithProvidedParameters(distance, monthIndex, soleDateIdx) {
         let weekNo = 1; // the first week of the year; at most fifty three weeks in a year
         let monthCount = 0; // Athen
         let dayCount = 1; // the first day of the year
@@ -1229,7 +1235,7 @@ class DateValues {
         }
 
         /*** monthCount == Month */ 
-        if (distance == Math.abs(dayCount - soleDateIndex)) {
+        if (distance == Math.abs(dayCount - soleDateIdx)) {
             return weekNo;
         } else {
             while (dayCount <= this.#cUnit.DayCountInElteMonths[monthCount]) { 
@@ -1238,7 +1244,7 @@ class DateValues {
                 dayCount += 7; // seven days in a week
                 ++weekNo;
                 
-                if (distance == Math.abs(dayCount - soleDateIndex))
+                if (distance == Math.abs(dayCount - soleDateIdx))
                     break;
             }
         }
@@ -1260,7 +1266,7 @@ class DateValues {
      * 
      */ // --> done
     
-    static getWeekNumber(dateVal, digitalYear, monthIndex, soleDateIndex, elteDayIndex) {
+    static getWeekNumber(dateVal, digitalYear, monthIndex, soleDateIdx, elteDayIndex) {
 
         /***
          * [; nr] convert this method into a static method of class'
@@ -1282,7 +1288,7 @@ class DateValues {
         
         const TheMonth = DateValues.convertToElteMonthIdx(monthIndex);
         const TheDayIndex = elteDayIndex; // index of the day in its week; in 0..6
-        const TheSoleDate = soleDateIndex; // only the date's number in its month; starts from 1
+        const TheSoleDate = soleDateIdx; // only the date's number in its month; starts from 1
         const Distance = Math.abs(FirstDateIndex - TheDayIndex);
 
         return dateVal.getWeekNoWithProvidedParameters(Distance, TheMonth, TheSoleDate);
@@ -1472,9 +1478,9 @@ DateValues.Helpers = class {
         if (this.#dateValues instanceof DateValues == false) return STR_LEN_ZERO;
 
         let month = this.#dateValues.MonthIndex;
-        let soleDate = this.#dateValues.SoleDateIndex;
+        let soleDate = this.#dateValues.SoleDateIdx;
         let year = this.#dateValues.DigitalYear;
-        let day = this.#dateValues.ElteDayIdx;
+        let day = this.#dateValues.ElteDayIndex;
         let hr = this.#dateValues.TimeValues.Hour;
         let mi = this.#dateValues.TimeValues.Minute;
 
@@ -1495,9 +1501,9 @@ DateValues.Helpers = class {
         if (this.#dateValues instanceof DateValues == false) return STR_LEN_ZERO;
         
         let month = this.#dateValues.MonthIndex;
-        let soleDate = this.#dateValues.SoleDateIndex;
+        let soleDate = this.#dateValues.SoleDateIdx;
         let year = this.#dateValues.DigitalYear;
-        let day = this.#dateValues.ElteDayIdx;
+        let day = this.#dateValues.ElteDayIndex;
         let hr = this.#dateValues.TimeValues.Hour;
         let mi = this.#dateValues.TimeValues.Minute;
 
@@ -1518,9 +1524,9 @@ DateValues.Helpers = class {
         if (this.#dateValues instanceof DateValues == false) return STR_LEN_ZERO;
         
         let month = this.#dateValues.MonthIndex;
-        let soleDate = this.#dateValues.SoleDateIndex;
+        let soleDate = this.#dateValues.SoleDateIdx;
         let year = this.#dateValues.DigitalYear;
-        let day = this.#dateValues.ElteDayIdx;
+        let day = this.#dateValues.ElteDayIndex;
         let hr = this.#dateValues.TimeValues.Hour;
         let mi = this.#dateValues.TimeValues.Minute;
 
@@ -1750,11 +1756,11 @@ class CulaUnit {
         return [bValid, gregorianMonthIndex];
     }
 
-    static isValidElteSoleDate(paramSoleDateIndex, paramMonthIndex) {
+    static isValidElteSoleDate(paramSoleDateIdx, paramMonthIndex) {
         let ret = KÝ_SỐ_MỘT;
         
         let dayCount = CulaUnit.#DayCountInElteMonths[paramMonthIndex];
-        if (paramSoleDateIndex < 1 || paramSoleDateIndex > dayCount) {
+        if (paramSoleDateIdx < 1 || paramSoleDateIdx > dayCount) {
             ret = CulaUnit.ERROR;
         }
 
