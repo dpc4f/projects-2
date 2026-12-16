@@ -63,52 +63,11 @@ namespace MiddleDDAiNotifier
         {
             // Create a timer with a one week interval.
             // aTimer = new System.Timers.Timer(1000 * 60 * 60 * 24 * 7);
-            aTimer = new System.Timers.Timer(1000 * 60 * 7); // <-- 7 minutes 4 testing purpose
+            aTimer = new System.Timers.Timer(1000 * 60 * 1); // <-- 1 minute(s) 4 testing purpose
             // Hook up the Elapsed event for the timer. 
             aTimer.Elapsed += this.OnTimedEvent;
             aTimer.AutoReset = true;
             aTimer.Enabled = true;
-        }
-
-        protected async Task<string> CheckYearNoInRecentDDAi()
-        {
-            string data = string.Empty;
-
-            try
-            {
-                data = await TimeServerReader.ReadTime();
-                DateTime date = DateTime.Parse(data);
-
-                int digiYear = date.Year;
-                int monthIdx = date.Month;
-                int soleDateIdx = date.Day;
-
-                int yearNo = (digiYear - FIRST_DIGI_YEAR_FIRST_DDAi) % WAN_DDAi_IN_YEARS;
-
-                if (yearNo == DIGIT_FIVE)
-                {
-                    // Set a variable to the Documents path.
-                    //string docPath = "C:\\DDAiNotifier\\";
-                    //string fname = "DDAiNotifier.tex";
-                    string message = "cheer it up";
-
-                    //// Write the string array to a new file named "WriteLines.txt".
-                    //using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, fname), true))
-                    //{
-                    //    outputFile.WriteLine(message);
-                    //    outputFile.Close();
-                    //}
-
-                    WriteToTex(message);
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.ToString());
-                return FAILURE_STR;
-            }
-
-            return data;
         }
 
         private void OnTimedEvent(Object source, ElapsedEventArgs e)
@@ -124,9 +83,52 @@ namespace MiddleDDAiNotifier
                 }
 
                 WriteToTex(ret);
-
-                System.Threading.Thread.Sleep(12500);
+                Thread.Sleep(12500);
             } while (boolRequestFinished == false);
+        }
+
+
+        protected async Task<string> CheckYearNoInRecentDDAi()
+        {
+            string data = "empty string";
+            string message = "cheer it up";
+
+            try
+            {
+                data = await TimeServerReader.ReadTime();
+                DateTime date = DateTime.Parse(data);
+
+                int digiYear = date.Year;
+                int monthIdx = date.Month;
+                int soleDateIdx = date.Day;
+
+                int yearNo = (digiYear - FIRST_DIGI_YEAR_FIRST_DDAi) % WAN_DDAi_IN_YEARS;
+
+                if (yearNo != DIGIT_FIVE)
+                {
+                    // Set a variable to the Documents path.
+                    //string docPath = "C:\\DDAiNotifier\\";
+                    //string fname = "DDAiNotifier.tex";
+
+
+                    //// Write the string array to a new file named "WriteLines.txt".
+                    //using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, fname), true))
+                    //{
+                    //    outputFile.WriteLine(message);
+                    //    outputFile.Close();
+                    //}
+                    message = "we are @" + yearNo.ToString() + " of the recent DDAi";
+                }
+
+                WriteToTex(message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.ToString());
+                return FAILURE_STR;
+            }
+
+            return data;
         }
 
         protected string CalculateDayDiff(string dayStr)
@@ -141,7 +143,7 @@ namespace MiddleDDAiNotifier
             }
             DateTime ddaiNearestYear = new DateTime(year);
 
-            System.TimeSpan diff = ddaiNearestYear.Subtract(serverDate);
+            TimeSpan diff = ddaiNearestYear.Subtract(serverDate);
 
             int months = diff.Days / 30;
             int days = diff.Days - months * 30;
