@@ -560,12 +560,12 @@
             document.getElementById('dmitry').textContent = `${timeVal.formatTime(20, true)}`; // -4
         }
 
-        function updateToHereDate() {      
+        async function updateToHereDate() {      
             if (!dateVal) {
                 dateVal = new DateValues(renderCalendar);
             }
 
-            dateVal.timeTheDay(true);
+            await dateVal.timeTheDay(true);
         }
 
         /***
@@ -718,11 +718,11 @@
          * 
          */ // --> done
 
-        function changeDate(bHereDay = false) {
+        async function changeDate(bHereDay = false) {
             if (!dateVal) return;
 
             if (bHereDay == true) {
-                updateToHereDate();
+                await updateToHereDate();
                 
                 let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
                 document.getElementById('dateTextbox').value = elteRecentStandardDate;
