@@ -575,12 +575,9 @@
          */ // --> done
 
         function initializeToDateValues(dateVal) {
-            const COMMONLY_USED = 2;
-            let dateValCommonlyUsedForm = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, COMMONLY_USED); // first time
-            // console.log(hereDateCommonlyUsedForm); // 4 debugging purpose
-            
-            let ele = document.getElementById("dateTextbox");
-            ele.placeholder = dateValCommonlyUsedForm.trim();
+    
+            let elteStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ); // first time
+            document.getElementById("dateTextbox").placeholder = elteStandardDate;
 
             /***
              * [; nr] fix a minor bug related to function getDateValuesTimeStamp() <-- need to trim
@@ -726,7 +723,10 @@
 
             if (bHereDay == true) {
                 updateToHereDate();
-                document.getElementById('dateTextbox').value = document.getElementById('dateTextbox').placeholder;
+                
+                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
+                document.getElementById('dateTextbox').value = elteRecentStandardDate;
+                
                 let wosyDiv = document.getElementById("weekOfSetYear");
                 wosyDiv.textContent = ZERO_PLAIN_TEXT;
             } else {
