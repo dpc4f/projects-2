@@ -23,12 +23,14 @@ namespace MiddleDDAiNotifier
         public const int FIRST_DIGI_YEAR_FIRST_DDAi = 2024;
         public const int DIGIT_FIVE = 5;
         public const int WAN_DDAi_IN_YEARS = 8;
-        public const string SUCCESS_STR = "1";
-        public const string FAILURE_STR = "0";
+        public const string SUCCESS_STR = "Success";
+        public const string WRONG_TIME_STR = "Wrong Time";
+        public const string FAILURE_STR = "-1";
 
         private static System.Timers.Timer aTimer;
         private static bool boolRequestFinished = false;
         private static int count = 0;
+        private static string returnStr = string.Empty;
 
         public Service1()
         {
@@ -73,68 +75,67 @@ namespace MiddleDDAiNotifier
         private void OnTimedEvent(Object source, ElapsedEventArgs e)
         {
             boolRequestFinished = false;
+            returnStr = FAILURE_STR;
 
             do
             {
-                string ret = CheckYearNoInRecentDDAi().Result;
-                if (ret != FAILURE_STR)
-                {
-                    ret = CalculateDayDiff(ret);
-                }
-
-                WriteToTex(ret);
-                Thread.Sleep(12500);
+                CheckYearNoInRecentDDAi();
+                Thread.Sleep(60500);
             } while (boolRequestFinished == false);
+
+            WriteToTex(returnStr);
         }
 
 
-        protected async Task<string> CheckYearNoInRecentDDAi()
+        protected async void CheckYearNoInRecentDDAi()
         {
-            string data = "empty string";
+            string data = WRONG_TIME_STR;
             string message = "cheer it up";
+            DateTime parsedDate = DateTime.MinValue;
 
             try
             {
                 data = await TimeServerReader.ReadTime();
-                DateTime date = DateTime.Parse(data);
+                string[] strArray = data.Split(' ');
+                data = strArray[0].Replace("\"", "");
+                parsedDate = DateTime.Parse(data);
 
-                int digiYear = date.Year;
-                int monthIdx = date.Month;
-                int soleDateIdx = date.Day;
+                int digiYear = parsedDate.Year;
+                int monthIdx = parsedDate.Month;
+                int soleDateIdx = parsedDate.Day;
 
-                int yearNo = (digiYear - FIRST_DIGI_YEAR_FIRST_DDAi) % WAN_DDAi_IN_YEARS;
+                int yearNo = (digiYear - FIRST_DIGI_YEAR_FIRST_DDAi + 1) % WAN_DDAi_IN_YEARS;
 
                 if (yearNo != DIGIT_FIVE)
                 {
-                    // Set a variable to the Documents path.
-                    //string docPath = "C:\\DDAiNotifier\\";
-                    //string fname = "DDAiNotifier.tex";
-
-
-                    //// Write the string array to a new file named "WriteLines.txt".
-                    //using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, fname), true))
-                    //{
-                    //    outputFile.WriteLine(message);
-                    //    outputFile.Close();
-                    //}
                     message = "we are @" + yearNo.ToString() + " of the recent DDAi";
+                    data = WRONG_TIME_STR;
+                }
+                else
+                { 
+                    // message is assigned 'cheer it up' in the upper part
+                    data = SUCCESS_STR;
                 }
 
                 WriteToTex(message);
+
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex.ToString());
-                return FAILURE_STR;
+                data = FAILURE_STR;
+            }
+            finally
+            {
+                if (parsedDate != DateTime.MinValue)
+                    CalculateDayDiff(parsedDate);
             }
 
-            return data;
+            returnStr = data;
         }
 
-        protected string CalculateDayDiff(string dayStr)
+        protected string CalculateDayDiff(DateTime serverDate)
         {
-            DateTime serverDate = DateTime.Parse(dayStr);
-
             int year = FIRST_DIGI_YEAR_FIRST_DDAi;
             int hereYear = DateTime.Now.Year;
             while (year < hereYear)
@@ -235,3 +236,18 @@ namespace MiddleDDAiNotifier // Note to change to your project's namespace
         }
     }
 }
+
+
+// Set a variable to the Documents path.
+//string docPath = "C:\\DDAiNotifier\\";
+//string fname = "DDAiNotifier.tex";
+
+
+//// Write the string array to a new file named "WriteLines.txt".
+//using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, fname), true))
+//{
+//    outputFile.WriteLine(message);
+//    outputFile.Close();
+//}
+
+
