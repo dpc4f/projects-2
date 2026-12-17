@@ -611,7 +611,7 @@ class DateValues {
          * 
          */ // --> done
         
-        let dayCount = this.#cUnit.DayCountInElteMonths[this.#mtIdx];
+        let dayCount = this.#cUnit.DayCountInElteMonths[this.#mtIdx == 0 ? 11 : this.#mtIdx - 1];
         if (paramSoleDateIdx < 1 || paramSoleDateIdx > dayCount) {
             ret = false;
         }
