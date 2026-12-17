@@ -209,16 +209,16 @@
 
         // Triangle vertices
         const A = {
-            x: 20,
-            y: 10,
+            x: 120,
+            y: 24,
         };
         const B = {
             x: 150,
-            y: 220,
+            y: 150,
         };
         const C = {
-            x: 250,
-            y: 300,
+            x: 180,
+            y: 80,
         };
 
         // Compute circumcentre
@@ -252,11 +252,11 @@
             if (eleTwo.hidden == false) {
                 eleTwo.hidden = true;;
                 ele.hidden = false;
-                btn.innerHTML = 'Previous Page';
+                btn.innerHTML = 'Next Page';
             } else {
                 eleTwo.hidden = false;
                 ele.hidden = true;
-                btn.innerHTML = 'Next Page';
+                btn.innerHTML = 'Previous Page';
             }
         }
 
