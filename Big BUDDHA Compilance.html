@@ -49,7 +49,7 @@
             border: 1px solid #ccc;
             position: relative;
             width: 1367px;
-            height: 819;
+            height: 819px;
             margin: 0 auto;
             background: white;
             box-shadow: 0 2px 14px #0002;
@@ -108,19 +108,22 @@
         <svg id="mySvg" viewBox="0 0 1367 819" preserveAspectRatio="none"
             aria-label="Two people moving along the brown path">
             <defs>
-                <!-- Approximation of the brown route in the original drawing.
-           Direction: from the right-hand loop, leftwards along the upper line. -->
+                <!-- 
+                    Approximation of the brown route in the original drawing
+                        Direction: from the right-hand loop, leftwards along the upper line
+                -->
                 <path id="journeyPath" d="
-        M 880,562
-        C 970,562 1080,550 1138,490
-        C 1160,466 1153,438 1152,420
-        C 1115,350 1030,331 930,324
-        C 840,317 760,320 675,320
-        C 590,320 525,320 450,320
-        C 365,320 290,312 220,316
-        C 165,319 140,337 85,336
-        C 45,335 17,320 17,294
-        C 17,280 30,273 46,270" />
+                        M 880,562
+                        C 970,562 1080,550 1138,490
+                        C 1160,466 1153,438 1152,420
+                        C 1115,350 1030,331 930,324
+                        C 840,317 760,320 675,320
+                        C 590,320 525,320 450,320
+                        C 365,320 290,312 220,316
+                        C 165,319 140,337 85,336
+                        C 45,335 17,320 17,294
+                        C 17,280 30,273 46,270" 
+                />
             </defs>
 
             <!-- Person 2: same route, following Person 1 -->
@@ -145,14 +148,13 @@
                     <mpath href="#journeyPath" />
                 </animateMotion>
             </g>
-        </svg>
-        
+        </svg> 
     </div>
 
-    <div class="page-two"> 
-        <canvas id="canvas"hidden></canvas>
+    <div class="stage" id="stage-2">
+        <canvas id="can-va-s"></canvas>
     </div>
-
+  
     <div class="controls">
         <button id="toggle" onclick="toggleFullscreen()">Full Screen</button>
         <button id="page-2" onclick="togglePageTwo()">Next Page</button>
@@ -167,8 +169,6 @@
         <span class="hint">The two figures follow the brown route in sequence. The original drawing stays
             unchanged.</span>
     </div>
-
-    
 
     <div class="sutta" hidden>
         cho đến tháng nửa tháng<br />
@@ -209,12 +209,12 @@
 
         // Triangle vertices
         const A = {
-            x: 120,
-            y: 100,
+            x: 20,
+            y: 10,
         };
         const B = {
-            x: 450,
-            y: 120,
+            x: 150,
+            y: 220,
         };
         const C = {
             x: 250,
@@ -246,7 +246,7 @@
 
         function togglePageTwo() {
             const ele = document.getElementById('stage');
-            const canva = document.getElementById('canvas');
+            const canva = document.getElementById('can-va-s');
             const btn = document.getElementById('page-2');
 
             if (ele.hidden == false) {
