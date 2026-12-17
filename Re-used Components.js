@@ -2307,11 +2307,11 @@ class World {
      * 
      *
      *
-     *   BIG BUDDHA, Sakyamuni Buddha who is crowned prince Siddhartha Gotama<br/>
+     *   BIG BUDDHA, Sakyamuni Buddha who is crowned prince Siddhartha Gotama
      *   Big BUDDHA, Chánh Đẳng Chánh Giác Phật [eight people only; of all time] <-- 1250
-     *   BUDDHA, Chánh Đẳng Giác Phật <-- David 1000
+     *   BUDDHA,  bậc Arahant (Ứng Cúng) Chánh Đẳng Giác Phật <-- David 1000 [The Last Arahant]
      *   Buddha, Bích Chi Phật / Phật Độc Giác <-- 500
-     *   buddha, Phật (an arahant), bậc Chánh Giác <-- Jesus; Amitabha <-- 300 
+     *   buddha, Phật, bậc Chánh Giác <-- Jesus; Amitabha <-- 300 
      *
      */
 }
