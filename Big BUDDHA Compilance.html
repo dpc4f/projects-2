@@ -29,6 +29,16 @@
             overflow: hidden;
         }
 
+        .page-two {
+            position: relative;
+            width: min(100%, 1367px);
+            height: 819;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 14px #0002;
+            overflow: hidden;
+        }
+
         .stage img {
             display: block;
             width: 100%;
@@ -37,6 +47,13 @@
 
         canvas {
             border: 1px solid #ccc;
+            position: relative;
+            width: 1367px;
+            height: 819;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 14px #0002;
+            overflow: hidden;
         }
 
         .stage svg {
@@ -129,11 +146,16 @@
                 </animateMotion>
             </g>
         </svg>
+        
+    </div>
+
+    <div class="page-two"> 
+        <canvas id="canvas"hidden></canvas>
     </div>
 
     <div class="controls">
         <button id="toggle" onclick="toggleFullscreen()">Full Screen</button>
-        <button id="page-2" onclick="loadPageTwo()">Next Page</button>
+        <button id="page-2" onclick="togglePageTwo()">Next Page</button>
         <label>Speed:
             <select id="speed" disabled>
                 <option value="0.5">0.5× (slow)</option>
@@ -146,7 +168,7 @@
             unchanged.</span>
     </div>
 
-    <canvas id="canvas" width="600" height="400" hidden></canvas>
+    
 
     <div class="sutta" hidden>
         cho đến tháng nửa tháng<br />
@@ -222,12 +244,20 @@
             return Math.hypot(p1.x - p2.x, p1.y - p2.y);
         }
 
-        function loadPageTwo() {
-            let ele = document.getElementById('stage');
-            ele.hidden = true;
+        function togglePageTwo() {
+            const ele = document.getElementById('stage');
+            const canva = document.getElementById('canvas');
+            const btn = document.getElementById('page-2');
 
-            let canva = document.getElementById('canvas');
-            canva.hidden = false;
+            if (ele.hidden == false) {
+                ele.hidden = true;;
+                canva.hidden = false;
+                btn.innerHTML = 'Previous Page';
+            } else {
+                ele.hidden = false;
+                canva.hidden = true;
+                btn.innerHTML = 'Next Page';
+            }
         }
 
         const O = circumcentre(A, B, C);
