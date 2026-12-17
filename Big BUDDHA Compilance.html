@@ -151,7 +151,7 @@
         </svg> 
     </div>
 
-    <div class="stage" id="stage-2">
+    <div class="stage" id="stage-2" hidden>
         <canvas id="can-va-s"></canvas>
     </div>
   
@@ -246,16 +246,16 @@
 
         function togglePageTwo() {
             const ele = document.getElementById('stage');
-            const canva = document.getElementById('can-va-s');
+            const eleTwo = document.getElementById('stage-2');
             const btn = document.getElementById('page-2');
 
-            if (ele.hidden == false) {
-                ele.hidden = true;;
-                canva.hidden = false;
+            if (eleTwo.hidden == false) {
+                eleTwo.hidden = true;;
+                ele.hidden = false;
                 btn.innerHTML = 'Previous Page';
             } else {
                 ele.hidden = false;
-                canva.hidden = true;
+                eleTwo.hidden = true;
                 btn.innerHTML = 'Next Page';
             }
         }
