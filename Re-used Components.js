@@ -616,7 +616,7 @@ class DateValues {
             ret = false;
         }
 
-        return ret;
+        return [ret, dayCount];
     }
 
     static isValidGregorianMonth(paramMonth) {
@@ -674,7 +674,11 @@ class DateValues {
         this.#cUnit = new CulaUnit(y);
 
         if (DateValues.isValidGregorianMonth(m) == false) return;
-        if (this.isValidGregorianSoleDate(d) == false) return;
+
+        let [ret, maxDayInMonth] = this.isValidGregorianSoleDate(d);
+        if (ret == false) {
+            d = maxDayInMonth; 
+        }
 
         this.#setDigiYear = y;
         this.#smtIdx = m;
