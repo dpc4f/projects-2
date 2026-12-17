@@ -2305,8 +2305,15 @@ class World {
      * [; nr] implement class methods 'about sutta phrases related to digital amount
      * 
      * 
+     *
+     *
+     *   BIG BUDDHA, Sakyamuni Buddha who is crowned prince Siddhartha Gotama<br/>
+     *   Big BUDDHA, Chánh Đẳng Chánh Giác Phật [eight people only; of all time] <-- 1250
+     *   BUDDHA, Chánh Đẳng Giác Phật <-- David 1000
+     *   Buddha, Bích Chi Phật / Phật Độc Giác <-- 500
+     *   buddha, Phật (an arahant), bậc Chánh Giác <-- Jesus; Amitabha <-- 300 
+     *
      */
-
 }
 
 
