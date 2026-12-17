@@ -204,7 +204,7 @@
             if (!paused) svg.unpauseAnimations();
         });
 
-        const canvas = document.getElementById("canvas");
+        const canvas = document.getElementById("can-va-s");
         const ctx = canvas.getContext("2d");
 
         // Triangle vertices
@@ -254,8 +254,8 @@
                 ele.hidden = false;
                 btn.innerHTML = 'Previous Page';
             } else {
-                ele.hidden = false;
-                eleTwo.hidden = true;
+                eleTwo.hidden = false;
+                ele.hidden = true;
                 btn.innerHTML = 'Next Page';
             }
         }
