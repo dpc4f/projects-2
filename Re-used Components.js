@@ -660,6 +660,12 @@ class DateValues {
      * 
      */ // --> done in converting Elte values to Gregorian values
 
+     /***
+      * [; nr] fix a bug when jumping to days like, 'DEC 31 current_year' <-- it cannot 'cause it's February in Gregorian Calendar
+      * 
+      * 
+      */
+
     fromElteDate(standardElteDate) { 
         let arr = standardElteDate.trim().split(/\s+/); 
         let d = parseInt(arr[1]);
