@@ -685,7 +685,8 @@ class DateValues {
 
         if (DateValues.isValidElteMonth(m) == false) return;
 
-        let [ret, maxDayInMonth] = this.isValidGregorianSoleDate(d, m);
+        let elteMonthIdx = DateValues.convertToElteMonthIdx(m);
+        let [ret, maxDayInMonth] = this.isValidGregorianSoleDate(d, elteMonthIdx);
         if (ret == false) {
             d = maxDayInMonth; 
         }
