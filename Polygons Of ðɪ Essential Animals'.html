@@ -114,7 +114,7 @@
         }
 
         #data-display h3 {
-            margin: 0 0 10px 0;
+            margin: 0 0 40px 0;
             color: var(--accent-color);
             font-size: 1rem;
         }
@@ -325,6 +325,12 @@
             font-size: 15px;
         }
 
+        #full-screen-btn {
+            height: 061px;
+            width: 180px;
+            margin-left: 600px;
+        }
+
         /*** 
          * [; nr] 
          * use this list, [order matters] { do; cam; vang; luc; lam; cham; tim; xam } && den
@@ -378,7 +384,7 @@
     </style>
 </head>
 
-<body>
+<body allowfullscreen>
     <div id="raw-data" style="display:none;">
         <div class="instructions">
             <div class="point-isolated">
@@ -715,6 +721,7 @@
             <h2>Node Information</h2>
             <div id="node-content">Loading elements ...</div>
         </div>
+        <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullscreen()"></button>
     </div>
 
     <script src='Re-used Components.js'></script>
