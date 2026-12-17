@@ -599,7 +599,7 @@ class DateValues {
         }, duration); 
     }
 
-    isValidGregorianSoleDate(paramSoleDateIdx) {
+    isValidGregorianSoleDate(paramSoleDateIdx, paramElteMonthIdx) {
         let ret = true;
         
         // if (paramYear < 1) ret = false;
@@ -611,7 +611,7 @@ class DateValues {
          * 
          */ // --> done
         
-        let dayCount = this.#cUnit.DayCountInElteMonths[this.#mtIdx == 0 ? 11 : this.#mtIdx - 1];
+        let dayCount = this.#cUnit.DayCountInElteMonths[paramElteMonthIdx];
         if (paramSoleDateIdx < 1 || paramSoleDateIdx > dayCount) {
             ret = false;
         }
@@ -621,6 +621,10 @@ class DateValues {
 
     static isValidGregorianMonth(paramMonth) {
         return 0 <= paramMonth && paramMonth < DateValues.Constants.ONE_YEAR_IN_MONTHS;
+    }
+
+    static isValidElteMonth(paramElteMonth) {
+        return DateValues.isValidGregorianMonth(paramElteMonth);
     }
 
     static isValidElteDateString(strNgayNhi) {
@@ -676,12 +680,12 @@ class DateValues {
 
         let bAddOneYear = m < 2 ? true : false;
         let y = Iteration.revertElteYear(arr[2], bAddOneYear);
-        if (CulaUnit.isValidGregorianYear(y) == false) return;
+        if (CulaUnit.isValidElteYearInDigits(y) == false) return;
         this.#cUnit = new CulaUnit(y);
 
-        if (DateValues.isValidGregorianMonth(m) == false) return;
+        if (DateValues.isValidElteMonth(m) == false) return;
 
-        let [ret, maxDayInMonth] = this.isValidGregorianSoleDate(d);
+        let [ret, maxDayInMonth] = this.isValidGregorianSoleDate(d, m);
         if (ret == false) {
             d = maxDayInMonth; 
         }
@@ -1755,6 +1759,10 @@ class CulaUnit {
 
     static isValidGregorianYear(paramYear) {
         return paramYear >= 0;
+    }
+
+    static isValidElteYearInDigits(paramElteYear) {
+        return CulaUnit.isValidGregorianYear(paramElteYear);
     }
 
     static isValidElteYear(paramElteYear, paramElteMonth) {
