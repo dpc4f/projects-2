@@ -146,7 +146,7 @@
             unchanged.</span>
     </div>
 
-    <canvas id="canvas" width="600" height="400"></canvas>
+    <canvas id="canvas" width="600" height="400" hidden></canvas>
 
     <div class="sutta" hidden>
         cho đến tháng nửa tháng<br />
@@ -181,8 +181,10 @@
             }
             if (!paused) svg.unpauseAnimations();
         });
+
         const canvas = document.getElementById("canvas");
         const ctx = canvas.getContext("2d");
+
         // Triangle vertices
         const A = {
             x: 120,
@@ -196,6 +198,7 @@
             x: 250,
             y: 300,
         };
+
         // Compute circumcentre
         function circumcentre(A, B, C) {
             const d = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
@@ -222,16 +225,21 @@
         function loadPageTwo() {
             let ele = document.getElementById('stage');
             ele.hidden = true;
+
+            let canva = document.getElementById('canvas');
+            canva.hidden = false;
         }
-        
+
         const O = circumcentre(A, B, C);
         const radius = distance(O, A);
+
         // Draw circumcircle
         ctx.beginPath();
         ctx.arc(O.x, O.y, radius, 0, Math.PI * 2);
         ctx.strokeStyle = "blue";
         ctx.lineWidth = 2;
         ctx.stroke();
+
         // Draw triangle
         ctx.beginPath();
         ctx.moveTo(A.x, A.y);
@@ -241,6 +249,7 @@
         ctx.strokeStyle = "red";
         ctx.lineWidth = 2;
         ctx.stroke();
+
         // Draw vertices
         [A, B, C].forEach((p, i) => {
             ctx.beginPath();
@@ -249,6 +258,7 @@
             ctx.fill();
             ctx.fillText(["A", "B", "C"][i], p.x + 8, p.y - 8);
         });
+
         // Draw circumcentre
         ctx.beginPath();
         ctx.arc(O.x, O.y, 5, 0, Math.PI * 2);
