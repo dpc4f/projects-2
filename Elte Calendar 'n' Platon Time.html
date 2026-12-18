@@ -402,7 +402,7 @@
         </div>
         
         <div class="left-panel">
-            <div class="calendar-container" onmousedown="changeDateWOUpdateTxtBox()">             
+            <div id='cal-conta' class="calendar-container" onmousedown="changeDateWOUpdateTxtBox()">             
                 <h1 class="center" id="monthYear"></h1>
                 <table>
                     <thead>
@@ -426,7 +426,8 @@
                     </div>
                 </div>
                 <button class="button-4-time" onclick="changeDate(true)">H e R e</button>
-                <input type="text" id="dateTextbox" placeholder="Athen 25 current_year-33" value="">
+                <input type="text" id="dateTextbox" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" 
+                                                                                placeholder="Athen 25 current_year-33" value="" >
                 <button class="button-4-time" onclick="changeDate()">T e f o</button>
                 <div id="weekOfSetYear" style="text-align: right; width: 280px; font-size: 12px; margin-top: -4px; color: indigo">zero</div>
             </div>
@@ -512,6 +513,10 @@
          * 
          * */ // --> done [no-op]
 
+
+        function stopPropagation(event) {
+            event.stopImmediatePropagation()
+        }
           
         let tVal = null;
         let dateVal = null;
@@ -748,8 +753,13 @@
             }
         }
 
-        async function changeDateWOUpdateTxtBox() {
-            await updateToHereDate();
+        const calendarContain = document.getElementById('cal-conta');
+        async function changeDateWOUpdateTxtBox(event) {
+            
+           
+                await updateToHereDate();
+            
+
         }
 
         /***
