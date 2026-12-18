@@ -751,9 +751,7 @@
         const calendarContain = document.getElementById('cal-conta');
         async function changeDateWOUpdateTxtBox(event) {
             
-           
                 await updateToHereDate();
-            
 
         }
 
@@ -861,21 +859,13 @@
         /***
          * [; nr] optimize the following functions 
          * 
-         */
+         */ // --> done
         
         const calenConter = document.getElementById('cal-conta');
         calenConter.onclick = function(event) {
             
             if (event.target !== calenConter) return;
             changeDateWOUpdateTxtBox();
-
-        }
-
-        calenConter.onmouseup = function(event) {
-            
-            // if (event.currentTarget !== calenConter) return;
-            // changeDateWOUpdateTxtBox();
-            if (event.target !== calenConter) return;
 
         }
 
