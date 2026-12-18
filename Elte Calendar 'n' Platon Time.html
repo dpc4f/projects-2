@@ -672,7 +672,7 @@
             for (let r = 0; r < 6; r++) { 
                 /* 
                     the first row (row zero) is 4 displaying Name of Days in a Week
-                    có đúng 7 ngày trong tuần 'N' phải nhỏ hơn 5 tuần
+                    có đúng 7 ngày trong tuần 'N' phải nhỏ hơn 6 tuần
                 */       
                 const row = document.createElement("tr");
                 
@@ -736,12 +736,12 @@
                 renderCalendar(dateVal, false);
                 
                 /***
-                 * [; nr] double the method to get date time-stamp to know why year is subtract by one
+                 * [; nr] double check the method to get date time-stamp to know why year is subtract by one
                  * 
                  * 
-                 */ 
-                //let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
-                //document.getElementById('dateTextbox').value = elteRecentStandardDate
+                 */ // --> done
+                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
+                document.getElementById('dateTextbox').value = elteRecentStandardDate
                 
                 let wosyDiv = document.getElementById("weekOfSetYear");
                 wosyDiv.textContent = dateVal.WeekNo.toString();
