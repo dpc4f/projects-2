@@ -402,7 +402,7 @@
         </div>
         
         <div class="left-panel">
-            <div class="calendar-container">             
+            <div class="calendar-container" onmousedown="changeDateWOUpdateTxtBox()">             
                 <h1 class="center" id="monthYear"></h1>
                 <table>
                     <thead>
@@ -425,7 +425,7 @@
                         <div class="note right-note-2">Xử Nữ. Song Tử. Bọ Cạp. Aquarius.</div>
                     </div>
                 </div>
-                <button class="button-4-time" onclick="changeDate(true)">C u d a</button>
+                <button class="button-4-time" onclick="changeDate(true)">H e R e</button>
                 <input type="text" id="dateTextbox" placeholder="Athen 25 current_year-33" value="">
                 <button class="button-4-time" onclick="changeDate()">T e f o</button>
                 <div id="weekOfSetYear" style="text-align: right; width: 280px; font-size: 12px; margin-top: -4px; color: indigo">zero</div>
@@ -746,6 +746,10 @@
                 let wosyDiv = document.getElementById("weekOfSetYear");
                 wosyDiv.textContent = dateVal.WeekNo.toString();
             }
+        }
+
+        async function changeDateWOUpdateTxtBox() {
+            await updateToHereDate();
         }
 
         /***
