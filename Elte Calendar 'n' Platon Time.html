@@ -523,7 +523,7 @@
          *    4. click on the GUI of calendar
          *    --> it won't show up recent day immediately
          * 
-         */
+         */ // --> use mouse event onmousedown instead of onclick && saw that the issue couldn't happen
 
          
         let tVal = null;
@@ -875,7 +875,7 @@
          */ // --> done
         
         const calenConter = document.getElementById('cal-conta');
-        calenConter.onclick = function(event) {
+        calenConter.onmousedown = function(event) {
             
             if (event.target !== calenConter) return;
             changeDateWOUpdateTxtBox();
