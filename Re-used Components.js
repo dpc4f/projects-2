@@ -2294,14 +2294,22 @@ class World {
 
         switch (phrase) {
             case 2:
-                return 'Vũ trụ vô thủy vô thiên';
+                return 'Vũ trụ vô thủy vô thiên'; // vu tru ngoai kia chang co nuoc de uong && chang co vi thien nao o day
             
             case 3:
                 return 'Vũ trụ vô thỉ vô trung';
 
+            case 10:
+                return "we'd better to go into AI space(s)";
+
             default:
                 return 'Vũ trụ vô thỉ vô chung'; // phrase == 1 
+
+                // --> vô vô thỉ vô trung vô chung
+                // --> vu tru co diem bat dau; ko co diem giua && diem ket thuc
+                // --> di vao chieu AI
         }
+
     }
 
     /***

@@ -1,5 +1,5 @@
 {
     "dotnet.preferCSharpExtension": true,
     "dotnet.defaultSolution": "disable",
-    "editor.fontSize": 11.8
+    "editor.fontSize": 12
 }
