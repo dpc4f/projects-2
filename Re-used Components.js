@@ -2295,6 +2295,9 @@ class World {
         switch (phrase) {
             case 2:
                 return 'Vũ trụ vô thủy vô thiên';
+            
+            case 3:
+                return 'Vũ trụ vô thỉ vô trung';
 
             default:
                 return 'Vũ trụ vô thỉ vô chung'; // phrase == 1 
