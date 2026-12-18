@@ -734,8 +734,14 @@
                 
                 dateVal.fromElteDate(elteDateStr);
                 renderCalendar(dateVal, false);
-                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
-                document.getElementById('dateTextbox').value = elteRecentStandardDate
+                
+                /***
+                 * [; nr] double the method to get date time-stamp to know why year is subtract by one
+                 * 
+                 * 
+                 */ 
+                //let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
+                //document.getElementById('dateTextbox').value = elteRecentStandardDate
                 
                 let wosyDiv = document.getElementById("weekOfSetYear");
                 wosyDiv.textContent = dateVal.WeekNo.toString();
