@@ -402,7 +402,7 @@
         </div>
         
         <div class="left-panel">
-            <div id='cal-conta' class="calendar-container" onmousedown="changeDateWOUpdateTxtBox()">             
+            <div id='cal-conta' class="calendar-container">             
                 <h1 class="center" id="monthYear"></h1>
                 <table>
                     <thead>
@@ -426,9 +426,8 @@
                     </div>
                 </div>
                 <button class="button-4-time" onclick="changeDate(true)">H e R e</button>
-                <input type="text" id="dateTextbox" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" 
-                                                                                placeholder="Athen 25 current_year-33" value="" >
-                <button class="button-4-time" onclick="changeDate()">T e f o</button>
+                <input type="text" id="dateTextbox" placeholder="Athen 25 current_year-33" value="">
+                <button id="tefo" class="button-4-time" onclick="changeDate()">T e f o</button>
                 <div id="weekOfSetYear" style="text-align: right; width: 280px; font-size: 12px; margin-top: -4px; color: indigo">zero</div>
             </div>
             <div>
@@ -513,11 +512,7 @@
          * 
          * */ // --> done [no-op]
 
-
-        function stopPropagation(event) {
-            event.stopImmediatePropagation()
-        }
-          
+         
         let tVal = null;
         let dateVal = null;
 
@@ -861,6 +856,28 @@
         // in ra nam Elte cuoi cung cua Vocuc thu 2
         // let vc = new VoCuc(1);
         // console.log(vc.getLastElteYearOfVoCuc()); 
+
+
+        /***
+         * [; nr] optimize the following functions 
+         * 
+         */
+        
+        const calenConter = document.getElementById('cal-conta');
+        calenConter.onclick = function(event) {
+            
+            if (event.target !== calenConter) return;
+            changeDateWOUpdateTxtBox();
+
+        }
+
+        calenConter.onmouseup = function(event) {
+            
+            // if (event.currentTarget !== calenConter) return;
+            // changeDateWOUpdateTxtBox();
+            if (event.target !== calenConter) return;
+
+        }
 
     </script>
 
