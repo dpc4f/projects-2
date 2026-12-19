@@ -2590,10 +2590,21 @@ class Logger {
 
 Logger.Constants = class {
 
-    static INFO = 0;
-    static DEBUG = 1;
-    static DETAILEDLY = 2;
-    static LOG_SYSTEM = 3;
+    static get INFO() {
+        return 0;
+    }
+
+    static get DEBUG() {
+        return 1;
+    }
+
+    static get DETAILEDLY() {
+        return 2;
+    }
+
+    static get LOG_SYSTEM() {
+        return 3;
+    }
 
 }
 
