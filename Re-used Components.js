@@ -519,7 +519,7 @@ class DateValues {
 
     constructor(callbackUpdateGUI = null, yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
-        if (yr < 0) return; // invalid parameters
+        if (DateValues.Helpers.isValidNumeric(yr, mt, dt) == false) return; // invalid parameters
         
         this.callbackUpdateGUI = callbackUpdateGUI;
         this.useDefaultValues();
@@ -1570,13 +1570,13 @@ DateValues.Helpers = class {
     }
 
     
-    static isValidNumeric(month, soleDate, year, day) {
+    static isValidNumeric(yearNo, monthIndex, soleDateIdx, dayIndex = null) {
         let ret = true;
         
-        if (typeof month !== 'number') ret = false;
-        if (typeof soleDate !== 'number') ret = false;
-        if (typeof year !== 'number') ret = false;
-        if (typeof day !== 'number') ret = false;
+        if (typeof yearNo !== 'number') ret = false;
+        if (typeof monthIndex !== 'number') ret = false;
+        if (typeof soleDateIdx !== 'number') ret = false;
+        if (dayIndex && typeof dayIndex !== 'number') ret = false;
 
         return ret;
     }
