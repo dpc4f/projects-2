@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.ServiceProcess;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel;
-using System.Configuration.Install;
-using System.ServiceProcess;
+﻿using System.ServiceProcess;
 
 namespace MiddleDDAiNotifier
 {
@@ -33,7 +25,4 @@ namespace MiddleDDAiNotifier
             ServiceBase.Run(ServicesToRun);
         }
     }
-
-
-
 }
