@@ -2574,6 +2574,12 @@ class Logger {
      */
 
     #logLevel = Logger.Constants.INFO;
+    #logger = null;
+    #timeVal;
+
+    construtor() {
+        this.#timeVal = new TimeValues();
+    }
 
     get LogLevel() {
         return this.#logLevel;
@@ -2583,6 +2589,31 @@ class Logger {
         this.#logLevel = value;
     }
 
+    getLogger() { // Singleton Design Pattern
+        if (this.#logger == null)
+            this.#logger = new Logger();
+
+        return this.#logger;
+    }
+
+    logInfor(message, className, method) {
+        let timeStamp = this.#timeVal.getTimeStamp();
+        strMsg = '[' + timeStamp + '][' + className + '][' + method + ']: ' + message;
+        console.log(strMsg);
+    }
+
+    logDebug(message, className, method, ...variables) {
+
+    }
+
+    logDetailedly()
+    {
+
+    }
+
+    logLogSystem(){
+
+    }
 
 
 
@@ -2605,7 +2636,7 @@ Logger.Constants = class {
     static get LOG_SYSTEM() {
         return 3;
     }
-
+  
 }
 
 
