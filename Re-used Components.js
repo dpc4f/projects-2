@@ -57,6 +57,13 @@ let bFullScreen = true;
  * 
  */ // --> done [use the existing method naming convention]
 
+
+/***
+ * [; nr] improve the JavaScript class TimeValues
+ * 
+ * 
+ */
+
 class TimeValues {
 
     /***
@@ -65,7 +72,7 @@ class TimeValues {
      * 
      */ // --> done
 
-    static ERROR = 'TIME_ERROR'; // in fact; define constant(s)
+    static ERROR = Number.MIN_SAFE_INTEGER; // in fact; define constant(s)
 
     #callback = null;
     #h = null;
@@ -74,7 +81,12 @@ class TimeValues {
     // #ms;
     // #freshTimeLevels;
 
-    constructor(updatePlatonTime = null) {
+    constructor(updatePlatonTime = null) { 
+        /***
+         * [Request 4 Comments]
+         * @recent time due to not necessary to set TimeValues therefore leave the ctor as it is
+         * 
+         */ 
 
         /***
          * [; nr] re-write this ctor using APIs to query time sever(s) to have up-to-date values
@@ -89,46 +101,6 @@ class TimeValues {
 
         // this.#freshTimeLevels = new TimeValues.Constants.FreshTimeLevels();
         setInterval(() => this.timeTheRecentMoment(), TimeValues.Constants.CANH_GIỜ_TÍNH_THEO_MIÊU_LY_GIÂY);
-    }
-
-    set CallBack(f) {
-        this.#callback = f;
-    }
-
-    get Hour() {
-        if (!this.#h) {
-            this.timeTheRecentMoment();
-        }
-
-        return this.#h;
-    }
-    
-    set Hour(value) {
-        this.#h = value;
-    }
-
-    get Minute() {
-        if (!this.#m) {
-            this.timeTheRecentMoment();
-        }
-
-        return this.#m;
-    }
-
-    set Minute(value) {
-        this.#m = value;
-    }
-
-    get Second() {
-        if (!this.#s) {
-            this.timeTheRecentMoment();
-        }
-
-        return this.#s;
-    }
-
-    set Second(value) {
-        this.#s = value;
     }
 
     /***
@@ -349,9 +321,9 @@ class TimeValues {
          * 
          */ // --> done [the bug's not here; it is handled by, focus event handler of the calling page's]
 
-        let hereDay = new Date();
-        let PassingSeconds = hereDay.getSeconds(); // passed seconds of the current minute
-        let PassingMilliseconds = hereDay.getMilliseconds(); // passing milliseconds of the current second
+        const HereDay = new Date();
+        let PassingSeconds = HereDay.getSeconds(); // passed seconds of the current minute
+        let PassingMilliseconds = HereDay.getMilliseconds(); // passing milliseconds of the current second
 
         // elapsed time to be used in setTimeout
         const OneMinute = TimeValues.Constants.WAN_MINUTE_IN_MILLISECONDS;
@@ -367,6 +339,46 @@ class TimeValues {
             this.idcb = setInterval(() => this.increaseMinute(), TimeValues.Constants.WAN_MINUTE_IN_MILLISECONDS);
             this.increaseMinute(); // doesn't cost much
         }, RemainingOfHereMinuteInMilliseconds + 12); // 12 milli-seconds added
+    }
+
+    set CallBack(f) {
+        this.#callback = f;
+    }
+
+    get Hour() {
+        if (!this.#h) {
+            this.timeTheRecentMoment();
+        }
+
+        return this.#h;
+    }
+    
+    set Hour(value) {
+        this.#h = value;
+    }
+
+    get Minute() {
+        if (!this.#m) {
+            this.timeTheRecentMoment();
+        }
+
+        return this.#m;
+    }
+
+    set Minute(value) {
+        this.#m = value;
+    }
+
+    get Second() {
+        if (!this.#s) {
+            this.timeTheRecentMoment();
+        }
+
+        return this.#s;
+    }
+
+    set Second(value) {
+        this.#s = value;
     }
 
     clearTimerId() {
@@ -1021,7 +1033,7 @@ class DateValues {
         let sign = ''; // digiYear is current_year
         let latterElteYearStr = '';
 
-        bOneYearAdded ? --digiYear : ZERO;
+        bOneYearAdded ? --digiYear : NO_OP;
         
         if (digiYear > DateValues.Constants.CURRENT_YEAR) {
             latterElteYearStr = (digiYear - DateValues.Constants.CURRENT_YEAR).toString();
