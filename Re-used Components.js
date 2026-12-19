@@ -2554,3 +2554,62 @@ function isNetworkThrough() {
 //     }
 // }
 
+
+
+
+class Logger {
+ 
+    /***
+     * purpose to use logging capability to replace Inspect functionality of browsers
+     * of course if do debugging CSS we still need Debugger tools of browswer
+     * log outputs to console as well as files on disks  
+     * 
+     * INFO
+     * DEBUG
+     * DETAILEDLY
+     * LOG_SYSTEM
+     *       
+     * 
+     * 
+     */
+
+    #logLevel = Logger.Constants.INFO;
+
+    get LogLevel() {
+        return this.#logLevel;
+    }
+
+    set LogLevel(value) {
+        this.#logLevel = value;
+    }
+
+
+
+
+}
+
+Logger.Constants = class {
+
+    static INFO = 0;
+    static DEBUG = 1;
+    static DETAILEDLY = 2;
+    static LOG_SYSTEM = 3;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
