@@ -734,8 +734,14 @@ class DateValues {
         /***
          * [; nr][refactor code]
          * In consideration of limited spaces,
-         *       + Gregorian values will use denote, 'Index'
-         *       + Elte values will use denote, 'Idx' 
+         *       + Year then yearNo
+         *       + Sole Date in a month then soleDateIdx
+         *       + Day in a week then dayIndex
+         *       + Month then monthLoc
+         * 
+         * If Gregorian values then needless to add prefix
+         * If Elte values then add elte- prefix
+         * 
          * 
          */
         
