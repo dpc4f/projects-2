@@ -738,9 +738,11 @@ class DateValues {
          *       + Sole Date in a month then soleDateIdx
          *       + Day in a week then dayIndex
          *       + Month then monthLoc
+         *       + Week then weekNo    
          * 
          * If Gregorian values then needless to add prefix
          * If Elte values then add elte- prefix
+         * Shift values are read-only ones therefore define later if possible
          * 
          * 
          */
