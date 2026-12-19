@@ -730,6 +730,14 @@ class DateValues {
          * --> therefore; name the method, 'getElteFromElteMonth()' which will return position of the month in year 
          * 
          */
+
+        /***
+         * [; nr][refactor code]
+         * In consideration of limited spaces,
+         *       + Gregorian values will use denote, 'Index'
+         *       + Elte values will use denote, 'Idx' 
+         * 
+         */
         
         let ret = DateValues.ERROR;
 
@@ -901,6 +909,11 @@ class DateValues {
         return sf;
     }
 
+    /***
+     * elteMonth will use denote, 'elteMonthIdx'
+     * gregorian month will use denote, 'monthIndex'
+     * 
+     */
     static #getElteMonthThroughElte(elteMonthIndex, form = Iteration.FULL_FORM_DATE) {
         let ret = '';
 
