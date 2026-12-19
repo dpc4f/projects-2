@@ -63,7 +63,7 @@ namespace Opaced_Always_On_Layer
             this.textBox1.Text = "Krisdas Nai Chúa bậc Đế NGưu Đấng Y vương hiệu Nam Hải Long Vương mộc Rồng Xanh";
             colour = LIGHT_YELLOW;
             notifyIcon1.Visible = true;
-            this.Left = 1510 - 80;
+            this.Left = 1250;
             this.Top = 7;
             this.Width = this.textBox1.Width;
             this.Height = textBox1.Height;
