@@ -140,7 +140,7 @@ class TimeValues {
             strJsonThoiGian = await response.json();
             const [, gioPhut] = strJsonThoiGian.split(" ");
             
-            this.#logger ? this.#logger.logInfor("Response from DLL: " + gioPhut) : NO_OP;
+            this.#logger ? this.#logger.logInfor("Response from DLL: " + gioPhut, true, 'timeTheRecentMoment') : NO_OP;
             
             const [hh, mm, ss] = gioPhut.split(":");    
             this.Hour = parseInt(hh);
@@ -1175,7 +1175,7 @@ class DateValues {
             this.#logger.logInfor('Use the day of current_year as a replacement ...');
 
         } finally {
-            this.#logger.logInfor('Finally block executed!', true, 'DateValues', 'timeTheDay');
+            this.#logger.logInfor('Finally block executed!');
 
             if (!this.#hereDigiYear) {
                 this.useDefaultValues();
@@ -2611,10 +2611,13 @@ class Logger {
     }
 
     async initializeLogging() {
-        await this.#timeVal.timeTheRecentMoment();
         
-        Logger.Initialized = true;
-        this.logInfor('logging functionality is ready !!!');
+        if (Logger.Initialized == false) {
+            await this.#timeVal.timeTheRecentMoment();
+            
+            Logger.Initialized = true;
+            this.logInfor('logging functionality is ready !!!');
+        }
     }
 
     get LogLevel() {
@@ -2639,7 +2642,7 @@ class Logger {
         file.close();
     }
 
-    async logInfor(message, bTimeStamp = true, method = null) {   
+    async logInfor(message, bTimeStamp = true, bCallerName = true) {   
         
         if (Logger.Initialized == false) {
             await this.initializeLogging();
@@ -2648,7 +2651,7 @@ class Logger {
         let timeStamp = bTimeStamp ? this.#timeVal.formatTime(ZERO, true) : STR_LEN_ZERO;
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
 
-        strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
+        strMsg += bCallerName ? '[' + this.logInfor.caller + ']' : STR_LEN_ZERO;
         strMsg += strMsg.length > 0 ? '    ' + message : message;
         
         this.#isTextFileExport ? this.exportText(strMsg) : console.log(strMsg);
