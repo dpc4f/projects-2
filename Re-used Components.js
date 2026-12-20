@@ -47,9 +47,9 @@ let bFullScreen = true;
  */
 
 
-function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-} // <-- [; nr] double check this function
+// function sleep(ms) {
+//     return new Promise(resolve => setTimeout(resolve, ms));
+// } // <-- [; nr] double check this function
   // --> done [comment out the function]
 
 
@@ -97,17 +97,23 @@ class TimeValues {
          * 
          * 
          */ // --> done
-
-        this.#logger = Logger.getLogger(); 
+  
         this.useDefaultValues();
-        this.timeTheRecentMoment(updatePlatonTime == null ? false : true);
         
         this.#callback = updatePlatonTime;
         this.idcb = null;
 
         // this.#freshTimeLevels = new TimeValues.Constants.FreshTimeLevels();
         setInterval(() => this.timeTheRecentMoment(), TimeValues.Constants.CANH_GIỜ_TÍNH_THEO_MIÊU_LY_GIÂY);
+
+        // init logger after Timevalues' ctor .1 second
+        setTimeout(() => this.initializeLogging(), 100);
     }
+
+    initializeLogging() {
+        this.#logger = Logger.getLogger(this);
+        this.timeTheRecentMoment(this.#callback == null ? false : true);
+    } 
 
     /***
      * [; nr] check how to use async / await appropriately
@@ -121,7 +127,7 @@ class TimeValues {
         * [; nr] change this method to use async / await
         * 
         */ // --> done
-        console.log("timeTheRecentMoment gets called");
+        this.#logger.logInfor("timeTheRecentMoment gets called");
         let strJsonThoiGian = TimeValues.ERROR;
         
         try {
@@ -2593,8 +2599,8 @@ class Logger {
     #fName;
     #isTextFileExport = false;
 
-    constructor() {
-        this.#timeVal = new TimeValues();
+    constructor(timeVal = null) {
+        this.#timeVal = timeVal ? timeVal : new TimeValues();
         this.#timeVal.useDefaultValues();
         Logger.Initialized = false;
         this.#fName = '.\\log-local-file.tex'
