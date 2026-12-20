@@ -1126,17 +1126,17 @@ class DateValues {
             }
 
             let strDate = null;
-            async function doWaiting() {
+            async function doWaiting(deLog) {
                 const strJsonThoiGian = await response.json();
                 const [ngayThang, ,] = strJsonThoiGian.split(" ");
                 const [day, month, year] = ngayThang.split("/"); // Fixing a "DD/MM/YYYY" format
 
                 strDate = DateValues.createDateStrFromGregorian(year, month, day);
                 
-                // this.#logger.logInfor("[timeTheDay] Response from DLL: " + strJsonThoiGian);
+                deLog.logInfor("Response from DLL: " + strJsonThoiGian);
             }
 
-            await doWaiting();
+            await doWaiting(this.#logger);
 
             if (strDate) { // bSuccess == true
                 const Heredate = new Date(strDate);
