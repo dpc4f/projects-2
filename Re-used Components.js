@@ -577,7 +577,7 @@ class DateValues {
 
             if (this.callbackUpdateGUI) {
                 this.callbackUpdateGUI(this); // to render the calendar when the day's values change
-                console.log('function callback is called; to render the calendar');
+                this.#logger.logInfor('function callback is called; to render the calendar');
             }
            
         }
@@ -599,7 +599,7 @@ class DateValues {
          let duration = await this.#timeVal.remainingTimeTillEndOfTheDay(TimeValues.Constants.FreshTimeLevels.LevelThree) 
                         + TimeValues.Constants.WAN_MINUTE_IN_SECONDS * TimeValues.Constants.WAN_SECOND_IN_MILLISECONDS; // 1 minute added
 
-        console.log('time to possibly update GUI 4, Elte Calendar: ' + duration.toString());
+        this.#logger.logInfor('time to possibly update GUI 4, Elte Calendar: ' + duration.toString());
                         
         setTimeout(() => {
 
@@ -721,7 +721,7 @@ class DateValues {
 
         if (this.callbackUpdateGUI) {
             this.callbackUpdateGUI(this, false); // to render the calendar when the day's values change
-            console.log('callbackUpdateGUI() is called; to render the calendar');
+            this.#logger.logInfor('callbackUpdateGUI() is called; to render the calendar');
         }
     }
 
@@ -1104,7 +1104,7 @@ class DateValues {
      */ // --> done
 
     async timeTheDay(bUpdateGUI = false) {
-        console.log("timeTheDay gets called");
+        this.#logger.logInfor("timeTheDay gets called");
 
         /***
          * [; nr] fix a bug on this fetch() funtion
@@ -1133,7 +1133,7 @@ class DateValues {
 
                 strDate = DateValues.createDateStrFromGregorian(year, month, day);
                 
-                console.log("[timeTheDay] Response from DLL: " + strJsonThoiGian);
+                this.#logger.logInfor("[timeTheDay] Response from DLL: " + strJsonThoiGian);
             }
 
             await doWaiting();
@@ -1151,7 +1151,7 @@ class DateValues {
 
                 if (bUpdateGUI == true && this.callbackUpdateGUI) {
                     this.callbackUpdateGUI(this); // to render the calendar when the day's values change
-                    console.log('function callback is called; to render the calendar');
+                    this.#logger.logInfor('function callback is called; to render the calendar');
                 }
 
                 return;
@@ -1160,7 +1160,7 @@ class DateValues {
 
             // This catches the "Failed to fetch" error gracefully
             // console.error('Network error or CORS issue occurred:', error);
-            console.log('Use the day of current_year as a replacement ...');
+            this.#logger.logInfor('Use the day of current_year as a replacement ...');
 
         } finally {
             this.#logger.logInfor('Finally block executed!', true, 'DateValues', 'timeTheDay');
@@ -1170,7 +1170,7 @@ class DateValues {
 
                 if (bUpdateGUI == true && this.callbackUpdateGUI) {
                     this.callbackUpdateGUI(this); // to render the calendar when the day's values change
-                    console.log('function callback is called; to render the calendar');
+                    this.#logger.logInfor('function callback is called; to render the calendar');
                 }
             }
         }
@@ -1215,7 +1215,7 @@ class DateValues {
          * */ // --> done
 
         if (monthIdx < 0 || monthIdx >= DateValues.Constants.ONE_YEAR_IN_MONTHS) {
-            console.log('Invalid month index provided');
+            this.#logger.logInfor('Invalid month index provided');
             return;
         }
         
@@ -2584,11 +2584,15 @@ class Logger {
     static #logger = null;
     #timeVal;
     static Initialized = null;
+    #fName;
+    #isTextFileExport = false;
 
     constructor() {
         this.#timeVal = new TimeValues();
         this.#timeVal.useDefaultValues();
         Logger.Initialized = false;
+        this.#fName = '.\\log-local-file.tex'
+        this.#isTextFileExport = false; // <-- when working w/ Nodejs this feature will be revisited
     }
 
     async initializeLogging() {
@@ -2613,7 +2617,14 @@ class Logger {
         return Logger.#logger;
     }
 
-    async logInfor(message, bTimeStamp = false, method = null) {   
+    exportText(message) {
+        let file = new File(this.#fName);
+        file.open("a"); // open file with write access
+        file.writeln(message);
+        file.close();
+    }
+
+    async logInfor(message, bTimeStamp = true, method = null) {   
         
         if (Logger.Initialized == false) {
             await this.initializeLogging();
@@ -2625,7 +2636,7 @@ class Logger {
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
         strMsg += strMsg.length > 0 ? ': ' + message : message;
         
-        console.log(strMsg);
+        this.#isTextFileExport ? this.exportText(strMsg) : console.log(strMsg);
     }
 
     logDebug(message, bTimeStamp, method, className = null, ...variables) {
