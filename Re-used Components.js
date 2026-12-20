@@ -2652,7 +2652,7 @@ class Logger {
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
 
         let method = bCallerName ? (new Error()).stack?.split("\n")[2]?.trim().split(" ")[1] : null;
-        strMsg += bCallerName ? '[' + method + ']' : STR_LEN_ZERO;
+        strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
         strMsg += strMsg.length > 0 ? '    ' + message : message;
         
         this.#isTextFileExport ? this.exportText(strMsg) : console.log(strMsg);
