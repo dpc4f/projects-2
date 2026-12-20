@@ -2582,8 +2582,9 @@ class Logger {
     static #logger = null;
     #timeVal;
 
-    construtor() {
+    constructor() {
         this.#timeVal = new TimeValues();
+        this.#timeVal.useDefaultValues();
     }
 
     get LogLevel() {
@@ -2595,14 +2596,14 @@ class Logger {
     }
 
     static getLogger() { // Singleton Design Pattern
-        if (this.#logger == null)
-            this.#logger = new Logger();
+        if (Logger.#logger == null)
+            Logger.#logger = new Logger();
 
-        return this.#logger;
+        return Logger.#logger;
     }
 
     logInfor(message, bTimeStamp = false, className = null, method = null) {
-        let timeStamp = bTimeStamp ? this.#timeVal.getTimeStamp() : STR_LEN_ZERO;
+        let timeStamp = bTimeStamp ? this.#timeVal.formatTime() : STR_LEN_ZERO;
         
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
         strMsg += className ? '[' + className + ']' : STR_LEN_ZERO;
