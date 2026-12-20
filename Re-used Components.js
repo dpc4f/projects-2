@@ -98,7 +98,7 @@ class TimeValues {
          * 
          */ // --> done
   
-        this.useDefaultValues();
+        this.useDefaultValues(); // use default values needed 4 logging feature to work; although it might not a correct time value
         
         this.#callback = updatePlatonTime;
         this.idcb = null;
@@ -106,13 +106,13 @@ class TimeValues {
         // this.#freshTimeLevels = new TimeValues.Constants.FreshTimeLevels();
         setInterval(() => this.timeTheRecentMoment(), TimeValues.Constants.CANH_GIỜ_TÍNH_THEO_MIÊU_LY_GIÂY);
 
-        // init logger after Timevalues' ctor .1 second
-        setTimeout(() => this.initializeLogging(), 100);
+        // init logger after Timevalues' ctor .5 second
+        setTimeout(() => this.initializeLogging(), 500);
     }
 
     initializeLogging() {
-        this.#logger = Logger.getLogger(this);
-        this.timeTheRecentMoment(this.#callback == null ? false : true);
+        this.#logger = Logger.getLogger(this); // this will have value for being used to init logger
+        this.timeTheRecentMoment(this.#callback == null ? false : true); // do measure the recent moment 4b the logger is enable
     } 
 
     /***
@@ -127,7 +127,7 @@ class TimeValues {
         * [; nr] change this method to use async / await
         * 
         */ // --> done
-        this.#logger.logInfor("timeTheRecentMoment gets called");
+        // this.#logger.logInfor("timeTheRecentMoment gets called");
         let strJsonThoiGian = TimeValues.ERROR;
         
         try {
@@ -140,7 +140,7 @@ class TimeValues {
             strJsonThoiGian = await response.json();
             const [, gioPhut] = strJsonThoiGian.split(" ");
             
-            this.#logger.logInfor("Response from DLL: " + gioPhut);
+            this.#logger ? this.#logger.logInfor("Response from DLL: " + gioPhut) : NO_OP;
             
             const [hh, mm, ss] = gioPhut.split(":");    
             this.Hour = parseInt(hh);
@@ -158,8 +158,9 @@ class TimeValues {
 
             // This catches the "Failed to fetch" error gracefully
             // console.error('Network error or CORS issue occurred:', error);
-            this.#logger.logInfor('Use the time queried from Windows OS as a replacement ...');
-
+        
+            this.#logger ? this.#logger.logInfor('Use the time queried from Windows OS as a replacement ...') : NO_OP;
+            
         }
         finally 
         {
@@ -170,9 +171,11 @@ class TimeValues {
              */ // --> done
 
             // clearTimeout(timeout);
-            this.#logger.logInfor("[timeTheRecentMoment] finally block executed!");
 
             if (strJsonThoiGian === TimeValues.ERROR) {
+                
+                this.#logger ? this.#logger.logInfor("[timeTheRecentMoment] finally block - use default values!") : NO_OP;
+
                 this.useDefaultValues();
                 if (bUpdateGUI == true && this.#callback) {
                     this.#callback(this);
@@ -1113,7 +1116,7 @@ class DateValues {
      */ // --> done
 
     async timeTheDay(bUpdateGUI = false) {
-        console.log("timeTheDay gets called");
+        this.#logger.logInfor("timeTheDay gets called");
 
         /***
          * [; nr] fix a bug on this fetch() funtion
