@@ -47,8 +47,10 @@ let bFullScreen = true;
  */
 
 
-// const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms)); // <-- [; nr] double check this function
-// --> done [comment out the function]
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+} // <-- [; nr] double check this function
+  // --> done [comment out the function]
 
 
 /***
@@ -94,6 +96,7 @@ class TimeValues {
          * 
          */ // --> done
 
+        this.useDefaultValues();
         this.timeTheRecentMoment(updatePlatonTime == null ? false : true);
         
         this.#callback = updatePlatonTime;
@@ -528,6 +531,7 @@ class DateValues {
     #helpers;
 
     static ERROR = Number.MIN_SAFE_INTEGER;
+    #logger;
 
     constructor(callbackUpdateGUI = null, yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
@@ -536,6 +540,7 @@ class DateValues {
         this.callbackUpdateGUI = callbackUpdateGUI;
         this.useDefaultValues();
         this.#helpers = new DateValues.Helpers(this);
+        this.#logger = Logger.getLogger();
 
         if (yr == DateValues.USE_HERE_DAY) { // == 0
 
@@ -1157,11 +1162,8 @@ class DateValues {
             // console.error('Network error or CORS issue occurred:', error);
             console.log('Use the day of current_year as a replacement ...');
 
-            
-
         } finally {
-            console.log("[timeTheDay] Finally block executed!");
-            Logger.getLogger().logInfor('Finally block executed!', true, 'DateValues', 'timeTheDay');
+            this.#logger.logInfor('Finally block executed!', true, 'DateValues', 'timeTheDay');
 
             if (!this.#hereDigiYear) {
                 this.useDefaultValues();
@@ -2581,10 +2583,19 @@ class Logger {
     #logLevel = Logger.Constants.INFO;
     static #logger = null;
     #timeVal;
+    static Initialized = null;
 
     constructor() {
         this.#timeVal = new TimeValues();
         this.#timeVal.useDefaultValues();
+        Logger.Initialized = false;
+    }
+
+    async initializeLogging() {
+        await this.#timeVal.timeTheRecentMoment();
+        
+        Logger.Initialized = true;
+        this.logInfor('logging functionality is ready !!!');
     }
 
     get LogLevel() {
@@ -2602,7 +2613,11 @@ class Logger {
         return Logger.#logger;
     }
 
-    logInfor(message, bTimeStamp = false, className = null, method = null) {
+    async logInfor(message, bTimeStamp = false, className = null, method = null) {   
+        
+        if (Logger.Initialized == false)
+            await this.initializeLogging();
+
         let timeStamp = bTimeStamp ? this.#timeVal.formatTime() : STR_LEN_ZERO;
         
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
