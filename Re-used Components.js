@@ -2615,12 +2615,13 @@ class Logger {
 
     async logInfor(message, bTimeStamp = false, className = null, method = null) {   
         
-        if (Logger.Initialized == false)
+        if (Logger.Initialized == false) {
             await this.initializeLogging();
+        }
 
         let timeStamp = bTimeStamp ? this.#timeVal.formatTime() : STR_LEN_ZERO;
-        
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
+        
         strMsg += className ? '[' + className + ']' : STR_LEN_ZERO;
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
         strMsg += strMsg.length > 0 ? ': ' + message : message;
