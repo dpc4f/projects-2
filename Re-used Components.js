@@ -2571,6 +2571,8 @@ class Logger {
      *       
      * 
      * 
+     *  // I love Annabel therefore I prefer Anna than Va^n
+     * 
      */
 
     #logLevel = Logger.Constants.INFO;
@@ -2596,13 +2598,18 @@ class Logger {
         return this.#logger;
     }
 
-    logInfor(message, className, method) {
-        let timeStamp = this.#timeVal.getTimeStamp();
-        strMsg = '[' + timeStamp + '][' + className + '][' + method + ']: ' + message;
+    logInfor(message, bTimeStamp = false, className = null, method = null) {
+        let timeStamp = bTimeStamp ? this.#timeVal.getTimeStamp() : STR_LEN_ZERO;
+        
+        let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
+        strMsg += className ? '[' + className + ']' : STR_LEN_ZERO;
+        strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
+        strMsg += strMsg.length > 0 ? ': ' + message : message;
+        
         console.log(strMsg);
     }
 
-    logDebug(message, className, method, ...variables) {
+    logDebug(message, className = null, method = null, ...variables) {
 
     }
 
@@ -2614,6 +2621,7 @@ class Logger {
     logLogSystem(){
 
     }
+
 
 
 
