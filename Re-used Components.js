@@ -1175,7 +1175,13 @@ class DateValues {
             this.#logger.logInfor('Use the day of current_year as a replacement ...');
 
         } finally {
-            this.#logger.logInfor('Finally block executed!');
+
+            /***
+             * [; nr] investigate why it won't have method name in this finally block when logging
+             * 
+             * 
+             */
+            this.#logger.logInfor('Finally block executed!', true, 'timeTheDay');
 
             if (!this.#hereDigiYear) {
                 this.useDefaultValues();
@@ -2652,6 +2658,7 @@ class Logger {
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
 
         let method = bCallerName ? (new Error()).stack?.split("\n")[2]?.trim().split(" ")[1] : null;
+        method = typeof bCallerName === 'string' ? bCallerName : method;
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
         strMsg += strMsg.length > 0 ? '    ' + message : message;
         
