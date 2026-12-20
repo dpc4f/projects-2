@@ -1112,7 +1112,7 @@ class DateValues {
 
             this.#hereDigiYear = null;
             if (isNetworkThrough() == false) {
-                throw new Error(`Cannot access the network through Wi-Fi`);
+                throw new Error(`Cannot access the network through WiFi`);
             }
 
             const response = await fetch('http://localhost:8080/api/TimeRequester');
@@ -1157,8 +1157,11 @@ class DateValues {
             // console.error('Network error or CORS issue occurred:', error);
             console.log('Use the day of current_year as a replacement ...');
 
+            
+
         } finally {
             console.log("[timeTheDay] Finally block executed!");
+            Logger.getLogger().logInfor('Finally block executed!', true, 'DateValues', 'timeTheDay');
 
             if (!this.#hereDigiYear) {
                 this.useDefaultValues();
@@ -2576,7 +2579,7 @@ class Logger {
      */
 
     #logLevel = Logger.Constants.INFO;
-    #logger = null;
+    static #logger = null;
     #timeVal;
 
     construtor() {
@@ -2591,7 +2594,7 @@ class Logger {
         this.#logLevel = value;
     }
 
-    getLogger() { // Singleton Design Pattern
+    static getLogger() { // Singleton Design Pattern
         if (this.#logger == null)
             this.#logger = new Logger();
 
