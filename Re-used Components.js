@@ -83,6 +83,8 @@ class TimeValues {
     // #ms;
     // #freshTimeLevels;
 
+    #logger;
+
     constructor(updatePlatonTime = null) { 
         /***
          * [Request 4 Comments]
@@ -96,6 +98,7 @@ class TimeValues {
          * 
          */ // --> done
 
+        this.#logger = Logger.getLogger(); 
         this.useDefaultValues();
         this.timeTheRecentMoment(updatePlatonTime == null ? false : true);
         
@@ -131,7 +134,7 @@ class TimeValues {
             strJsonThoiGian = await response.json();
             const [, gioPhut] = strJsonThoiGian.split(" ");
             
-            console.log("[timeTheRecentMoment] Response from DLL: " + gioPhut);
+            this.#logger.logInfor("Response from DLL: " + gioPhut);
             
             const [hh, mm, ss] = gioPhut.split(":");    
             this.Hour = parseInt(hh);
@@ -149,7 +152,7 @@ class TimeValues {
 
             // This catches the "Failed to fetch" error gracefully
             // console.error('Network error or CORS issue occurred:', error);
-            console.log('Use the time queried from Windows OS as a replacement ...');
+            this.#logger.logInfor('Use the time queried from Windows OS as a replacement ...');
 
         }
         finally 
@@ -161,7 +164,7 @@ class TimeValues {
              */ // --> done
 
             // clearTimeout(timeout);
-            console.log("[timeTheRecentMoment] finally block executed!");
+            this.#logger.logInfor("[timeTheRecentMoment] finally block executed!");
 
             if (strJsonThoiGian === TimeValues.ERROR) {
                 this.useDefaultValues();
@@ -1126,14 +1129,14 @@ class DateValues {
             }
 
             let strDate = null;
-            async function doWaiting(deLog) {
+            async function doWaiting(dwLog) {
                 const strJsonThoiGian = await response.json();
                 const [ngayThang, ,] = strJsonThoiGian.split(" ");
                 const [day, month, year] = ngayThang.split("/"); // Fixing a "DD/MM/YYYY" format
 
                 strDate = DateValues.createDateStrFromGregorian(year, month, day);
                 
-                deLog.logInfor("Response from DLL: " + strJsonThoiGian);
+                dwLog.logInfor("Response from DLL: " + strJsonThoiGian);
             }
 
             await doWaiting(this.#logger);
