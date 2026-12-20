@@ -577,7 +577,7 @@ class DateValues {
 
             if (this.callbackUpdateGUI) {
                 this.callbackUpdateGUI(this); // to render the calendar when the day's values change
-                this.#logger.logInfor('function callback is called; to render the calendar');
+                // console.log('function callback is called; to render the calendar');
             }
            
         }
@@ -1104,7 +1104,7 @@ class DateValues {
      */ // --> done
 
     async timeTheDay(bUpdateGUI = false) {
-        this.#logger.logInfor("timeTheDay gets called");
+        console.log("timeTheDay gets called");
 
         /***
          * [; nr] fix a bug on this fetch() funtion
@@ -1133,7 +1133,7 @@ class DateValues {
 
                 strDate = DateValues.createDateStrFromGregorian(year, month, day);
                 
-                this.#logger.logInfor("[timeTheDay] Response from DLL: " + strJsonThoiGian);
+                // this.#logger.logInfor("[timeTheDay] Response from DLL: " + strJsonThoiGian);
             }
 
             await doWaiting();
@@ -1176,10 +1176,13 @@ class DateValues {
         }
     }
 
-    getDuration4SwitchingDateForms() {
-        // divide to have time slots equally
+    getDuration4SwitchingDateForms() { // <-- temporarily un-used
+        // divide to have time slots equally 
         
-        return Math.floor(DateValues.Constants.ONE_DAY_IN_HOURS*TimeValues.Constants.WAN_HOUR_IN_MILLISECONDS/Iteration.DATE_FORMAT_STRINGS.length);
+        return Math.floor(DateValues.Constants.ONE_DAY_IN_HOURS * 
+                            TimeValues.Constants.WAN_HOUR_IN_MILLISECONDS / 
+                            Iteration.DATE_FORMAT_STRINGS.length);
+
     } // <-- a red leopard function
 
     // getTimeStamp() {
@@ -2630,11 +2633,11 @@ class Logger {
             await this.initializeLogging();
         }
 
-        let timeStamp = bTimeStamp ? this.#timeVal.formatTime() : STR_LEN_ZERO;
+        let timeStamp = bTimeStamp ? this.#timeVal.formatTime(ZERO, true) : STR_LEN_ZERO;
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
 
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
-        strMsg += strMsg.length > 0 ? ': ' + message : message;
+        strMsg += strMsg.length > 0 ? '    ' + message : message;
         
         this.#isTextFileExport ? this.exportText(strMsg) : console.log(strMsg);
     }
