@@ -1116,7 +1116,7 @@ class DateValues {
      */ // --> done
 
     async timeTheDay(bUpdateGUI = false) {
-        this.#logger.logInfor("timeTheDay gets called");
+        // this.#logger.logInfor("timeTheDay gets called");
 
         /***
          * [; nr] fix a bug on this fetch() funtion
@@ -2651,7 +2651,8 @@ class Logger {
         let timeStamp = bTimeStamp ? this.#timeVal.formatTime(ZERO, true) : STR_LEN_ZERO;
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
 
-        strMsg += bCallerName ? '[' + this.logInfor.caller + ']' : STR_LEN_ZERO;
+        let method = bCallerName ? (new Error()).stack?.split("\n")[2]?.trim().split(" ")[1] : null;
+        strMsg += bCallerName ? '[' + method + ']' : STR_LEN_ZERO;
         strMsg += strMsg.length > 0 ? '    ' + message : message;
         
         this.#isTextFileExport ? this.exportText(strMsg) : console.log(strMsg);
