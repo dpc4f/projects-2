@@ -2613,7 +2613,7 @@ class Logger {
         return Logger.#logger;
     }
 
-    async logInfor(message, bTimeStamp = false, className = null, method = null) {   
+    async logInfor(message, bTimeStamp = false, method = null) {   
         
         if (Logger.Initialized == false) {
             await this.initializeLogging();
@@ -2621,24 +2621,27 @@ class Logger {
 
         let timeStamp = bTimeStamp ? this.#timeVal.formatTime() : STR_LEN_ZERO;
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
-        
-        strMsg += className ? '[' + className + ']' : STR_LEN_ZERO;
+
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
         strMsg += strMsg.length > 0 ? ': ' + message : message;
         
         console.log(strMsg);
     }
 
-    logDebug(message, className = null, method = null, ...variables) {
+    logDebug(message, bTimeStamp, method, className = null, ...variables) {
 
     }
 
-    logDetailedly()
-    {
+    logDetailedly(message, bTimeStamp, method, className = null, callstack = null, input = null, output = null, lineNumber = null, ...variables) {
 
     }
 
-    logLogSystem(){
+    logLogSystem(message, bTimeStamp, className, method, browser, version, input, output, lineNumber, ...variables) { 
+        
+        /***
+         * TBD
+         *  
+         */ 
 
     }
 
