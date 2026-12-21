@@ -56,6 +56,22 @@ let bFullScreen = true;
   // --> done [comment out the function]
 
 
+function fullscreenZoom(isZoomFull = true) {
+    try {
+        if (isZoomFull == true) {
+            document.documentElement.requestFullscreen()
+                .catch((err) => {
+                    console.error(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+        } else {
+            document.exitFullscreen();
+        }
+    } catch(ex) {
+
+    }
+}
+
+
 /***
  * [; nr] check the coding convention to see if using all capitalized first letter 4 words in static method naming
  * 
@@ -71,6 +87,7 @@ function toggleFullscreen() {
         console.error(ex.toString());
     }
 }
+
 
 // 1. Helper function to check actual internet access
 // async 
@@ -121,7 +138,7 @@ function isNetworkThrough() {
 
 
 
-class Logger {
+ class Logger {
  
     /***
      * purpose to use logging capability to replace Inspect functionality of browsers
@@ -248,9 +265,83 @@ Logger.Constants = class {
 
 
 
+/***
+https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date=[2026-12-1]
+
+https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date=[2026-12-9]
+{"LunarYear":"丙午年，馬","LunarDate":"十一月初一"}
+
+十一月初一 9
+十一月初二 10
+十一月初三 11
+十一月初四 12
+十一月初五 13
+十一月初六 14
+十一月初七 15
+十一月初八 16
+十一月初九 17
+十一月初十 18
+十一月十一 19
+十一月十二 20
+十一月十三 21
+十一月十四 22
+十一月十五 23
+十一月十六 24
+十一月十七 25
+十一月十八 26
+十一月十九 27
+十一月二十 28
+十一月廿一 29
+十一月廿二 30
+十一月廿三 31
+十一月廿四 1
+十一月廿五 2
+十一月廿六 3
+十一月廿七 4
+十一月廿八 5
+十一月廿九 6
+十一月廿十 7
+十二月初一 8
+十二月初二 9
 
 
 
+Ngày mồng một tháng 11 9
+Ngày mồng hai tháng 11 10
+Ngày mồng ba tháng 11 11
+Ngày mồng bốn tháng 11 12
+Ngày mồng năm tháng 11 13
+Ngày mồng sáu tháng 11 14
+Ngày mồng bảy tháng 11 15
+Ngày mồng tám tháng 11 16
+Ngày mồng chín tháng 11 17
+Ngày mười tháng 11 18
+Ngày mười một tháng 11 19
+Ngày mười hai tháng 11 20
+Ngày mười ba tháng 11 21
+Ngày mười bốn tháng 11 22
+Ngày mười lăm tháng 11 23
+Ngày mười sáu tháng 11 24
+Ngày mười bảy tháng 11 25
+Ngày mười tám tháng 11 26
+Ngày mười chín tháng 11 27
+Ngày hai mươi tháng 11 28
+Ngày hai mươi mốt tháng 11 29
+Ngày hai mươi hai tháng 11 30
+Ngày hai mươi ba tháng 11 31
+Ngày hai mươi bốn tháng 11 1
+Ngày hai mươi lăm tháng 11 2
+Ngày hai mươi sáu tháng 11 3
+Ngày hai mươi bảy tháng 11 4
+Ngày hai mươi tám tháng 11 5
+Ngày hai mươi chín tháng 11 6
+Ngày ba mươi tháng 11 7
+Ngày mồng một tháng 12 8
+Ngày mồng hai tháng 12 9
+
+
+
+*/
 
 
 

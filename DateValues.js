@@ -1191,21 +1191,6 @@ DateValues.Helpers = class {
     }
 }
 
-function fullscreenZoom(isZoomFull = true) {
-    try {
-        if (isZoomFull == true) {
-            document.documentElement.requestFullscreen()
-                .catch((err) => {
-                    console.error(`Error attempting to enable fullscreen: ${err.message}`);
-                });
-        } else {
-            document.exitFullscreen();
-        }
-    } catch(ex) {
-
-    }
-}
-
 
 
 
