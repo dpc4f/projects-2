@@ -550,9 +550,9 @@
          * 
          */ // --> done
 
-        function updateToHereTime() {
+        async function updateToHereTime() {
             tVal = new TimeValues(updatePlatonTime);
-            tVal.timeTheRecentMoment();
+            await tVal.timeTheRecentMoment();
         }
 
         // refresh every second
@@ -597,6 +597,7 @@
              * 
              * 
              * */ // --> done
+             
         }
 
         function removePurple4Months() {
@@ -699,7 +700,11 @@
 
                         if ((bHereDay && dateVal.isHereDay(date, month, year))
                          || (bHereDay == false && dateVal.isSetDay(date, month, year)))
-                            cell.classList.add("TheDay");
+                            if (!dateVal.isFullMoon) {
+                                cell.classList.add("TheDay");
+                            } else {
+                                cell.classList.add("trăng-rằm")
+                            }
                         
                         date++;
                     }

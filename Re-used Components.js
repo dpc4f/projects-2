@@ -545,6 +545,8 @@ class DateValues {
     static ERROR = Number.MIN_SAFE_INTEGER;
     #logger;
 
+    #bFullMoon;
+
     constructor(callbackUpdateGUI = null, yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
         if (DateValues.Helpers.isValidNumeric(yr, mt, dt) == false) return; // invalid parameters
@@ -552,6 +554,7 @@ class DateValues {
         this.callbackUpdateGUI = callbackUpdateGUI;
         this.useDefaultValues();
         this.#helpers = new DateValues.Helpers(this);
+        this.#bFullMoon = false;
         this.#logger = Logger.getLogger();
 
         if (yr == DateValues.USE_HERE_DAY) { // == 0
@@ -1088,6 +1091,10 @@ class DateValues {
         return DateValues.#getElteMonthThroughElte(elteMonthIndex, form);
     }
 
+    get isFullMoon() {
+        return this.#bFullMoon;
+    }
+
     get isAdditionalYear() {
         return this.#mtIdx < 2;
     }
@@ -1160,6 +1167,7 @@ class DateValues {
                 this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hmtIdx, this.#hdtIdx, this.#hdyIdx);
 
                 this.useHereValues();
+                await this.requestLunarValues(strDate);
 
                 if (bUpdateGUI == true && this.callbackUpdateGUI) {
                     this.callbackUpdateGUI(this); // to render the calendar when the day's values change
@@ -1190,6 +1198,24 @@ class DateValues {
                     this.callbackUpdateGUI(this); // to render the calendar when the day's values change
                     this.#logger.logInfor('function callback is called; to render the calendar');
                 }
+            }
+        }
+    }
+ 
+    async requestLunarValues(gregorianDate = null) { 
+        if (!gregorianDate) return;
+        
+        const strDate = typeof gregorianDate === 'string' ? gregorianDate : STR_LEN_ZERO;
+
+        this.#bFullMoon = false;
+        if (strDate.length > 0) {
+            const response = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date=[' + strDate + ']');
+            const result = await response.json();
+            
+            // this.#logger.LogInfor(result);
+
+            if (result['LunarDate'].indexOf('十五') > 0) {
+                this.#bFullMoon = true;
             }
         }
     }
@@ -1642,13 +1668,17 @@ DateValues.Helpers = class {
 }
 
 function fullscreenZoom(isZoomFull = true) {
-    if (isZoomFull == true) {
-        document.documentElement.requestFullscreen()
-            .catch((err) => {
-                console.error(`Error attempting to enable fullscreen: ${err.message}`);
-            });
-    } else {
-        document.exitFullscreen();
+    try {
+        if (isZoomFull == true) {
+            document.documentElement.requestFullscreen()
+                .catch((err) => {
+                    console.error(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+        } else {
+            document.exitFullscreen();
+        }
+    } catch(ex) {
+
     }
 }
 
