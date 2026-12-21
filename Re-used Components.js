@@ -2529,8 +2529,12 @@ Object.freeze(VoCuc.FIRST_CANCHI_YEAR_OF_THE_FIRST_VOCUC);
 
 
 function toggleFullscreen() {
-    fullscreenZoom(bFullScreen);
-    bFullScreen = !bFullScreen;
+    try {
+        fullscreenZoom(bFullScreen);
+        bFullScreen = !bFullScreen;
+    } catch (ex) {
+        console.error(ex.toString());
+    }
 }
 
 // 1. Helper function to check actual internet access
