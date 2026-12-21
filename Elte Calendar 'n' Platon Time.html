@@ -699,9 +699,12 @@
                         cell.textContent = date;
 
                         if ((bHereDay && dateVal.isHereDay(date, month, year))
-                         || (bHereDay == false && dateVal.isSetDay(date, month, year))) {    
-                                cell.classList.add("TheDay");
-                        } else {   
+                                || (bHereDay == false && dateVal.isSetDay(date, month, year))) 
+                        {    
+                            cell.classList.add("TheDay");
+                        } 
+                        else if (bHereDay == true) 
+                        {   
                             let bFullMoon = await DateValues.IsFullMoon(year, month, date);
                             if (bFullMoon) {
                                 cell.classList.add("trăng-rằm");
@@ -760,7 +763,7 @@
                 let elteDateStr = document.getElementById('dateTextbox').value;
                 
                 dateVal.fromElteDate(elteDateStr);
-                renderCalendar(dateVal, false);
+                // renderCalendar(dateVal, false);
                 
                 /***
                  * [; nr] double check the method to get date time-stamp to know why year is subtract by one
@@ -768,7 +771,7 @@
                  * 
                  */ // --> done
                 let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
-                document.getElementById('dateTextbox').value = elteRecentStandardDate
+                document.getElementById('dateTextbox').value = elteRecentStandardDate;
                 
                 let wosyDiv = document.getElementById("weekOfSetYear");
                 wosyDiv.textContent = dateVal.WeekNo.toString();

@@ -1214,15 +1214,22 @@ class DateValues {
         const strDate = typeof gregorianDate === 'string' ? gregorianDate : STR_LEN_ZERO;
         let ret = false;
 
-        if (strDate.length > 0) {
-            const response = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date=[' + strDate + ']');
-            const result = await response.json();
-            
-            // this.#logger.LogInfor(result);
+        try {
+            if (strDate.length > 0) {
+                const response = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date=[' + strDate + ']');
+                const result = await response.json();
+                
+                // this.#logger.LogInfor(result);
 
-            if (result['LunarDate'].indexOf('十五') > 0) {
-                ret = true;
+                if (result['LunarDate'].indexOf('十五') > 0) {
+                    ret = true;
+                }
             }
+        } catch(ex) {
+
+            // write log message
+            let logger = Logger.getLogger();
+            logger.logInfor(ex.toString());
         }
 
         return ret;
