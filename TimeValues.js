@@ -286,7 +286,7 @@ class TimeValues {
         const OneThousand = TimeValues.Constants.WAN_SECOND_IN_MILLISECONDS;
         const RemainingOfHereMinuteInMilliseconds = OneMinute - (PassingSeconds * OneThousand + PassingMilliseconds); 
         
-        console.log(RemainingOfHereMinuteInMilliseconds);
+        this.#logger.logInfor('remain of here minute in milliseconds: ' + RemainingOfHereMinuteInMilliseconds.toString());
         
         if (this.idcb) clearInterval(this.idcb);
 
