@@ -17,6 +17,9 @@ let bFullScreen = true;
 
 
 
+
+
+
 /***
  * [; nr] replace Today by hereDay 'N' etc.
  * 
@@ -115,7 +118,6 @@ function isNetworkThrough() {
 //         console.error("Fetch execution failed:", err);
 //     }
 // }
-
 
 
 

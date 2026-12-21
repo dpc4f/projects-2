@@ -1,8 +1,6 @@
 
 
 
-
-
 /***
  * 
  * class CulaUnit, Iteration, UnytValues
@@ -18,7 +16,7 @@
  */
 
 
-class CulaUnit {
+export default class CulaUnit {
 
     static MONTH_NAMES = [ // original months' name
         "January", "February", "March", "April", "May", "June",

@@ -286,8 +286,7 @@ class TimeValues {
         const OneThousand = TimeValues.Constants.WAN_SECOND_IN_MILLISECONDS;
         const RemainingOfHereMinuteInMilliseconds = OneMinute - (PassingSeconds * OneThousand + PassingMilliseconds); 
         
-        this.#logger.logInfor('remain of here minute in milliseconds: ' + RemainingOfHereMinuteInMilliseconds.toString());
-        
+        if (this.#logger) this.#logger.logInfor('remain of here minute in milliseconds: ' + RemainingOfHereMinuteInMilliseconds.toString());
         if (this.idcb) clearInterval(this.idcb);
 
         setTimeout(() => {
@@ -355,6 +354,8 @@ class TimeValues {
 Object.freeze(TimeValues.ERROR);
 
 
+
+
 TimeValues.Constants = class {
 
     // static WAN_SECOND_IN_MILLISECONDS = 1000;
@@ -400,6 +401,7 @@ TimeValues.Constants = class {
     }
 
 }
+
 
 TimeValues.Constants.FreshTimeLevels = class {
 
