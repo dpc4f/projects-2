@@ -576,9 +576,9 @@
         async function updateToHereDate() {      
             if (!dateVal) {
                 dateVal = new DateValues(renderCalendar);
+            } else {
+                await dateVal.timeTheDay(true);
             }
-
-            await dateVal.timeTheDay(true);
         }
 
         /***
@@ -655,7 +655,7 @@
             }
         }
 
-        function renderCalendar(dateVal, bHereDay = true) {
+        async function renderCalendar(dateVal, bHereDay = true) {
             let year = dateVal.DigitalYear;
             let month = dateVal.MonthIndex;
             let mtNamesEle = document.getElementById("monthNames").children;
@@ -699,13 +699,15 @@
                         cell.textContent = date;
 
                         if ((bHereDay && dateVal.isHereDay(date, month, year))
-                         || (bHereDay == false && dateVal.isSetDay(date, month, year)))
-                            if (!dateVal.isFullMoon) {
+                         || (bHereDay == false && dateVal.isSetDay(date, month, year))) {    
                                 cell.classList.add("TheDay");
-                            } else {
-                                cell.classList.add("trăng-rằm")
+                        } else {   
+                            let bFullMoon = await DateValues.IsFullMoon(year, month, date);
+                            if (bFullMoon) {
+                                cell.classList.add("trăng-rằm");
                             }
-                        
+                        }
+
                         date++;
                     }
                     

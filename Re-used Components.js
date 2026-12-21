@@ -1095,6 +1095,12 @@ class DateValues {
         return this.#bFullMoon;
     }
 
+    static async IsFullMoon(yearNo, monthLoc, soleDateIndex) {
+        const strDate = DateValues.createDateStrFromGregorian(yearNo, monthLoc, soleDateIndex);
+        
+        return await DateValues.requestLunarValues(strDate);
+    }
+
     get isAdditionalYear() {
         return this.#mtIdx < 2;
     }
@@ -1167,7 +1173,7 @@ class DateValues {
                 this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hmtIdx, this.#hdtIdx, this.#hdyIdx);
 
                 this.useHereValues();
-                await this.requestLunarValues(strDate);
+                this.#bFullMoon = await DateValues.requestLunarValues(strDate);
 
                 if (bUpdateGUI == true && this.callbackUpdateGUI) {
                     this.callbackUpdateGUI(this); // to render the calendar when the day's values change
@@ -1202,12 +1208,12 @@ class DateValues {
         }
     }
  
-    async requestLunarValues(gregorianDate = null) { 
+    static async requestLunarValues(gregorianDate = null) { 
         if (!gregorianDate) return;
         
         const strDate = typeof gregorianDate === 'string' ? gregorianDate : STR_LEN_ZERO;
+        let ret = false;
 
-        this.#bFullMoon = false;
         if (strDate.length > 0) {
             const response = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date=[' + strDate + ']');
             const result = await response.json();
@@ -1215,9 +1221,11 @@ class DateValues {
             // this.#logger.LogInfor(result);
 
             if (result['LunarDate'].indexOf('十五') > 0) {
-                this.#bFullMoon = true;
+                ret = true;
             }
         }
+
+        return ret;
     }
 
     getDuration4SwitchingDateForms() { // <-- temporarily un-used
