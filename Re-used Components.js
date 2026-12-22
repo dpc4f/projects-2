@@ -56,6 +56,7 @@ let bFullScreen = true;
   // --> done [comment out the function]
 
 
+
 function fullscreenZoom(isZoomFull = true) {
     try {
         if (isZoomFull == true) {

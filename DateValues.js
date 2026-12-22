@@ -9,6 +9,10 @@
  *
  */ // --> done
 
+
+
+ const sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
+
 class DateValues {
     
     /** Here Date Values */
@@ -54,6 +58,7 @@ class DateValues {
     #logger;
 
     #bFullMoon;
+    #bTimeMeasured;
 
     constructor(callbackUpdateGUI = null, yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
@@ -68,8 +73,19 @@ class DateValues {
         if (yr == DateValues.USE_HERE_DAY) { // == 0
 
             this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(DateValues.#Now));
-            this.timeTheDay(callbackUpdateGUI ? true : false); // use Here Date Values
-          
+            
+            this.bTimeMeasured = false;
+            do {
+                this.timeTheDay(callbackUpdateGUI ? true : false); // use Here Date Values
+                sleep(15000).then(() => {
+                    Logger.getLogger().logInfor('just waken up 4b 15 seconds');
+
+                    this.#timeVal = new TimeValues();
+                    if (callbackUpdateGUI) {
+                        this.refreshGUIOnTomorrow();
+        }
+                });
+            } while (this.#bTimeMeasured == false);
         } else {
             /* use Set Date Values */
 
@@ -111,10 +127,7 @@ class DateValues {
         //          'N' when current day completes
         //
 
-        this.#timeVal = new TimeValues();
-        if (callbackUpdateGUI) {
-            this.refreshGUIOnTomorrow();
-        }
+       
 
     }
 
@@ -681,6 +694,7 @@ class DateValues {
                 this.#hereDigiYear = DateValues.getYearNumberOnly(Heredate);
                 this.#cUnit = new CulaUnit(this.#hereDigiYear);
                 this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hmtIdx, this.#hdtIdx, this.#hdyIdx);
+                this.#bTimeMeasured = true;
 
                 this.useHereValues();
                 // this.#bFullMoon = await DateValues.requestLunarValues(strDate);
