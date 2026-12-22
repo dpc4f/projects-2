@@ -136,7 +136,7 @@ static SOLE_DATE_LUNAR_CALENDAR = [
                                 ];
 
     static #yearNo;
-    static #monthLoc;
+    static #monthLoc = MonthValues.ERROR;
     static #fullMoonDate = ZERO; // full moon sole date
 
     static ERROR = Number.MIN_SAFE_INTEGER;
@@ -162,13 +162,17 @@ static SOLE_DATE_LUNAR_CALENDAR = [
          * 
          */
 
-        MonthValues.#yearNo = digiYear;
-        MonthValues.#monthLoc = monthLoc;
-
         if (DateValues.isValidGregorianMonth(monthLoc) == false) return MonthValues.ERROR;
-        MonthValues.#monthLoc = monthLoc;
-                        
         if (CulaUnit.isValidGregorianYear(digiYear) == false) return MonthValues.ERROR;
+
+        let bMonthHasChanged = MonthValues.#monthLoc == MonthValues.ERROR 
+                                ? true : MonthValues.#monthLoc != monthLoc || MonthValues.#yearNo != digiYear;
+        
+        if (!bMonthHasChanged) { 
+            return MonthValues.#fullMoonDate;
+        }
+
+        MonthValues.#monthLoc = monthLoc;                        
         MonthValues.#yearNo = digiYear;
         
         let soleDate = 1;

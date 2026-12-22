@@ -750,6 +750,10 @@ class DateValues {
         this.#digitalYear = year;
     }
 
+    /***
+     * [; nr] refactor this property of DateValues'
+     * 
+     */
     get MonthIndex() {
         return this.#mtIdx;
     }

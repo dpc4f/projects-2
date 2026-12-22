@@ -588,8 +588,6 @@
             } else {
                 await dateVal.timeTheDay(true);
             }
-
-            fullMoonSoleDateIndex ? fullMoonSoleDateIndex = await MonthValues.requestLunarValues(year, month) : ZERO;
         }
 
         /***
@@ -692,6 +690,8 @@
 
             const body = document.getElementById("calendarBody");
             body.innerHTML = "";
+
+            bHereDay ? fullMoonSoleDateIndex = await MonthValues.requestLunarValues(dateVal.DigitalYear, dateVal.MonthIndex) : ZERO;
 
             let date = 1;
             for (let r = 0; r < 6; r++) { 
