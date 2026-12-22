@@ -134,12 +134,14 @@ static SOLE_DATE_LUNAR_CALENDAR = [
                                     '初二'
                                 ];
 
-    #yearNo;
-    #monthLoc;
-    #fullMoonDay;
+    static #yearNo;
+    static #monthLoc;
+    static #fullMoonDay;
 
-    construtor(gregorianMonthLoc) {
-        this.#monthLoc = gregorianMonthLoc;
+    construtor(digiYear, gregorianMonthLoc) {
+        MonthValues.#yearNo = digiYear;
+        MonthValues.#monthLoc = gregorianMonthLoc;
+        MonthValues.#fullMoonDay = 0;
     }
 
     calculateFullMoonDay() {
@@ -155,27 +157,30 @@ static SOLE_DATE_LUNAR_CALENDAR = [
          *
          * 
          */
+
+
+
     }
 
-    createGregorianDateStr() {
+    static createGregorianDateStr() {
         if (!this.#yearNo) return;
         if (!this.#monthLoc) return;
         
-        return this.#yearNo + "-" + this.#monthLoc + "-1";
+        return DateValues.createDateStrFromGregorian(this.#yearNo, this.#monthLoc, '1');
     }
 
-    composeDateStr() {
+    static composeDateStr() {
         if (!this.#monthLoc) return STR_LEN_ZERO;
 
         return 
     }
 
-    async requestLunarValues(gregorianDate = null) { 
+    static async requestLunarValues(gregorianDate = null) { 
         if (!gregorianDate) return;
 
 
         
-        const strDate = typeof gregorianDate === 'string' ? gregorianDate : STR_LEN_ZERO;
+        const strDate = typeof gregorianDate === 'string' ? gregorianDate : this.createGregorianDateStr();
         let ret = false;
 
         try {
