@@ -128,6 +128,7 @@ class DateValues {
 
             setInterval(() => {
                 this.timeTheDay(true);
+                MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
             }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
             
             // this.#firstTimeCalledBySetTimeOut = true;
@@ -137,6 +138,7 @@ class DateValues {
              * 
              */ // --> done
             this.timeTheDay(true); // will be run @the beginning of the next day's
+            MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
 
         }, duration); 
     }
