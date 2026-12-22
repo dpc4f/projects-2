@@ -624,8 +624,8 @@ class DateValues {
         this.callbackUpdateGUI = f;
     }
 
-    static createDateStrFromGregorian(strYear, strMonth, strDay) {
-        let strDate = strYear + "-" + strMonth + "-" + strDay;
+    static createDateStrFromGregorian(strYear, strMonth, strSoleDate) {
+        let strDate = strYear + "-" + strMonth + "-" + strSoleDate;
         
         return strDate;
     }

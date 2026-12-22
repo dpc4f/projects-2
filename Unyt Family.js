@@ -134,6 +134,7 @@ static SOLE_DATE_LUNAR_CALENDAR = [
                                     '初二'
                                 ];
 
+    #yearNo;
     #monthLoc;
     #fullMoonDay;
 
@@ -156,8 +157,23 @@ static SOLE_DATE_LUNAR_CALENDAR = [
          */
     }
 
+    createGregorianDateStr() {
+        if (!this.#yearNo) return;
+        if (!this.#monthLoc) return;
+        
+        return this.#yearNo + "-" + this.#monthLoc + "-1";
+    }
+
+    composeDateStr() {
+        if (!this.#monthLoc) return STR_LEN_ZERO;
+
+        return 
+    }
+
     async requestLunarValues(gregorianDate = null) { 
         if (!gregorianDate) return;
+
+
         
         const strDate = typeof gregorianDate === 'string' ? gregorianDate : STR_LEN_ZERO;
         let ret = false;
