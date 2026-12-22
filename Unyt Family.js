@@ -61,38 +61,38 @@ https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date=[2026-12-9]
 
 
 
-Ngày mồng một tháng 11 9
-Ngày mồng hai tháng 11 10
-Ngày mồng ba tháng 11 11
-Ngày mồng bốn tháng 11 12
-Ngày mồng năm tháng 11 13
-Ngày mồng sáu tháng 11 14
-Ngày mồng bảy tháng 11 15
-Ngày mồng tám tháng 11 16
-Ngày mồng chín tháng 11 17
-Ngày mười tháng 11 18
-Ngày mười một tháng 11 19
-Ngày mười hai tháng 11 20
-Ngày mười ba tháng 11 21
-Ngày mười bốn tháng 11 22
-Ngày mười lăm tháng 11 23
-Ngày mười sáu tháng 11 24
-Ngày mười bảy tháng 11 25
-Ngày mười tám tháng 11 26
-Ngày mười chín tháng 11 27
-Ngày hai mươi tháng 11 28
-Ngày hai mươi mốt tháng 11 29
-Ngày hai mươi hai tháng 11 30
-Ngày hai mươi ba tháng 11 31
-Ngày hai mươi bốn tháng 11 1
-Ngày hai mươi lăm tháng 11 2
-Ngày hai mươi sáu tháng 11 3
-Ngày hai mươi bảy tháng 11 4
-Ngày hai mươi tám tháng 11 5
-Ngày hai mươi chín tháng 11 6
-Ngày ba mươi tháng 11 7
-Ngày mồng một tháng 12 8
-Ngày mồng hai tháng 12 9
+Ngày mồng 1 tháng 11 - { 9, gregorian sole date }
+Ngày mồng 2 tháng 11 - 10
+Ngày mồng 3 tháng 11 - 11
+Ngày mồng 4 tháng 11 - 12
+Ngày mồng 5 tháng 11 - 13
+Ngày mồng 6 tháng 11 - 14
+Ngày mồng 7 tháng 11 - 15
+Ngày mồng 8 tháng 11 - 16
+Ngày mồng 9 tháng 11 - 17
+Ngày 10 tháng 11 - 18
+Ngày 11 tháng 11 - 19
+Ngày 12 tháng 11 - 20
+Ngày 13 tháng 11 - 21
+Ngày 14 tháng 11 - 22
+Ngày 15 tháng 11 - 23
+Ngày 16 tháng 11 - 24
+Ngày 17 tháng 11 - 25
+Ngày 18 tháng 11 - 26
+Ngày 19 tháng 11 27
+Ngày 20 tháng 11 28
+Ngày 21 tháng 11 29
+Ngày 22 tháng 11 30
+Ngày 23 tháng 11 31
+Ngày 24 tháng 11 1
+Ngày 25 tháng 11 2
+Ngày 26 tháng 11 3
+Ngày 27 tháng 11 4
+Ngày 28 tháng 11 5
+Ngày 29 tháng 11 6
+Ngày 30 tháng 11 7
+Ngày mồng 1 tháng 12 8
+Ngày mồng 2 tháng 12 9
 
 
 
@@ -139,7 +139,16 @@ static SOLE_DATE_LUNAR_CALENDAR = [
     static #monthLoc;
     static #fullMoonDate;
 
-    async calculateFullMoonDay() {
+    static ERROR = Number.MIN_SAFE_INTEGER;
+    
+    static composeDateStrFromGregorian(strYear, strMonth, strSoleDate) {
+        let strDate = strYear + "-" + strMonth + "-" + strSoleDate;
+        
+        return strDate;
+    }
+
+    static async requestLunarValues(digiYear, monthLoc) {
+
         /***
          * [algorithm]
          * get lunar day of the first day
@@ -153,42 +162,21 @@ static SOLE_DATE_LUNAR_CALENDAR = [
          * 
          */
 
-        let dateStr = MonthValues.composeDateStr();
-
-        await requestLunarValues(dateStr);
-
-
-
-    }
-
-    
-
-    static composeDateStr(soleDate) {
-        if (!MonthValues.#yearNo) return;
-        if (!MonthValues.#monthLoc) return;
-        if (!soleDate) return;
-        
-        return MonthValues.createDateStrFromGregorian(this.#yearNo.toString(), this.#monthLoc.toString(), soleDate.toString());
-    }
-
-    static createDateStrFromGregorian(strYear, strMonth, strSoleDate) {
-        let strDate = strYear + "-" + strMonth + "-" + strSoleDate;
-        
-        return strDate;
-    }
-
-    static async requestLunarValues(digiYear, monthLoc) {
-
         MonthValues.#yearNo = digiYear;
         MonthValues.#monthLoc = monthLoc;
+
+        if (DateValues.isValidGregorianMonth(monthLoc) == false) return MonthValues.ERROR;
+            MonthValues.#monthLoc = monthLoc;
+                        
+        if (CulaUnit.isValidGregorianYear(digiYear) == false) return MonthValues.ERROR;
+        MonthValues.#yearNo = digiYear;
         
         let bFound = false;
         let soleDate = 1;
         let nCount = 0;
 
         do {
-        
-            const strDate = this.composeDateStr(soleDate);
+            const strDate = MonthValues.composeDateStrFromGregorian(MonthValues.#yearNo, MonthValues.#monthLoc, soleDate);
             let dateIndexAdditional = -1;
 
             try {
@@ -203,16 +191,18 @@ static SOLE_DATE_LUNAR_CALENDAR = [
                     cnDate = cnDate.slice(p+1);       
                     let monthDateIdx = MonthValues.SOLE_DATE_LUNAR_CALENDAR.indexOf(cnDate);
 
-                    if (monthDateIdx < 14) dateIndexAdditional = 14 - monthDateIdx;
-                    else if (monthDateIdx == 14) {
+                    if (monthDateIdx < 14) {
+                        dateIndexAdditional = 14 - monthDateIdx;
+                    } else if (monthDateIdx == 14) {
                         dateIndexAdditional = 0;
                         bFound = true;
-                    }
-                    else {
+                    } else {
                         dateIndexAdditional = (30 - monthDateIdx) + 14;
                     }
 
-                    if (!bFound) soleDate += dateIndexAdditional;
+                    if (!bFound) {
+                        soleDate += dateIndexAdditional;
+                    }
                 }
             } catch(ex) {
 
@@ -221,9 +211,9 @@ static SOLE_DATE_LUNAR_CALENDAR = [
                 // logger.logInfor(ex.toString());
 
             }
-        } while (!bFound && ++nCount < 3);
+        } while (!bFound && ++nCount < 3); // nCount <= 3 to ensure we can find the date
         
-        return (MonthValues.#fullMoonDate = soleDate);
+        return nCount == 3 ? MonthValues.ERROR : (MonthValues.#fullMoonDate = soleDate);
     }
 }
 
