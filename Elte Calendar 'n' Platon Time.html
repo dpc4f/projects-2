@@ -181,6 +181,11 @@
             font: bold 31px "Arial", monospace;
             color: brown;
         }
+  
+        .trăng-rằm {
+            
+            font-weight: 700;
+        }
 
         .left-panel {
             flex: 1 0 50%;
@@ -686,7 +691,8 @@
             body.innerHTML = "";
 
             let date = 1;
-
+            let fullMoonSoleDateIndex = await MonthValues.requestLunarValues(year, month)
+            
             for (let r = 0; r < 6; r++) { 
                 /* 
                     + the first row (row zero) is 4 displaying Name of Days in a Week
@@ -709,8 +715,7 @@
                         } 
                         else if (bHereDay == true) 
                         {   
-                            let bFullMoon = await DateValues.IsFullMoon(year, month, date);
-                            if (bFullMoon) {
+                            if (fullMoonSoleDateIndex == date) {
                                 cell.classList.add("trăng-rằm");
                             }
                         }

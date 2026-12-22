@@ -1,5 +1,4 @@
 
-import  CulaUnit from './Unyt Family.js'
 
 /***
  *   [; nr] write code 4 JS class DateValues to use in Elte Calendar
@@ -607,7 +606,7 @@ class DateValues {
     static async IsFullMoon(yearNo, monthLoc, soleDateIndex) {
         const strDate = DateValues.createDateStrFromGregorian(yearNo, monthLoc, soleDateIndex);
         
-        return await DateValues.requestLunarValues(strDate);
+        return await MonthValues.requestLunarValues(strDate);
     }
 
     get isAdditionalYear() {
@@ -682,7 +681,7 @@ class DateValues {
                 this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hmtIdx, this.#hdtIdx, this.#hdyIdx);
 
                 this.useHereValues();
-                this.#bFullMoon = await DateValues.requestLunarValues(strDate);
+                // this.#bFullMoon = await DateValues.requestLunarValues(strDate);
 
                 if (bUpdateGUI == true && this.callbackUpdateGUI) {
                     this.callbackUpdateGUI(this); // to render the calendar when the day's values change

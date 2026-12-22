@@ -17,7 +17,7 @@
 
 
 
-class MonthValues {
+
 
     
 /***
@@ -98,23 +98,24 @@ Ngày mồng hai tháng 12 9
 
 */
 
+class MonthValues {
 
 static SOLE_DATE_LUNAR_CALENDAR = [
-                                    '初一',
-                                    '初二',
-                                    '初三',
-                                    '初四',
-                                    '初五',
-                                    '初六',
-                                    '初七',
-                                    '初八',
-                                    '初九',
-                                    '初十',
-                                    '十一',
-                                    '十二',
-                                    '十三',
-                                    '十四',
-                                    '十五', // full moon day
+                                    '初一', // 0
+                                    '初二', //
+                                    '初三', //
+                                    '初四', // 3
+                                    '初五', //
+                                    '初六', //
+                                    '初七', //
+                                    '初八', // 7
+                                    '初九', //
+                                    '初十', //
+                                    '十一', // 10
+                                    '十二', //
+                                    '十三', //
+                                    '十四', // 13
+                                    '十五', // 14 <-- full moon day
                                     '十六',
                                     '十七',
                                     '十八',
@@ -129,22 +130,16 @@ static SOLE_DATE_LUNAR_CALENDAR = [
                                     '廿七',
                                     '廿八',
                                     '廿九',
-                                    ['廿十', '三十'],
+                                    '三十', // '廿十', 
                                     '初一',
                                     '初二'
                                 ];
 
     static #yearNo;
     static #monthLoc;
-    static #fullMoonDay;
+    static #fullMoonDate;
 
-    construtor(digiYear, gregorianMonthLoc) {
-        MonthValues.#yearNo = digiYear;
-        MonthValues.#monthLoc = gregorianMonthLoc;
-        MonthValues.#fullMoonDay = 0;
-    }
-
-    calculateFullMoonDay() {
+    async calculateFullMoonDay() {
         /***
          * [algorithm]
          * get lunar day of the first day
@@ -158,58 +153,83 @@ static SOLE_DATE_LUNAR_CALENDAR = [
          * 
          */
 
+        let dateStr = MonthValues.composeDateStr();
+
+        await requestLunarValues(dateStr);
+
 
 
     }
 
-    static createGregorianDateStr() {
-        if (!this.#yearNo) return;
-        if (!this.#monthLoc) return;
+    
+
+    static composeDateStr(soleDate) {
+        if (!MonthValues.#yearNo) return;
+        if (!MonthValues.#monthLoc) return;
+        if (!soleDate) return;
         
-        return DateValues.createDateStrFromGregorian(this.#yearNo, this.#monthLoc, '1');
+        return MonthValues.createDateStrFromGregorian(this.#yearNo.toString(), this.#monthLoc.toString(), soleDate.toString());
     }
 
-    static composeDateStr() {
-        if (!this.#monthLoc) return STR_LEN_ZERO;
-
-        return 
-    }
-
-    static async requestLunarValues(gregorianDate = null) { 
-        if (!gregorianDate) return;
-
-
+    static createDateStrFromGregorian(strYear, strMonth, strSoleDate) {
+        let strDate = strYear + "-" + strMonth + "-" + strSoleDate;
         
-        const strDate = typeof gregorianDate === 'string' ? gregorianDate : this.createGregorianDateStr();
-        let ret = false;
+        return strDate;
+    }
 
-        try {
-            if (strDate.length > 0) {
-                const response = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date=[' + strDate + ']');
-                const result = await response.json();
-                
-                // this.#logger.LogInfor(result);
+    static async requestLunarValues(digiYear, monthLoc) {
 
-                if (result['LunarDate'].indexOf('十五') > 0) {
-                    ret = true;
+        MonthValues.#yearNo = digiYear;
+        MonthValues.#monthLoc = monthLoc;
+        
+        let bFound = false;
+        let soleDate = 1;
+        let nCount = 0;
+
+        do {
+        
+            const strDate = this.composeDateStr(soleDate);
+            let dateIndexAdditional = -1;
+
+            try {
+                if (strDate.length > 0) {
+                    const response = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php?date=[' + strDate + ']');
+                    const result = await response.json();
+                    
+                    // this.#logger.LogInfor(result);
+
+                    let cnDate = result['LunarDate'];
+                    let p = cnDate.indexOf('月');
+                    cnDate = cnDate.slice(p+1);       
+                    let monthDateIdx = MonthValues.SOLE_DATE_LUNAR_CALENDAR.indexOf(cnDate);
+
+                    if (monthDateIdx < 14) dateIndexAdditional = 14 - monthDateIdx;
+                    else if (monthDateIdx == 14) {
+                        dateIndexAdditional = 0;
+                        bFound = true;
+                    }
+                    else {
+                        dateIndexAdditional = (30 - monthDateIdx) + 14;
+                    }
+
+                    if (!bFound) soleDate += dateIndexAdditional;
                 }
+            } catch(ex) {
+
+                // write log message
+                // let logger = Logger.getLogger();
+                // logger.logInfor(ex.toString());
+
             }
-        } catch(ex) {
-
-            // write log message
-            let logger = Logger.getLogger();
-            logger.logInfor(ex.toString());
-        }
-
-        return ret;
+        } while (!bFound && ++nCount < 3);
+        
+        return (MonthValues.#fullMoonDate = soleDate);
     }
-
-
 }
 
 
 
-export default class CulaUnit {
+class CulaUnit {
 
     static MONTH_NAMES = [ // original months' name
         "January", "February", "March", "April", "May", "June",
