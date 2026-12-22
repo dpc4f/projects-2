@@ -73,7 +73,11 @@ class DateValues {
         if (yr == DateValues.USE_HERE_DAY) { // == 0
 
             this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(DateValues.#Now));
-            this.timeTheDay(callbackUpdateGUI ? true : false); // use Here Date Values
+            this.timeTheDay(); // use Here Date Values
+
+            sleep(500).then(() => {
+                this.paintTheUI(this, callbackUpdateGUI ? true : false)
+            })
           
         } else {
             /* use Set Date Values */
@@ -119,6 +123,15 @@ class DateValues {
         this.#timeVal = new TimeValues();
         if (callbackUpdateGUI) {
             this.refreshGUIOnTomorrow();
+        }
+
+    }
+
+    paintTheUI(dateVal, bUpdateGUI = true, callback = this.callbackUpdateGUI, logger = this.#logger) {
+
+        if (bUpdateGUI == true && callback) {
+            callback(dateVal); // to render the calendar when the day's values change
+            logger.logInfor('function callback is called; to render the calendar');
         }
 
     }
@@ -649,7 +662,7 @@ class DateValues {
       * 
       */
 
-    async timeTheDay(bUpdateGUI = false) {
+    async timeTheDay() {
         // this.#logger.logInfor("timeTheDay gets called");
 
         /***
@@ -697,10 +710,7 @@ class DateValues {
                 this.useHereValues();
                 // this.#bFullMoon = await DateValues.requestLunarValues(strDate);
 
-                if (bUpdateGUI == true && this.callbackUpdateGUI) {
-                    this.callbackUpdateGUI(this); // to render the calendar when the day's values change
-                    this.#logger.logInfor('function callback is called; to render the calendar');
-                }
+                
 
                 return;
             }
@@ -721,11 +731,6 @@ class DateValues {
 
             if (!this.#hereDigiYear) {
                 this.useDefaultValues();
-
-                if (bUpdateGUI == true && this.callbackUpdateGUI) {
-                    this.callbackUpdateGUI(this); // to render the calendar when the day's values change
-                    this.#logger.logInfor('function callback is called; to render the calendar');
-                }
             }
         }
     }
