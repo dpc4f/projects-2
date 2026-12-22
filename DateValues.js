@@ -651,6 +651,12 @@ class DateValues {
      * 
      */ // --> done
 
+     /***
+      * [; nr] separate business logic w/ GUI updating; i.e re-locate part of code on GUI to another method of class
+      * 
+      * 
+      */
+
     async timeTheDay(bUpdateGUI = false) {
         // this.#logger.logInfor("timeTheDay gets called");
 
