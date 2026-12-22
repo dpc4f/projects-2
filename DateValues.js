@@ -73,19 +73,8 @@ class DateValues {
         if (yr == DateValues.USE_HERE_DAY) { // == 0
 
             this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(DateValues.#Now));
-            
-            this.#bTimeMeasured = false;
-            do {
-                this.timeTheDay(callbackUpdateGUI ? true : false); // use Here Date Values
-                sleep(15000).then(() => {
-                    Logger.getLogger().logInfor('just waken up 4b 15 seconds');
-
-                    // this.#timeVal = new TimeValues();
-                    // if (callbackUpdateGUI) {
-                    //     this.refreshGUIOnTomorrow();
-                    // }
-                });
-            } while (this.#bTimeMeasured == false);
+            this.timeTheDay(callbackUpdateGUI ? true : false); // use Here Date Values
+          
         } else {
             /* use Set Date Values */
 
@@ -127,7 +116,10 @@ class DateValues {
         //          'N' when current day completes
         //
 
-       
+        this.#timeVal = new TimeValues();
+        if (callbackUpdateGUI) {
+            this.refreshGUIOnTomorrow();
+        }
 
     }
 
