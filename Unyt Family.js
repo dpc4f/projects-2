@@ -137,12 +137,12 @@ static SOLE_DATE_LUNAR_CALENDAR = [
 
     static #yearNo;
     static #monthLoc;
-    static #fullMoonDate;
+    static #fullMoonDate = ZERO; // full moon sole date
 
     static ERROR = Number.MIN_SAFE_INTEGER;
-    
-    static composeDateStrFromGregorian(strYear, strMonth, strSoleDate) {
-        let strDate = strYear + "-" + strMonth + "-" + strSoleDate;
+
+    static composeDateStrFromGregorian(digiYear, monthLoc, soleDate) {
+        let strDate = digiYear.toString() + "-" + monthLoc.toString() + "-" + soleDate.toString();
         
         return strDate;
     }
@@ -166,13 +166,13 @@ static SOLE_DATE_LUNAR_CALENDAR = [
         MonthValues.#monthLoc = monthLoc;
 
         if (DateValues.isValidGregorianMonth(monthLoc) == false) return MonthValues.ERROR;
-            MonthValues.#monthLoc = monthLoc;
+        MonthValues.#monthLoc = monthLoc;
                         
         if (CulaUnit.isValidGregorianYear(digiYear) == false) return MonthValues.ERROR;
         MonthValues.#yearNo = digiYear;
         
-        let bFound = false;
         let soleDate = 1;
+        let bFound = false;
         let nCount = 0;
 
         do {
@@ -214,6 +214,10 @@ static SOLE_DATE_LUNAR_CALENDAR = [
         } while (!bFound && ++nCount < 3); // nCount <= 3 to ensure we can find the date
         
         return nCount == 3 ? MonthValues.ERROR : (MonthValues.#fullMoonDate = soleDate);
+    }
+
+    get FullMoonDay() {
+        return MonthValues.composeDateStrFromGregorian(MonthValues.#yearNo, MonthValues.#monthLoc, MonthValues.#fullMoonDate);
     }
 }
 
