@@ -10,7 +10,7 @@
  * class Life, Unit60PlusPlus
  * class World
  * class VoCuc /vô cực/
- *
+ * class MonthValues
  * 
  * 
  */
@@ -152,11 +152,11 @@ static SOLE_DATE_LUNAR_CALENDAR = [
         /***
          * [algorithm]
          * get lunar day of the first day
-         * if it less than 15; then add up to 15 && we have fullMoonDay
-         * if it greater than 15; then have 30 - theLunarDay + 15 --> we have fullMoonDay
-         * else (it is == 15) the day is the full moon day
+         * if it less than { 十五, day fifteenth which's indexed 14 }; then add up to day 十五 && we have fullMoonDay
+         * if it greater than 十五; then have 30 - theLunarDay + 14 --> we have fullMoonDay
+         * else (it is == 14) the day is the full moon day
          * 
-         * 
+         * cache the result so that we won't have to query the API each time the calendar is re-drawn
          *
          *
          * 
