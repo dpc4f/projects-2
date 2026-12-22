@@ -1,5 +1,8 @@
 
 
+// const sleep = milliseconds => {
+//             return new Promise(resolve => setTimeout(resolve, milliseconds));
+//         };
 
 /***
  * [; nr] improve the JavaScript class TimeValues
@@ -25,6 +28,7 @@ class TimeValues {
     // #freshTimeLevels;
 
     #logger;
+    #bTimeMeasured = false;
 
     constructor(updatePlatonTime = null) { 
         /***
@@ -87,6 +91,7 @@ class TimeValues {
             this.Hour = parseInt(hh);
             this.Minute = parseInt(mm);
             this.Second = parseInt(ss);
+            this.#bTimeMeasured = true;
 
             if (bUpdateGUI == true && this.#callback) {
                 this.#callback(this);

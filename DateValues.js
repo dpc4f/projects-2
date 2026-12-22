@@ -11,7 +11,7 @@
 
 
 
- const sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
+const sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
 
 class DateValues {
     
@@ -74,16 +74,16 @@ class DateValues {
 
             this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(DateValues.#Now));
             
-            this.bTimeMeasured = false;
+            this.#bTimeMeasured = false;
             do {
                 this.timeTheDay(callbackUpdateGUI ? true : false); // use Here Date Values
                 sleep(15000).then(() => {
                     Logger.getLogger().logInfor('just waken up 4b 15 seconds');
 
-                    this.#timeVal = new TimeValues();
-                    if (callbackUpdateGUI) {
-                        this.refreshGUIOnTomorrow();
-        }
+                    // this.#timeVal = new TimeValues();
+                    // if (callbackUpdateGUI) {
+                    //     this.refreshGUIOnTomorrow();
+                    // }
                 });
             } while (this.#bTimeMeasured == false);
         } else {
