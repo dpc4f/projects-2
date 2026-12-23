@@ -121,10 +121,13 @@ class DateValues {
     }
 
     isValidGregorianValues(mtLocation, yrNo, dtIndex) {
-        if (!DateValues.isValidGregorianMonth(mtLocation) || !CulaUnit.isValidGregorianYear(yrNo)) return false;
+        let theCUInValidation = null;
+        let ret = false;
         
-        let theCUInValidation = new CulaUnit(yrNo);
-        let ret = this.isValidGregorianSoleDate(dtIndex, mtLocation, theCUInValidation);
+        if (DateValues.isValidGregorianMonth(mtLocation) && CulaUnit.isValidGregorianYear(yrNo)) {
+            theCUInValidation = new CulaUnit(yrNo);
+            ret = this.isValidGregorianSoleDate(dtIndex, mtLocation, theCUInValidation);
+        }
         
         return [ret, theCUInValidation];
     }
