@@ -179,7 +179,7 @@ function isNetworkThrough() {
     initializeLogging() {
         
         if (Logger.Initialized == false) {
-            this.#timeVal.useDefaultValues();
+            this.#timeVal = new TimeValues(false); // don't log the TimeVal which is used for Logger 
             Logger.Initialized = true;
 
             this.logInfor('logging functionality is ready !!!');
@@ -223,10 +223,10 @@ function isNetworkThrough() {
     //     file.close();
     // }
 
-    async logInfor(message, bTimeStamp = true, bCallerName = true) {   
+    logInfor(message, bTimeStamp = true, bCallerName = true) {   
         
         if (Logger.Initialized == false) {
-            await this.initializeLogging();
+            this.initializeLogging();
         }
 
         let timeStamp = bTimeStamp ? this.#timeVal.formatTime(ZERO, true) : STR_LEN_ZERO;

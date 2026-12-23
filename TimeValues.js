@@ -45,7 +45,7 @@ class TimeValues {
         this.#callback = updatePlatonTime;
         this.idcb = null;
         
-         this.useDefaultValues(); // use default values needed 4 logging feature to work; although it might not a correct time value
+        this.useDefaultValues(); // use default values needed 4 logging feature to work; although it might not a correct time value
         
         if (bEnableLogging) {
             setTimeout(() => this.initializeLogging(), 500); // init logger after Timevalues' ctor .5 second
