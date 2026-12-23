@@ -68,16 +68,15 @@ class DateValues {
         this.useDefaultValues();
         this.#helpers = new DateValues.Helpers(this);
         this.#bFullMoon = false;
+        this.#timeVal = new TimeValues();
+        
         this.#logger = Logger.getLogger();
+        this.#logger.setTimeVal(this.#timeVal);
 
         if (yr == DateValues.USE_HERE_DAY) { // == 0
 
             this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(DateValues.#Now));
-            this.timeTheDay(); // use Here Date Values
-
-            sleep(500).then(() => {
-                this.paintTheUI(this, callbackUpdateGUI ? true : false)
-            })
+            this.timeTheDay(); // use Here Date Values     
           
         } else {
             /* use Set Date Values */
@@ -105,13 +104,7 @@ class DateValues {
             this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
                             this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx)); // <-- modify OR code a new function
                                                                                                     // --> new function implemented
-            this.useSetValues();
-
-            if (this.callbackUpdateGUI) {
-                this.callbackUpdateGUI(this); // to render the calendar when the day's values change
-                // console.log('function callback is called; to render the calendar');
-            }
-           
+            this.useSetValues();  
         }
 
         // when an instance of this class is created it will know when the current day ends
@@ -120,7 +113,11 @@ class DateValues {
         //          'N' when current day completes
         //
 
-        this.#timeVal = new TimeValues();
+        sleep(100).then(() => {
+            this.paintTheUI(this, callbackUpdateGUI ? true : false)
+        })
+
+        // logger.SetLogLevel(LogLevel.DEBUG);
         if (callbackUpdateGUI) {
             this.refreshGUIOnTomorrow();
         }

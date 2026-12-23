@@ -539,7 +539,7 @@
         let dateVal = null;
 
         function initializePlatonTime() {
-            tVal = new TimeValues(updatePlatonTime);
+            tVal = new TimeValues(updatePlatonTime, true);
             tVal.updateTimeWithIntervalOneSecond();
         }
 
@@ -714,11 +714,9 @@
                         {    
                             cell.classList.add("TheDay");
                         } 
-                        else if (bHereDay == true) 
-                        {   
-                            if (fullMoonSoleDateIndex == date) {
-                                cell.classList.add("trăng-rằm");
-                            }
+                        
+                        if (bHereDay == true && fullMoonSoleDateIndex == date) {   
+                            cell.classList.add("trăng-rằm");
                         }
 
                         date++;

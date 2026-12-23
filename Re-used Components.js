@@ -164,11 +164,9 @@ function isNetworkThrough() {
     #fName;
     #isTextFileExport = false;
 
-    constructor(timeVal = null) {
-        this.#timeVal = timeVal ? timeVal : new TimeValues();
-        this.#timeVal.useDefaultValues();
+    constructor(fName = null) {
         Logger.Initialized = false;
-        this.#fName = '.\\log-local-file.tex'
+        !fName ? this.#fName = '.\\log-local-file.tex' : this.#fName = fName;
         this.#isTextFileExport = false; // <-- when working w/ Nodejs this feature will be revisited
     }
 
@@ -190,9 +188,18 @@ function isNetworkThrough() {
         this.#logLevel = value;
     }
 
+    set TimeVal(value) {
+        if (!value) return;
+        
+        this.#timeVal = value;
+        Logger.Initialized = true;
+    }
+
     static getLogger() { // Singleton Design Pattern
-        if (Logger.#logger == null)
+        
+        if (Logger.#logger == null) {
             Logger.#logger = new Logger();
+        }
 
         return Logger.#logger;
     }

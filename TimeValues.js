@@ -30,7 +30,7 @@ class TimeValues {
     #logger;
     #bTimeMeasured = false;
 
-    constructor(updatePlatonTime = null) { 
+    constructor(updatePlatonTime = null, bEnableLogging = false) { 
         /***
          * [Request 4 Comments]
          * @recent time due to not necessary to set TimeValues therefore leave the ctor as it is
@@ -43,16 +43,20 @@ class TimeValues {
          * 
          */ // --> done
   
-        this.useDefaultValues(); // use default values needed 4 logging feature to work; although it might not a correct time value
-        
         this.#callback = updatePlatonTime;
         this.idcb = null;
+        
+         this.useDefaultValues(); // use default values needed 4 logging feature to work; although it might not a correct time value
+        // init logger after Timevalues' ctor .5 second
+        if (bEnableLogging) {
+            setTimeout(() => this.initializeLogging(), 500);
+        }
+        
+        
 
         // this.#freshTimeLevels = new TimeValues.Constants.FreshTimeLevels();
         setInterval(() => this.timeTheRecentMoment(), TimeValues.Constants.CANH_GIỜ_TÍNH_THEO_MIÊU_LY_GIÂY);
 
-        // init logger after Timevalues' ctor .5 second
-        setTimeout(() => this.initializeLogging(), 500);
     }
 
     initializeLogging() {
