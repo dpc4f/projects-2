@@ -71,7 +71,7 @@ class DateValues {
         this.#timeVal = new TimeValues();
         
         this.#logger = Logger.getLogger();
-        this.#logger.setTimeVal(this.#timeVal);
+        this.#logger.TimeVal = this.#timeVal;
 
         if (yr == DateValues.USE_HERE_DAY) { // == 0
 
