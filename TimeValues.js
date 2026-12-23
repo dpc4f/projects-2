@@ -46,24 +46,24 @@ class TimeValues {
         this.idcb = null;
         
          this.useDefaultValues(); // use default values needed 4 logging feature to work; although it might not a correct time value
-        // init logger after Timevalues' ctor .5 second
+        
         if (bEnableLogging) {
-            setTimeout(() => this.initializeLogging(), 500);
+            setTimeout(() => this.initializeLogging(), 500); // init logger after Timevalues' ctor .5 second
         } else {
-            setTimeout(() => this.timeTheRecentMoment(), 100);
+            setTimeout(() => this.timeTheRecentMoment(), 100); // otherwise measure the time in .1 second
         }
         
-        // this.#freshTimeLevels = new TimeValues.Constants.FreshTimeLevels();
+        // periodically sync local time w/ time server
         setInterval(() => this.timeTheRecentMoment(), TimeValues.Constants.CANH_GIỜ_TÍNH_THEO_MIÊU_LY_GIÂY);
 
     }
 
     async initializeLogging() {
         
-        await this.timeTheRecentMoment(); // do measure the recent moment 4b the logger is enable
-        this.#logger = Logger.getLogger(); // this will have value for being used to init logger
+        await this.timeTheRecentMoment(); // this will have value for being used when assigning it to the Singleton logger
+        this.#logger = Logger.getLogger();
         this.#logger.TimeVal = this;
-        
+
     }
 
 
