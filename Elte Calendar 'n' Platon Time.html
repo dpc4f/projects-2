@@ -583,11 +583,11 @@
         }
 
         async function updateToHereDate() {      
-            //if (!dateVal) {
+            if (!dateVal) {
                 dateVal = new DateValues(renderCalendar);
-            //} else {
-            //    await dateVal.timeTheDay(true);
-            //}
+            } else {
+               await dateVal.timeTheDay();
+            }
         }
 
         /***
