@@ -8,7 +8,7 @@
  * [; nr] improve the JavaScript class TimeValues
  * 
  * 
- */
+ */ // --> done
 
 class TimeValues {
 
@@ -48,7 +48,7 @@ class TimeValues {
         this.useDefaultValues(); // use default values needed 4 logging feature to work; although it might not a correct time value
         
         if (bEnableLogging) {
-            setTimeout(() => this.initializeLogging(), 500); // init logger after Timevalues' ctor .5 second
+            setTimeout(() => this.initializeLogging(), 100); // init logger after Timevalues' ctor .1 second
         } else {
             setTimeout(() => this.timeTheRecentMoment(), 100); // otherwise measure the time in .1 second
         }
