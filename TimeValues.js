@@ -49,19 +49,23 @@ class TimeValues {
         // init logger after Timevalues' ctor .5 second
         if (bEnableLogging) {
             setTimeout(() => this.initializeLogging(), 500);
+        } else {
+            setTimeout(() => this.timeTheRecentMoment(), 100);
         }
         
-        
-
         // this.#freshTimeLevels = new TimeValues.Constants.FreshTimeLevels();
         setInterval(() => this.timeTheRecentMoment(), TimeValues.Constants.CANH_GIỜ_TÍNH_THEO_MIÊU_LY_GIÂY);
 
     }
 
-    initializeLogging() {
-        this.#logger = Logger.getLogger(this); // this will have value for being used to init logger
-        this.timeTheRecentMoment(this.#callback == null ? false : true); // do measure the recent moment 4b the logger is enable
-    } 
+    async initializeLogging() {
+        
+        await this.timeTheRecentMoment(); // do measure the recent moment 4b the logger is enable
+        this.#logger = Logger.getLogger(); // this will have value for being used to init logger
+        this.#logger.TimeVal = this;
+        
+    }
+
 
     /***
      * [; nr] check how to use async / await appropriately
@@ -69,7 +73,7 @@ class TimeValues {
      * 
      */ // --> done
 
-    async timeTheRecentMoment(bUpdateGUI = false) {
+    async timeTheRecentMoment() {
 
         /***
         * [; nr] change this method to use async / await
@@ -95,9 +99,7 @@ class TimeValues {
             this.Minute = parseInt(mm);
             this.Second = parseInt(ss);
 
-            if (bUpdateGUI == true && this.#callback) {
-                this.#callback(this);
-            }
+            this.#callback ? this.#callback(this) : NO_OP;
 
             return;
         }
@@ -121,13 +123,10 @@ class TimeValues {
             // clearTimeout(timeout);
 
             if (strJsonThoiGian === TimeValues.ERROR) {
-                
                 this.#logger ? this.#logger.logInfor("[timeTheRecentMoment] finally block - use default values!") : NO_OP;
 
                 this.useDefaultValues();
-                if (bUpdateGUI == true && this.#callback) {
-                    this.#callback(this);
-                }
+                this.#callback ? this.#callback(this) : NO_OP;
             }
         }
     }

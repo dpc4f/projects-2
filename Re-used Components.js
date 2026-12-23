@@ -176,12 +176,12 @@ function isNetworkThrough() {
         Logger.Initialized = false;
     }
 
-    async initializeLogging() {
+    initializeLogging() {
         
         if (Logger.Initialized == false) {
-            await this.#timeVal.timeTheRecentMoment();
-            
+            this.#timeVal.useDefaultValues();
             Logger.Initialized = true;
+
             this.logInfor('logging functionality is ready !!!');
         }
     }
@@ -194,11 +194,17 @@ function isNetworkThrough() {
         this.#logLevel = value;
     }
 
-    set TimeVal(value) {
-        if (!value) return;
+    set TimeVal(value) { 
+        
+        /***
+         * this setter will be called after timeVal successfully retrieve values through timeTheRecentMoment()
+         * 
+         */
+        
+        if (!value || value instanceof TimeValues == false) return;
         
         this.#timeVal = value;
-        Logger.Initialized = true;
+        this.logInfor('now using Time values from time server !!!');
     }
 
     static getLogger() { // Singleton Design Pattern
