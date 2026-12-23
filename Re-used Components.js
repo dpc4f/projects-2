@@ -172,6 +172,8 @@ function isNetworkThrough() {
     static Initialized = null;
 
 
+
+
     constructor() {
         Logger.Initialized = false;
     }
@@ -235,8 +237,13 @@ function isNetworkThrough() {
         let method = bCallerName ? (new Error()).stack?.split("\n")[2]?.trim().split(" ")[1] : null;
         method = typeof bCallerName === 'string' ? bCallerName : method;
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
-        strMsg += strMsg.length > 0 ? '    ' + message : message;
         
+        strMsg = strMsg.trim();
+        while (strMsg.length < Logger.Constants.STANDARD_HEADER_LENGTH) {
+            strTemp += ' ';
+        }
+        
+        strMsg += strMsg.length > 0 ? + message : message;
         console.log(strMsg);
     }
 
@@ -257,9 +264,6 @@ function isNetworkThrough() {
 
     }
 
-
-
-
 }
 
 Logger.Constants = class {
@@ -279,6 +283,10 @@ Logger.Constants = class {
     static get LOG_SYSTEM() {
         return 3;
     }
+
+    static get STANDARD_HEADER_LENGTH() {
+        return 100;
+    } // 10 100 1000 -10000 100k 1000k 10M -100M 1000M (10k)M (100k)M -{ 1MM, 1kb } 10kb ...
   
 }
 
