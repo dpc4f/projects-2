@@ -142,10 +142,10 @@ class DateValues {
 
         this.#logger.logInfor('time to possibly update GUI 4, Elte Calendar: ' + duration.toString());
                         
-        setTimeout(() => {
+        setTimeout(async () => {
 
-            setInterval(() => {
-                this.timeTheDay(true);
+            setInterval(async () => {
+                await this.timeTheDay(true);
                 MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
             }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
             
@@ -155,7 +155,7 @@ class DateValues {
              * [; nr] check this again; seems that it's ahead of the time 2 minutes therefore callback won't change the GUI
              * 
              */ // --> done
-            this.timeTheDay(true); // will be run @the beginning of the next day's
+            await this.timeTheDay(true); // will be run @the beginning of the next day's
             MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
 
         }, duration); 
