@@ -243,7 +243,7 @@ function isNetworkThrough() {
             strMsg += ' ';
         }
         
-        strMsg += strMsg.length > 0 ? + message : message;
+        strMsg += message;
         console.log(strMsg);
     }
 
