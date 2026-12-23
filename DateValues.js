@@ -121,14 +121,13 @@ class DateValues {
     }
 
     isValidGregorianValues(mtLocation, yrNo, dtIndex) {
-        if (DateValues.isValidGregorianMonth(mtLocation) == false) return false;
-        if (CulaUnit.isValidGregorianYear(yrNo) == false) return false;
+        if (!DateValues.isValidGregorianMonth(mtLocation) || !CulaUnit.isValidGregorianYear(yrNo)) return false;
         
         let theCuRecent = this.#cUnit;
         this.#cUnit = new CulaUnit(yrNo);
         let ret = this.isValidGregorianSoleDate(dtIndex);
         
-        let theCUInValidation = this.#cUnit; // return the previous CulaUnit
+        let theCUInValidation = this.#cUnit; // assign back the previous CulaUnit
         this.#cUnit = theCuRecent; 
             
         return [ret, theCUInValidation];
