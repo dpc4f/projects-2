@@ -80,6 +80,10 @@ class DateValues {
              * 
              */ // --> done
 
+            /***
+             * [; nr] create a method like, 'DateValues.isValidGregorianValues(mt, yr, dt)' so that it's able to re-used elsewhere
+             * 
+             */
             if (DateValues.isValidGregorianMonth(mt) == false) return;
             this.#mtIdx = mt;
                         
