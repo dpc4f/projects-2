@@ -539,7 +539,7 @@
         let dateVal = null;
 
         function initializePlatonTime() {
-            tVal = new TimeValues(updatePlatonTime, true);
+            tVal = new TimeValues(true, updatePlatonTime);
             tVal.updateTimeWithIntervalOneSecond();
         }
 
@@ -560,7 +560,7 @@
          */ // --> done
 
         async function updateToHereTime() {
-            tVal = new TimeValues(updatePlatonTime);
+            tVal = new TimeValues(true, updatePlatonTime);
             // await tVal.timeTheRecentMoment();
         }
 
