@@ -240,7 +240,7 @@ function isNetworkThrough() {
         
         strMsg = strMsg.trim();
         while (strMsg.length < Logger.Constants.STANDARD_HEADER_LENGTH) {
-            strTemp += ' ';
+            strMsg += ' ';
         }
         
         strMsg += strMsg.length > 0 ? + message : message;
