@@ -83,15 +83,10 @@ class DateValues {
             /***
              * [; nr] create a method like, 'DateValues.isValidGregorianValues(mt, yr, dt)' so that it's able to be re-used elsewhere
              * 
-             */
+             */ // --> done
             
             let resultValidation = this.isValidGregorianValues(mt, yr, dt);
             if (resultValidation[0] == true) {
-                this.#mtIdx = mt;
-                this.#digitalYear = yr;
-                this.#cUnit = resultValidation[1];
-                this.#dtIdx = dt;
-
                 this.#setDigiYear = yr; // yr > -1
                 this.#smtIdx = mt;
                 this.#sdtIdx = dt;
