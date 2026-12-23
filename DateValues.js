@@ -111,10 +111,8 @@ class DateValues {
         //          'N' when current day completes
         //
 
-        sleep(100).then(() => {
-            this.paintTheUI(this, callbackUpdateGUI ? true : false)
-        })
-
+        sleep(100).then(() => callbackUpdateGUI ? this.paintTheUI : NO_OP);
+        
         // logger.SetLogLevel(LogLevel.DEBUG);
         if (callbackUpdateGUI) {
             this.refreshGUIOnTomorrow();
@@ -122,7 +120,7 @@ class DateValues {
 
     }
 
-    paintTheUI(dateVal, bUpdateGUI = true, callback = this.callbackUpdateGUI, logger = this.#logger) {
+    paintTheUI(dateVal = this, bUpdateGUI = true, callback = this.callbackUpdateGUI, logger = this.#logger) {
 
         if (bUpdateGUI == true && callback) {
             callback(dateVal); // to render the calendar when the day's values change
@@ -719,6 +717,8 @@ class DateValues {
             if (!this.#hereDigiYear) {
                 this.useDefaultValues();
             }
+
+            this.paintTheUI();
         }
     }
  
