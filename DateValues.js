@@ -68,10 +68,8 @@ class DateValues {
         this.useDefaultValues();
         this.#helpers = new DateValues.Helpers(this);
         this.#bFullMoon = false;
-        this.#timeVal = new TimeValues();
-        
+        this.#timeVal = new TimeValues(false);
         this.#logger = Logger.getLogger();
-        this.#logger.TimeVal = this.#timeVal;
 
         if (yr == DateValues.USE_HERE_DAY) { // == 0
 
