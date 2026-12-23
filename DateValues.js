@@ -81,28 +81,28 @@ class DateValues {
              */ // --> done
 
             /***
-             * [; nr] create a method like, 'DateValues.isValidGregorianValues(mt, yr, dt)' so that it's able to re-used elsewhere
+             * [; nr] create a method like, 'DateValues.isValidGregorianValues(mt, yr, dt)' so that it's able to be re-used elsewhere
              * 
              */
-            if (DateValues.isValidGregorianMonth(mt) == false) return;
-            this.#mtIdx = mt;
-                        
-            if (CulaUnit.isValidGregorianYear(yr) == false) return;
-            this.#digitalYear = yr;
-            this.#cUnit = new CulaUnit(this.#digitalYear);
+            
+            let resultValidation = this.isValidGregorianValues(mt, yr, dt);
+            if (resultValidation[0] == true) {
+                this.#mtIdx = mt;
+                this.#digitalYear = yr;
+                this.#cUnit = resultValidation[1];
+                this.#dtIdx = dt;
 
-            if (this.isValidGregorianSoleDate(dt) == false) return;
-            this.#dtIdx = dt;
-
-            this.#setDigiYear = yr; // yr > -1
-            this.#smtIdx = mt;
-            this.#sdtIdx = dt;
-            // DateValues.#LeapYear = DateValues.isLeapYear(this.#setDigiYear); // [; nr] why is this variable a static variable .? <-- done
-            this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay();
-            this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
+                this.#setDigiYear = yr; // yr > -1
+                this.#smtIdx = mt;
+                this.#sdtIdx = dt;
+                // DateValues.#LeapYear = DateValues.isLeapYear(this.#setDigiYear); 
+                // // [; nr] why is this variable a static variable .? <-- done
+                this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay();
+                this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
                             this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx)); // <-- modify OR code a new function
-                                                                                                    // --> new function implemented
-            this.useSetValues();  
+                                                                                                // --> new function implemented
+                this.useSetValues();  
+            }
         }
 
         // when an instance of this class is created it will know when the current day ends
@@ -118,6 +118,20 @@ class DateValues {
             this.refreshGUIOnTomorrow();
         }
 
+    }
+
+    isValidGregorianValues(mtLocation, yrNo, dtIndex) {
+        if (DateValues.isValidGregorianMonth(mtLocation) == false) return false;
+        if (CulaUnit.isValidGregorianYear(yrNo) == false) return false;
+        
+        let theCuRecent = this.#cUnit;
+        this.#cUnit = new CulaUnit(yrNo);
+        let ret = this.isValidGregorianSoleDate(dtIndex);
+        
+        let theCUInValidation = this.#cUnit; // return the previous CulaUnit
+        this.#cUnit = theCuRecent; 
+            
+        return [ret, theCUInValidation];
     }
 
     paintTheUI(dateVal = this, bUpdateGUI = true, callback = this.callbackUpdateGUI, logger = this.#logger) {
