@@ -28,9 +28,8 @@ class TimeValues {
     // #freshTimeLevels;
 
     #logger;
-    #bTimeMeasured = false;
 
-    constructor(updatePlatonTime = null, bEnableLogging = false) { 
+    constructor(bEnableLogging = true, updatePlatonTime = null) { 
         /***
          * [Request 4 Comments]
          * @recent time due to not necessary to set TimeValues therefore leave the ctor as it is
@@ -95,7 +94,6 @@ class TimeValues {
             this.Hour = parseInt(hh);
             this.Minute = parseInt(mm);
             this.Second = parseInt(ss);
-            this.#bTimeMeasured = true;
 
             if (bUpdateGUI == true && this.#callback) {
                 this.#callback(this);

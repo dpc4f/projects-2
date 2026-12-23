@@ -152,7 +152,8 @@ function isNetworkThrough() {
     /***
      * purpose to use logging capability to replace Inspect functionality of browsers
      * of course if do debugging CSS we still need Debugger tools of browswer
-     * log outputs to console as well as files on disks  
+     * log outputs to console as well as files on disks
+     * --> log outputs to files is very limited through vanilla JavaScript  
      * 
      * INFO
      * DEBUG
@@ -169,13 +170,10 @@ function isNetworkThrough() {
     static #logger = null;
     #timeVal;
     static Initialized = null;
-    #fName;
-    #isTextFileExport = false;
 
-    constructor(fName = null) {
+
+    constructor() {
         Logger.Initialized = false;
-        !fName ? this.#fName = '.\\log-local-file.tex' : this.#fName = fName;
-        this.#isTextFileExport = false; // <-- when working w/ Nodejs this feature will be revisited
     }
 
     async initializeLogging() {
@@ -212,12 +210,12 @@ function isNetworkThrough() {
         return Logger.#logger;
     }
 
-    exportText(message) {
-        let file = new File(this.#fName);
-        file.open("a"); // open file with write access
-        file.writeln(message);
-        file.close();
-    }
+    // exportText(message) {
+    //     let file = new File(this.#fName);
+    //     file.open("a"); // open file with write access
+    //     file.writeln(message);
+    //     file.close();
+    // }
 
     async logInfor(message, bTimeStamp = true, bCallerName = true) {   
         
@@ -233,7 +231,7 @@ function isNetworkThrough() {
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
         strMsg += strMsg.length > 0 ? '    ' + message : message;
         
-        this.#isTextFileExport ? this.exportText(strMsg) : console.log(strMsg);
+        console.log(strMsg);
     }
 
     logDebug(message, bTimeStamp, method, className = null, ...variables) {
