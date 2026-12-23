@@ -123,13 +123,9 @@ class DateValues {
     isValidGregorianValues(mtLocation, yrNo, dtIndex) {
         if (!DateValues.isValidGregorianMonth(mtLocation) || !CulaUnit.isValidGregorianYear(yrNo)) return false;
         
-        let theCuRecent = this.#cUnit;
-        this.#cUnit = new CulaUnit(yrNo);
-        let ret = this.isValidGregorianSoleDate(dtIndex);
+        let theCUInValidation = new CulaUnit(yrNo);
+        let ret = this.isValidGregorianSoleDate(dtIndex, mtLocation, theCUInValidation);
         
-        let theCUInValidation = this.#cUnit; // assign back the previous CulaUnit
-        this.#cUnit = theCuRecent; 
-            
         return [ret, theCUInValidation];
     }
 
@@ -167,7 +163,7 @@ class DateValues {
         }, duration); 
     }
 
-    isValidGregorianSoleDate(paramSoleDateIdx, paramElteMonthIdx) {
+    isValidGregorianSoleDate(paramSoleDateIdx, paramElteMonthIdx, culaUnit = this.#cUnit) {
         let ret = true;
         
         // if (paramYear < 1) ret = false;
@@ -179,7 +175,7 @@ class DateValues {
          * 
          */ // --> done
         
-        let dayCount = this.#cUnit.DayCountInElteMonths[paramElteMonthIdx];
+        let dayCount = culaUnit.DayCountInElteMonths[paramElteMonthIdx];
         if (paramSoleDateIdx < 1 || paramSoleDateIdx > dayCount) {
             ret = false;
         }
