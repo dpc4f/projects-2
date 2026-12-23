@@ -57,9 +57,6 @@ class DateValues {
     static ERROR = Number.MIN_SAFE_INTEGER;
     #logger;
 
-    #bFullMoon;
-    #bTimeMeasured;
-
     constructor(callbackUpdateGUI = null, yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
         if (DateValues.Helpers.isValidNumeric(yr, mt, dt) == false) return; // invalid parameters
@@ -67,7 +64,6 @@ class DateValues {
         this.callbackUpdateGUI = callbackUpdateGUI;
         this.useDefaultValues();
         this.#helpers = new DateValues.Helpers(this);
-        this.#bFullMoon = false;
         this.#timeVal = new TimeValues(false);
         this.#logger = Logger.getLogger();
 
@@ -614,10 +610,6 @@ class DateValues {
         return DateValues.#getElteMonthThroughElte(elteMonthIndex, form);
     }
 
-    get isFullMoon() {
-        return this.#bFullMoon;
-    }
-
     static async IsFullMoon(yearNo, monthLoc, soleDateIndex) {
         const strDate = DateValues.createDateStrFromGregorian(yearNo, monthLoc, soleDateIndex);
         
@@ -700,12 +692,8 @@ class DateValues {
                 this.#hereDigiYear = DateValues.getYearNumberOnly(Heredate);
                 this.#cUnit = new CulaUnit(this.#hereDigiYear);
                 this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hmtIdx, this.#hdtIdx, this.#hdyIdx);
-                this.#bTimeMeasured = true;
 
                 this.useHereValues();
-                // this.#bFullMoon = await DateValues.requestLunarValues(strDate);
-
-                
 
                 return;
             }
