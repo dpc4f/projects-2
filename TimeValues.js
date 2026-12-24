@@ -91,6 +91,11 @@ class TimeValues {
 
             strJsonThoiGian = await response.json();
             const [, gioPhut] = strJsonThoiGian.split(" ");
+
+            /***
+             * [; nr] replace all NO_OP command in tennary evaluation
+             * 
+             */
             
             this.#logger ? this.#logger.logInfor("Response from DLL: " + gioPhut, true, 'timeTheRecentMoment') : NO_OP;
             
