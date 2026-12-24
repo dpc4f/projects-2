@@ -57,7 +57,9 @@ class DateValues {
     static ERROR = Number.MIN_SAFE_INTEGER;
     #logger;
     #bDateMeasured;
+    static #hereDate = null;
 
+    
     constructor(callbackUpdateGUI = null, yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
         if (DateValues.Helpers.isValidNumeric(yr, mt, dt) == false) return; // invalid parameters
@@ -118,6 +120,16 @@ class DateValues {
         //     this.refreshGUIOnTomorrow();
         // }
 
+    }
+
+
+    static get #Now() {
+
+        if (!this.#hereDate) {
+            this.#hereDate = new Date();
+        }
+
+        return this.#hereDate;
     }
 
     get IsDateTimeReady() {
@@ -580,7 +592,7 @@ class DateValues {
         let sign = ''; // digiYear is current_year
         let latterElteYearStr = '';
 
-        bOneYearAdded ?. (--digiYear);
+        bOneYearAdded ? --digiYear : NO_OP;
         
         if (digiYear > DateValues.Constants.CURRENT_YEAR) {
             latterElteYearStr = (digiYear - DateValues.Constants.CURRENT_YEAR).toString();
@@ -744,10 +756,6 @@ class DateValues {
 
     //     return '[' + hh + ':' + mm + ':' + ss + ']\t';
     // }
-
-    static get #Now() {
-        return new Date();
-    }
 
     get DigitalYear() {
         return this.#digitalYear;

@@ -536,7 +536,7 @@
 
          
         let tVal = null;
-        let dateVal = null;
+        
 
         function initializePlatonTime() {
             tVal = new TimeValues(true, updatePlatonTime);
@@ -590,7 +590,7 @@
             // }
                 
             while (!dateVal.IsDateTimeReady) {
-                await sleep(100); // sleep 4, .1 second
+                await sleep(4000); // sleep 4, .1 second
             }
          
             renderCalendar(dateVal);
@@ -675,7 +675,7 @@
         let fullMoonSoleDateIndex = ZERO;
         async function renderCalendar(dateVal, bHereDate = true) {
             let year = dateVal.DigitalYear;
-            let month = dateVal.MonthIndex;
+            let month = dateVal.MonthLocation;
             let mtNamesEle = document.getElementById("monthNames").children;
             let elteYear = UnytValues.convertToElteYear(year, month);
             let suffixStr = elteYear.slice(12);
@@ -701,7 +701,8 @@
             const body = document.getElementById("calendarBody");
             body.innerHTML = "";
 
-            bRecentMonth ? fullMoonSoleDateIndex = await MonthValues.requestLunarValues(dateVal.DigitalYear, dateVal.MonthIndex) : ZERO;
+            bRecentMonth 
+                ? fullMoonSoleDateIndex = await MonthValues.requestLunarValues(dateVal.DigitalYear, dateVal.MonthLocation) : NO_OP;
 
             let date = 1;
             for (let r = 0; r < 6; r++) { 
@@ -899,7 +900,7 @@
 
         }
        
-        
+        let dateVal = null;
         window.onload = async () => {
             await updateToHereDate();
             renderDateTimeVarieties();

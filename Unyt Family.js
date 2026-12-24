@@ -1000,7 +1000,7 @@ class VoCuc { // Vô Cực
      * 
      */
 
-    static NĂM_ELTE_ĐẦU_TIÊN_CỦA_VÔ_CỰC_ĐẦU_TIÊN = DateValues.CURRENT_YEAR + 6; // 2026
+    static NĂM_ELTE_ĐẦU_TIÊN_CỦA_VÔ_CỰC_ĐẦU_TIÊN = 2026
     static FIRST_CANCHI_YEAR_OF_THE_FIRST_VOCUC = '丙午'; // Bính Ngọ
 
     #digiYear; // first year of the VoCuc
