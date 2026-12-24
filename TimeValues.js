@@ -95,16 +95,16 @@ class TimeValues {
             /***
              * [; nr] replace all NO_OP command in tennary evaluation
              * 
-             */
+             */ // --> done
             
-            this.#logger ? this.#logger.logInfor("Response from DLL: " + gioPhut, true, 'timeTheRecentMoment') : NO_OP;
+            this.#logger ?. (this.#logger.logInfor("Response from DLL: " + gioPhut, true, 'timeTheRecentMoment'));
             
             const [hh, mm, ss] = gioPhut.split(":");    
             this.Hour = parseInt(hh);
             this.Minute = parseInt(mm);
             this.Second = parseInt(ss);
 
-            this.#callback ? this.#callback(this) : NO_OP;
+            this.#callback ?. (this.#callback(this));
 
             return;
         }
@@ -114,7 +114,7 @@ class TimeValues {
             // This catches the "Failed to fetch" error gracefully
             // console.error('Network error or CORS issue occurred:', error);
         
-            this.#logger ? this.#logger.logInfor('Use the time queried from Windows OS as a replacement ...') : NO_OP;
+            this.#logger ?. (this.#logger.logInfor('Use the time queried from Windows OS as a replacement ...'));
             
         }
         finally 
@@ -128,10 +128,10 @@ class TimeValues {
             // clearTimeout(timeout);
 
             if (strJsonThoiGian === TimeValues.ERROR) {
-                this.#logger ? this.#logger.logInfor("[timeTheRecentMoment] finally block - use default values!") : NO_OP;
+                this.#logger ?. (this.#logger.logInfor("[timeTheRecentMoment] finally block - use default values!"));
 
                 this.useDefaultValues();
-                this.#callback ? this.#callback(this) : NO_OP;
+                this.#callback ?. (this.#callback(this));
             }
         }
     }
@@ -348,7 +348,7 @@ class TimeValues {
     }
 
     clearTimerId() {
-        this.idcb ? clearInterval(this.idcb) : NO_OP;
+        this.idcb ?. clearInterval(this.idcb);
     }
 
     useDefaultValues() {
