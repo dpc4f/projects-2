@@ -673,7 +673,7 @@
         }
 
         let fullMoonSoleDateIndex = ZERO;
-        async function renderCalendar(dateVal, bHereDay = true) {
+        async function renderCalendar(dateVal, bHereDate = true) {
             let year = dateVal.DigitalYear;
             let month = dateVal.MonthIndex;
             let mtNamesEle = document.getElementById("monthNames").children;
@@ -682,7 +682,7 @@
             const RecentDate = new Date(); 
             let recentDigiYear = DateValues.getYearNumberOnly(RecentDate);
             let recentMonthLoc = RecentDate.getMonth();
-            let bRecentDate = ((year == recentDigiYear && recentMonthLoc == month) || bHereDay);
+            let bRecentMonth = ((year == recentDigiYear && month == recentMonthLoc) || bHereDate);
 
             if (year == null || month == null || suffixStr == null || recentDigiYear == null) 
                 return;
@@ -692,7 +692,7 @@
             mtNamesEle[month < 2 
                 ? month + 10 : month - 2].style.color = "purple";
             
-            renderCalendarHeading(dateVal, bRecentDate, suffixStr, month, year);
+            renderCalendarHeading(dateVal, bRecentMonth, suffixStr, month, year);
  
             const firstDay = new Date(year, month, 1);
             const startIndex = DateValues.toTuesdayFirst(firstDay.getDay());
@@ -701,7 +701,7 @@
             const body = document.getElementById("calendarBody");
             body.innerHTML = "";
 
-            bRecentDate ? fullMoonSoleDateIndex = await MonthValues.requestLunarValues(dateVal.DigitalYear, dateVal.MonthIndex) : ZERO;
+            bRecentMonth ? fullMoonSoleDateIndex = await MonthValues.requestLunarValues(dateVal.DigitalYear, dateVal.MonthIndex) : ZERO;
 
             let date = 1;
             for (let r = 0; r < 6; r++) { 
@@ -719,13 +719,14 @@
                     } else {
                         cell.textContent = date;
 
-                        if ((bRecentDate && dateVal.isHereDay(date, month, year))
-                                || (bRecentDate == false && dateVal.isSetDay(date, month, year))) 
+                        if ((bHereDate && dateVal.isHereDate(date, month, year))
+                                || (!bHereDate && dateVal.isSetDate(date, month, year))
+                                ) 
                         {    
                             cell.classList.add("TheDay");
                         } 
                         
-                        if (bRecentDate == true && fullMoonSoleDateIndex == date) {   
+                        if (bRecentMonth == true && fullMoonSoleDateIndex == date) {   
                             cell.classList.add("trăng-rằm");
                         }
 
@@ -771,10 +772,10 @@
           * 
           */
 
-        async function changeDate(bHereDay = false) {
+        async function changeDate(bHereDate = false) {
             if (!dateVal) return;
 
-            if (bHereDay == true) {
+            if (bHereDate == true) {
                 
                 await updateToHereDate();
                 

@@ -986,11 +986,11 @@ class DateValues {
         this.useHereValues();
     }
 
-    isHereDay(dateIndex, monthIndex, digiYear) {
+    isHereDate(dateIndex, monthIndex, digiYear) {
         return (dateIndex === this.#hdtIdx && monthIndex === this.#hmtIdx && digiYear === this.#hereDigiYear);
     }
 
-    isSetDay(dateIndex, monthIndex, digiYear) {
+    isSetDate(dateIndex, monthIndex, digiYear) {
         return (dateIndex === this.#sdtIdx && monthIndex === this.#smtIdx && digiYear === this.#setDigiYear);
     }
 }
