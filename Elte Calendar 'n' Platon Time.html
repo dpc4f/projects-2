@@ -583,8 +583,8 @@
         }
 
         async function updateToHereDate() {      
-            //if (!dateVal) {
-            dateVal = new DateValues();
+            // if (!dateVal) {
+                dateVal = new DateValues();
             // } else {
             //    await dateVal.timeTheDay();
             // }
@@ -683,10 +683,12 @@
             let mtNamesEle = document.getElementById("monthNames").children;
             let elteYear = UnytValues.convertToElteYear(year, month);
             let suffixStr = elteYear.slice(12);
-            let hereYear = (new Date()).getFullYear();
-            let bHereYear = (year == hereYear || bHereDay);
+            const RecentDate = new Date(); 
+            let recentDigiYear = DateValues.getYearNumberOnly(RecentDate);
+            let recentMonthLoc = RecentDate.getMonth();
+            let bRecentDate = ((year == recentDigiYear && recentMonthLoc == month) || bHereDay);
 
-            if (year == null || month == null || suffixStr == null || hereYear == null) 
+            if (year == null || month == null || suffixStr == null || recentDigiYear == null) 
                 return;
             
             initializeToDateValues(dateVal); // <-- feature to remove Next Month; Previous Month buttons
@@ -694,7 +696,7 @@
             mtNamesEle[month < 2 
                 ? month + 10 : month - 2].style.color = "purple";
             
-            renderCalendarHeading(dateVal, bHereYear, suffixStr, month, year);
+            renderCalendarHeading(dateVal, bRecentDate, suffixStr, month, year);
  
             const firstDay = new Date(year, month, 1);
             const startIndex = DateValues.toTuesdayFirst(firstDay.getDay());
@@ -703,7 +705,7 @@
             const body = document.getElementById("calendarBody");
             body.innerHTML = "";
 
-            bHereDay ? fullMoonSoleDateIndex = await MonthValues.requestLunarValues(dateVal.DigitalYear, dateVal.MonthIndex) : ZERO;
+            bRecentDate ? fullMoonSoleDateIndex = await MonthValues.requestLunarValues(dateVal.DigitalYear, dateVal.MonthIndex) : ZERO;
 
             let date = 1;
             for (let r = 0; r < 6; r++) { 
@@ -721,13 +723,13 @@
                     } else {
                         cell.textContent = date;
 
-                        if ((bHereDay && dateVal.isHereDay(date, month, year))
-                                || (bHereDay == false && dateVal.isSetDay(date, month, year))) 
+                        if ((bRecentDate && dateVal.isHereDay(date, month, year))
+                                || (bRecentDate == false && dateVal.isSetDay(date, month, year))) 
                         {    
                             cell.classList.add("TheDay");
                         } 
                         
-                        if (bHereDay == true && fullMoonSoleDateIndex == date) {   
+                        if (bRecentDate == true && fullMoonSoleDateIndex == date) {   
                             cell.classList.add("trăng-rằm");
                         }
 
@@ -788,7 +790,9 @@
                 let elteDateStr = document.getElementById('dateTextbox').value;
                 
                 dateVal.fromElteDate(elteDateStr);
-                // renderCalendar(dateVal, false);
+                renderCalendar(dateVal, false);
+                
+        
                 
                 /***
                  * [; nr] double check the method to get date time-stamp to know why year is subtract by one

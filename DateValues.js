@@ -264,11 +264,7 @@ class DateValues {
                         this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx));
         
         this.useSetValues();
-
-        if (this.callbackUpdateGUI) {
-            this.callbackUpdateGUI(this, false); // to render the calendar when the day's values change
-            this.#logger.logInfor('callbackUpdateGUI() is called; to render the calendar');
-        }
+        this.#logger.logInfor('fromElteDate() has called; now it is the time to re-draw the calendar');
     }
 
     static convertToElteMonthIdx(monthIdx) { // monthIdx = 0..11 <-- valid
