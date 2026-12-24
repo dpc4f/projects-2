@@ -589,13 +589,16 @@
             //    await dateVal.timeTheDay();
             // }
   
-            while (!dateVal.IsDateTimeReady) {
-                await sleep(100); // sleep 4, .1 second
-
-                if (dateVal.IsDateTimeReady == true) {
-                    // this.#logger.logInfor('time is measured .. :-)');
-                    renderCalendar(dateVal);
+            if (bNotYetRendered) {
+                while (!dateVal.IsDateTimeReady) {
+                    await sleep(100); // sleep 4, .1 second
                 }
+
+                //if (dateVal.IsDateTimeReady == true) {
+                    // this.#logger.logInfor('time is measured .. :-)');
+                     
+                renderCalendar(dateVal);
+                bNotYetRendered = false;
             }
 
             await dateVal.refreshGUIOnTomorrow(renderCalendar);
@@ -779,6 +782,7 @@
             if (!dateVal) return;
 
             if (bHereDay == true) {
+                
                 await updateToHereDate();
                 
                 let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
@@ -900,8 +904,10 @@
              * */
 
         }
-        
+       
+        let bNotYetRendered = null;
         window.onload = async () => {
+            bNotYetRendered = true;
             await updateToHereDate();
             renderDateTimeVarieties();
         };
@@ -925,6 +931,7 @@
         calenConter.onmousedown = function(event) {
             
             if (event.target !== calenConter) return;
+            bNotYetRendered = true;
             changeDateWOUpdateTxtBox();
 
         }
