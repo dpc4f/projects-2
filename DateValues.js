@@ -56,6 +56,7 @@ class DateValues {
 
     static ERROR = Number.MIN_SAFE_INTEGER;
     #logger;
+    #bDateMeasured;
 
     constructor(callbackUpdateGUI = null, yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
@@ -106,13 +107,21 @@ class DateValues {
         //          'N' when current day completes
         //
 
-        sleep(100).then(() => callbackUpdateGUI ? this.paintTheUI : NO_OP);
+        // sleep(500).then(() => callbackUpdateGUI ? this.paintTheUI() : NO_OP);
+        
+        
+
+        // this.#logger.logInfor("time has been acquired <-- " + this.#bDateMeasured .toString());
         
         // logger.SetLogLevel(LogLevel.DEBUG);
-        if (callbackUpdateGUI) {
-            this.refreshGUIOnTomorrow();
-        }
+        // if (callbackUpdateGUI) {
+        //     this.refreshGUIOnTomorrow();
+        // }
 
+    }
+
+    get IsDateTimeReady() {
+        return this.#bDateMeasured ;
     }
 
     isValidGregorianValues(mtLocation, yrNo, dtIndex) {
@@ -127,16 +136,7 @@ class DateValues {
         return [ret, theCUInValidation];
     }
 
-    paintTheUI(dateVal = this, bUpdateGUI = true, callback = this.callbackUpdateGUI, logger = this.#logger) {
-
-        if (bUpdateGUI == true && callback) {
-            callback(dateVal); // to render the calendar when the day's values change
-            logger.logInfor('function callback is called; to render the calendar');
-        }
-
-    }
-
-    async refreshGUIOnTomorrow() {
+    async refreshGUIOnTomorrow(callback) {
          let duration = await this.#timeVal.remainingTimeTillEndOfTheDay(TimeValues.Constants.FreshTimeLevels.LevelThree) 
                         + TimeValues.Constants.WAN_MINUTE_IN_SECONDS * TimeValues.Constants.WAN_SECOND_IN_MILLISECONDS; // 1 minute added
 
@@ -147,6 +147,7 @@ class DateValues {
             setInterval(async () => {
                 await this.timeTheDay(true);
                 MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
+                callback(this);
             }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
             
             // this.#firstTimeCalledBySetTimeOut = true;
@@ -157,8 +158,10 @@ class DateValues {
              */ // --> done
             await this.timeTheDay(true); // will be run @the beginning of the next day's
             MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
+            callback(this);
+        }, duration);
 
-        }, duration); 
+        
     }
 
     isValidGregorianSoleDate(paramSoleDateIdx, paramElteMonthIdx, culaUnit = this.#cUnit) {
@@ -230,7 +233,7 @@ class DateValues {
       * [; nr] fix a bug when jumping to days like, 'DEC 31 current_year' <-- it cannot 'cause it's February in Gregorian Calendar
       * 
       * 
-      */
+      */ // --> done
 
     fromElteDate(standardElteDate) { 
         let arr = standardElteDate.trim().split(/\s+/); 
@@ -669,8 +672,7 @@ class DateValues {
         // let bSuccess = false; // this variable is to denote that the acquire of date-time values has been finished
 
         try {
-
-            this.#hereDigiYear = null;
+            this.#bDateMeasured  = false;
             if (isNetworkThrough() == false) {
                 throw new Error(`Cannot access the network through WiFi`);
             }
@@ -701,10 +703,9 @@ class DateValues {
                 this.#hereDigiYear = DateValues.getYearNumberOnly(Heredate);
                 this.#cUnit = new CulaUnit(this.#hereDigiYear);
                 this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hmtIdx, this.#hdtIdx, this.#hdyIdx);
+                this.#bDateMeasured  = true;
 
                 this.useHereValues();
-
-                return;
             }
         } catch (error) {
 
@@ -718,14 +719,15 @@ class DateValues {
              * [; nr] investigate why it won't have method name in this finally block when logging
              * 
              * 
-             */
+             */ // --> done
             this.#logger.logInfor('Finally block executed!', true, 'timeTheDay');
 
-            if (!this.#hereDigiYear) {
+            if (!this.#bDateMeasured ) {
+                this.#bDateMeasured  = true;
                 this.useDefaultValues();
             }
 
-            this.paintTheUI();
+            // this.paintTheUI();
         }
     }
  

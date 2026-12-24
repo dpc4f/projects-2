@@ -583,11 +583,23 @@
         }
 
         async function updateToHereDate() {      
-            if (!dateVal) {
-                dateVal = new DateValues(renderCalendar);
-            } else {
-               await dateVal.timeTheDay();
+            //if (!dateVal) {
+            dateVal = new DateValues();
+            // } else {
+            //    await dateVal.timeTheDay();
+            // }
+  
+            while (!dateVal.IsDateReady) {
+                await sleep(100); // sleep 4, .1 second
+
+                if (dateVal.IsDateTimeReady == true) {
+                    // this.#logger.logInfor('time is measured .. :-)');
+                    renderCalendar(dateVal);
+                }
             }
+
+            await dateVal.refreshGUIOnTomorrow(renderCalendar);
+            // renderCalendar(dateVal);
         }
 
         /***
