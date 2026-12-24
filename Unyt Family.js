@@ -462,7 +462,7 @@ class CulaUnit {
         return ((digiYear % 4 == 0 && digiYear % 100 !== 0) || (digiYear % 400 == 0));
     }
 
-    static revertElteMonthIdx(elteMonthStr) {
+    static revertElteMonthLoc(elteMonthStr) {
         const idx = DateValues.getElteFromElteMonth(elteMonthStr);
 
         return (idx + 2) % DateValues.Constants.ONE_YEAR_IN_MONTHS;
