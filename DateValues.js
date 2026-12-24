@@ -592,7 +592,7 @@ class DateValues {
         let sign = ''; // digiYear is current_year
         let latterElteYearStr = '';
 
-        bOneYearAdded ? --digiYear : NO_OP;
+        bOneYearAdded && --digiYear;
         
         if (digiYear > DateValues.Constants.CURRENT_YEAR) {
             latterElteYearStr = (digiYear - DateValues.Constants.CURRENT_YEAR).toString();
