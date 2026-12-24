@@ -588,21 +588,14 @@
             // } else {
             //    await dateVal.timeTheDay();
             // }
-  
-            if (bNotYetRendered) {
-                while (!dateVal.IsDateTimeReady) {
-                    await sleep(100); // sleep 4, .1 second
-                }
-
-                //if (dateVal.IsDateTimeReady == true) {
-                    // this.#logger.logInfor('time is measured .. :-)');
-                     
-                renderCalendar(dateVal);
-                bNotYetRendered = false;
+                
+            while (!dateVal.IsDateTimeReady) {
+                await sleep(100); // sleep 4, .1 second
             }
-
+         
+            renderCalendar(dateVal);
             await dateVal.refreshGUIOnTomorrow(renderCalendar);
-            // renderCalendar(dateVal);
+            
         }
 
         /***
@@ -905,9 +898,8 @@
 
         }
        
-        let bNotYetRendered = null;
+        
         window.onload = async () => {
-            bNotYetRendered = true;
             await updateToHereDate();
             renderDateTimeVarieties();
         };
@@ -931,7 +923,6 @@
         calenConter.onmousedown = function(event) {
             
             if (event.target !== calenConter) return;
-            bNotYetRendered = true;
             changeDateWOUpdateTxtBox();
 
         }
