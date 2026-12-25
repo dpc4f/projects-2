@@ -388,151 +388,18 @@
 </head>
 
 <body allowfullscreen class="main-bckgrd-colo">
-    <div class="hidden-right">Lau Dai be'l Anna</div>
-    <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullscreen()"></button>
-    <div class="flex-container">   
-        <div class="flex-months month" id="monthNames">
-            <button class="months center dry-season" onclick="changeMonth('Athen')">Athen <span class="mini-creature">1</span></button>
-            <button class="months center dry-season" onclick="changeMonth('Duo')">Duo</button>
-            <button class="months center dry-season" onclick="changeMonth('Magha')">Magha</button>
-            <button class="months center raining-season" onclick="changeMonth('Qaru')">Qaru</button>
-            <button class="months center raining-season" onclick="changeMonth('Felle')">Felle</button>
-            <button class="months center raining-season" onclick="changeMonth('Yune')">Yune</button>
-            <button class="months center raining-season" onclick="changeMonth('SEPT')">SEPT <span class="mini-creature">7</span></button>
-            <button class="months center raining-season" onclick="changeMonth('OCT')">OCT <span class="mini-creature">8</span></button>
-            <button class="months center raining-season" onclick="changeMonth('NOV')">NOV <span class="mini-creature">9</span></button>
-            <button class="months center dry-season" onclick="changeMonth('DEC')">DEC <span class="mini-creature">10</span></button>
-            <button class="months center dry-season" onclick="changeMonth('Palm')">Palm</button>
-            <button class="months center dry-season" onclick="changeMonth('Hose')">Hose</button>
-        </div>
-        
-        <div class="left-panel">
-            <div id='cal-conta' class="calendar-container" onnewday="updateToHereDate()">             
-                <h1 class="center" id="monthYear"></h1>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Thaw <span class="mini-creature">1</span></th>
-                            <th>Wan <span class="mini-creature invisible">2</span></th>
-                            <th>U<span class="faded-tomato">t</span>h <span class="mini-creature invisible">3</span></th>
-                            <th>Fri <span class="mini-creature invisible">4</span></th>
-                            <th>Sat <span class="mini-creature invisible">5</span></th>
-                            <th>Hie <span class="mini-creature invisible">6</span></th>
-                            <th>Dak <span class="mini-creature invisible">7</span></th>
-                        </tr>
-                    </thead>
-                    <tbody id="calendarBody"></tbody>
-                </table>
-                <div class="notes-bottom">
-                    <div class="note left-cal-container-note">Tuesday's the 1<sup>st</sup> of weeks'</div>
-                    <div class="right-cal-container-note">
-                        <div class="note right-note-2">days have a peer-to-peer relationship</div>
-                        <div class="note right-note-2">Xử Nữ. Song Tử. Bọ Cạp. Aquarius.</div>
-                    </div>
-                </div>
-                <button class="button-4-time" onclick="changeDate(true)">H e R e</button>
-                <input type="text" id="dateTextbox" placeholder="Athen 25 current_year-33" value="">
-                <button id="tefo" class="button-4-time" onclick="changeDate()">T e f o</button>
-                <div id="weekOfSetYear" style="text-align: right; width: 280px; font-size: 12px; margin-top: -4px; color: indigo">zero</div>
-            </div>
-            <div>
-                <div id="dateWithoutTime" class="date-wo-time"></div>
-                <b style="display: inline-block; justify-content: left;">lịch Elephant giờ Platon</b>
-                <div class="note">For Your Infor: năm âm lịch [năm thường] chỉ có 360 ngày</div>
-            </div>
-            <span class="invisible">chân ngắn cần cố gắng</span>
-            <div hidden>Hose <-- [horse] month to summarize all what've been done && prepare schedule(s) for the next year</div>
-        </div>
-        
-        <div class="right-panel">
-            <div class="platon-time">
-                <em class="city">Galway</em>
-                <span class="excellent">GMT+7</span>-6
-            </div>
-            <div id="narana" class="local-current-time"></div>
-
-            <div class="platon-time">
-                <em class="city">Matxkva</em>
-                <span class="excellent">GMT+7</span>-4
-            </div>
-            <div id="dmitry" class="local-current-time"></div>
-
-            <div class="platon-time">
-                <em class="city">Auckland</em>
-                <span class="excellent">GMT+7</span>{ +5 --> +6 }
-            </div>
-            <div id="oxaka-seoul" class="local-current-time"></div>
-
-            <div class="platon-time">
-                <em class="city">Beijing</em>
-                <em>== <span class="forestry-b">上海</span></em>
-                <span class="excellent">GMT+7</span>+1
-            </div>
-            <div id="beijing" class="local-current-time"></div>
-
-            <div class="platon-time">
-                <em class="city">Dacet_Pine</em>
-                <span class="excellent-def">GMT+7</span>
-            </div>
-            <div id="dustin-plural" class="local-current-time local-current-time-2 dacet-pine"></div>
-            
-            <div class="right-note">
-                <div class="right-note-child">giờ giấc (giác) 'n' ngày tháng dung hòa dc với nhau</div>
-                <div class="right-note-child">time, fixed 'n' date, varied</div>
-                <div class="right-note-child">5 giác 1 ngày, giác { sáng; trưa; chiều; tối && giác khuya }</div>
-                <div class="right-note-child">59, 5 giác 9 cữ</div>
-                <div class="right-note-child">đồng hồ tinh thể thạch anh rất chính xác 4, time sense-ing</div>
-                <div class="right-note-child hidden">từ ngữ theo cột còn các số theo dòng</div>
-                <div class="hidden">[a fact][Gregorian Calendar] 1 năm phân bổ thành 10 tháng cũng được đâu cần đến 12 tháng</div>
-                <div class="right-note-child">1 tháng âm lịch có đúng 30 ngày --> 42</div>
-            </div>
-        </div>
-    </div>
-
-
+<!-- 
     <script type="module" src="TimeValues.js"></script>
     <script type="module" src="DateValues.js"></script>
     <script type="module" src='Re-used Components.js'></script>
     <script type="module" src='Unyt Family.js'></script>
-    
+    <script type="module" src='main.js'></script>
+     -->
 
+    <script src='main.js'></script>
     <script type="module">
 
-        const ZERO = 0;
-
-
-        async function changeDate(bHereDate = false) {
-            if (!dateVal) return;
-
-            if (bHereDate == true) {
-                
-                await updateToHereDate();
-                
-                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
-                document.getElementById('dateTextbox').value = elteRecentStandardDate;
-                
-                let wosyDiv = document.getElementById("weekOfSetYear");
-                wosyDiv.textContent = ZERO_PLAIN_TEXT;
-            } else {
-                let elteDateStr = document.getElementById('dateTextbox').value;
-                
-                dateVal.fromElteDate(elteDateStr);
-                renderCalendar(dateVal, false);
-                
-        
-                
-                /***
-                 * [; nr] double check the method to get date time-stamp to know why year is subtract by one
-                 * 
-                 * 
-                 */ // --> done
-                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
-                document.getElementById('dateTextbox').value = elteRecentStandardDate;
-                
-                let wosyDiv = document.getElementById("weekOfSetYear");
-                wosyDiv.textContent = dateVal.WeekNo.toString();
-            }
-        }
+       
 
                     
 
@@ -542,6 +409,7 @@
         import { UnytValues } from "./Unyt Family.js"
         import { MonthValues } from "./Unyt Family.js"
         import { sleep } from './Re-used Components.js'
+   
      
 
         /***
@@ -584,6 +452,7 @@
 
          
         let tVal = null;
+        const ZERO = 0;
         
 
         function initializePlatonTime() {
@@ -803,12 +672,7 @@
          * 
          */
 
-        function changeMonth(elteMonth) {
-            let elteFullDate = dateVal.getElteDateWithElteMonthProvided(elteMonth);
-            
-            document.getElementById('dateTextbox').value = elteFullDate;
-            changeDate();
-        }
+
 
 
         /***
@@ -821,11 +685,6 @@
           * [; nr] fix error 4, button H e R e
           * 
           */
-         function alertThings()
-         {
-            alert('things are alerted')
-         }
-
         
         
         async function changeDateWOUpdateTxtBox(event) {
@@ -951,7 +810,153 @@
 
         }
 
+       
+
+        async function changeDate(bHereDate = false) {
+            if (!dateVal) return;
+
+            if (bHereDate == true) {
+                
+                await updateToHereDate();
+                
+                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
+                document.getElementById('dateTextbox').value = elteRecentStandardDate;
+                
+                let wosyDiv = document.getElementById("weekOfSetYear");
+                wosyDiv.textContent = ZERO_PLAIN_TEXT;
+            } else {
+                let elteDateStr = document.getElementById('dateTextbox').value;
+                
+                dateVal.fromElteDate(elteDateStr);
+                renderCalendar(dateVal, false);
+                
+
+                
+                /***
+                 * [; nr] double check the method to get date time-stamp to know why year is subtract by one
+                 * 
+                 * 
+                 */ // --> done
+                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
+                document.getElementById('dateTextbox').value = elteRecentStandardDate;
+                
+                let wosyDiv = document.getElementById("weekOfSetYear");
+                wosyDiv.textContent = dateVal.WeekNo.toString();
+            }
+        }
+
+
+
+
+        
+        function changeMonth(elteMonth) {
+            let elteFullDate = dateVal.getElteDateWithElteMonthProvided(elteMonth);
+            
+            document.getElementById('dateTextbox').value = elteFullDate;
+            changeDate();
+        }
     </script>
+
+    <div class="hidden-right">Lau Dai be'l Anna</div>
+    <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullscreen()"></button>
+    <div class="flex-container">   
+        <div class="flex-months month" id="monthNames">
+            <button class="months center dry-season" onclick="changeMonthe('Athen')">Athen <span class="mini-creature">1</span></button>
+            <button class="months center dry-season" onclick="changeMonth('Duo')">Duo</button>
+            <button class="months center dry-season" onclick="changeMonth('Magha')">Magha</button>
+            <button class="months center raining-season" onclick="changeMonth('Qaru')">Qaru</button>
+            <button class="months center raining-season" onclick="changeMonth('Felle')">Felle</button>
+            <button class="months center raining-season" onclick="changeMonth('Yune')">Yune</button>
+            <button class="months center raining-season" onclick="changeMonth('SEPT')">SEPT <span class="mini-creature">7</span></button>
+            <button class="months center raining-season" onclick="changeMonth('OCT')">OCT <span class="mini-creature">8</span></button>
+            <button class="months center raining-season" onclick="changeMonth('NOV')">NOV <span class="mini-creature">9</span></button>
+            <button class="months center dry-season" onclick="changeMonth('DEC')">DEC <span class="mini-creature">10</span></button>
+            <button class="months center dry-season" onclick="changeMonth('Palm')">Palm</button>
+            <button class="months center dry-season" onclick="changeMonth('Hose')">Hose</button>
+        </div>
+        
+        <div class="left-panel">
+            <div id='cal-conta' class="calendar-container" onnewday="updateToHereDate()">             
+                <h1 class="center" id="monthYear"></h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Thaw <span class="mini-creature">1</span></th>
+                            <th>Wan <span class="mini-creature invisible">2</span></th>
+                            <th>U<span class="faded-tomato">t</span>h <span class="mini-creature invisible">3</span></th>
+                            <th>Fri <span class="mini-creature invisible">4</span></th>
+                            <th>Sat <span class="mini-creature invisible">5</span></th>
+                            <th>Hie <span class="mini-creature invisible">6</span></th>
+                            <th>Dak <span class="mini-creature invisible">7</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendarBody"></tbody>
+                </table>
+                <div class="notes-bottom">
+                    <div class="note left-cal-container-note">Tuesday's the 1<sup>st</sup> of weeks'</div>
+                    <div class="right-cal-container-note">
+                        <div class="note right-note-2">days have a peer-to-peer relationship</div>
+                        <div class="note right-note-2">Xử Nữ. Song Tử. Bọ Cạp. Aquarius.</div>
+                    </div>
+                </div>
+                <button class="button-4-time" onclick="changeDate(true)">H e R e</button>
+                <input type="text" id="dateTextbox" placeholder="Athen 25 current_year-33" value="">
+                <button id="tefo" class="button-4-time" onclick="changeDate()">T e f o</button>
+                <div id="weekOfSetYear" style="text-align: right; width: 280px; font-size: 12px; margin-top: -4px; color: indigo">zero</div>
+            </div>
+            <div>
+                <div id="dateWithoutTime" class="date-wo-time"></div>
+                <b style="display: inline-block; justify-content: left;">lịch Elephant giờ Platon</b>
+                <div class="note">For Your Infor: năm âm lịch [năm thường] chỉ có 360 ngày</div>
+            </div>
+            <span class="invisible">chân ngắn cần cố gắng</span>
+            <div hidden>Hose <-- [horse] month to summarize all what've been done && prepare schedule(s) for the next year</div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="platon-time">
+                <em class="city">Galway</em>
+                <span class="excellent">GMT+7</span>-6
+            </div>
+            <div id="narana" class="local-current-time"></div>
+
+            <div class="platon-time">
+                <em class="city">Matxkva</em>
+                <span class="excellent">GMT+7</span>-4
+            </div>
+            <div id="dmitry" class="local-current-time"></div>
+
+            <div class="platon-time">
+                <em class="city">Auckland</em>
+                <span class="excellent">GMT+7</span>{ +5 --> +6 }
+            </div>
+            <div id="oxaka-seoul" class="local-current-time"></div>
+
+            <div class="platon-time">
+                <em class="city">Beijing</em>
+                <em>== <span class="forestry-b">上海</span></em>
+                <span class="excellent">GMT+7</span>+1
+            </div>
+            <div id="beijing" class="local-current-time"></div>
+
+            <div class="platon-time">
+                <em class="city">Dacet_Pine</em>
+                <span class="excellent-def">GMT+7</span>
+            </div>
+            <div id="dustin-plural" class="local-current-time local-current-time-2 dacet-pine"></div>
+            
+            <div class="right-note">
+                <div class="right-note-child">giờ giấc (giác) 'n' ngày tháng dung hòa dc với nhau</div>
+                <div class="right-note-child">time, fixed 'n' date, varied</div>
+                <div class="right-note-child">5 giác 1 ngày, giác { sáng; trưa; chiều; tối && giác khuya }</div>
+                <div class="right-note-child">59, 5 giác 9 cữ</div>
+                <div class="right-note-child">đồng hồ tinh thể thạch anh rất chính xác 4, time sense-ing</div>
+                <div class="right-note-child hidden">từ ngữ theo cột còn các số theo dòng</div>
+                <div class="hidden">[a fact][Gregorian Calendar] 1 năm phân bổ thành 10 tháng cũng được đâu cần đến 12 tháng</div>
+                <div class="right-note-child">1 tháng âm lịch có đúng 30 ngày --> 42</div>
+            </div>
+        </div>
+    </div>
 
 
 

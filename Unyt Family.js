@@ -156,7 +156,7 @@ static SOLE_DATE_LUNAR_CALENDAR = [
     static async requestLunarValues(digiYear, monthLoc) {
 
         /***
-         * [algorithm]
+         * [an algorithm]
          * get lunar day of the first day
          * if it less than { 十五, day fifteenth which's indexed 14 }; then add up to day 十五 && we have fullMoonDay
          * if it greater than 十五; then have 30 - theLunarDay + 14 --> we have fullMoonDay
