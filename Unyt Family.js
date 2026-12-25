@@ -98,7 +98,12 @@ Ngày mồng 2 tháng 12 9
 
 */
 
-class MonthValues {
+import DateValues from "./DateValues.js";
+
+
+const ZERO = 0;
+
+export class MonthValues {
 
 static SOLE_DATE_LUNAR_CALENDAR = [
                                     '初一', // 0
@@ -137,6 +142,7 @@ static SOLE_DATE_LUNAR_CALENDAR = [
 
     static #yearNo = MonthValues.ERROR;
     static #monthLoc = MonthValues.ERROR;
+    
     static #fullMoonDate = ZERO; // full moon sole date
 
     static ERROR = Number.MIN_SAFE_INTEGER;
@@ -231,7 +237,7 @@ static SOLE_DATE_LUNAR_CALENDAR = [
 
 
 
-class CulaUnit {
+export class CulaUnit {
 
     static MONTH_NAMES = [ // original months' name
         "January", "February", "March", "April", "May", "June",
@@ -500,6 +506,8 @@ Object.freeze(UnytValues.DIGI_YEAR_OF_FIRST_UNYT);
 Object.freeze(UnytValues.WAN_YEAR_IN_DAYS);
 Object.freeze(CulaUnit.ERROR); // take the same value from DateValues 
 
+export { UnytValues, Iteration };
+
 
 
 class DoubleIteration {
@@ -618,7 +626,7 @@ const GrandUnytValues = MahaUnit;
 Object.freeze(GrandUnytValues.YEARS_COUNT);
 
 
-class Life {
+export class Life {
 
     /***
      * 1 { GrandUnyt, MahaUnit }+ == 1 Unit60++ == 1 Unit60 + 15 years + 15/4 year == 1 life

@@ -1,23 +1,17 @@
-import DateValues from './DateValues.js';
 import TimeValues from './TimeValues.js'
-import * from './Unyt Family.js'
 
 
 
-const LONG_FORM_SHIFT = 0;
-const MID_FORM_SHIFT = 1;
-const SHORT_FORM_SHIFT = 2;
 
-const DATE_FULL_FORM = 0;
-const DATE_MID_FORM = 1;
-const DATE_SHORT_FORM = 2;
 
-const TIME_FORMAT_STRINGS = [false, true]; // hh:mm; only
-const ZERO = 0;
-const ZERO_PLAIN_TEXT = 'zero';
-const NO_OP = ZERO;
-const STR_LEN_ZERO = '';
-const KÝ_SỐ_MỘT = '1';
+
+
+export const TIME_FORMAT_STRINGS = [false, true]; // hh:mm; only
+export const ZERO = 0;
+export const ZERO_PLAIN_TEXT = 'zero';
+export const NO_OP = ZERO;
+export const STR_LEN_ZERO = '';
+export const KÝ_SỐ_MỘT = '1';
 
 let bFullScreen = true;
 
@@ -159,9 +153,13 @@ function isNetworkThrough() {
 //     }
 // }
 
+const sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
+
+export { sleep };
 
 
- class Logger {
+
+ export default class Logger {
  
     /***
      * purpose to use logging capability to replace Inspect functionality of browsers

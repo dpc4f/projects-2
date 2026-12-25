@@ -1,4 +1,6 @@
-
+import TimeValues from './TimeValues.js';
+import Logger from './Re-used Components.js'
+import { CulaUnit, MonthValues, Iteration } from './Unyt Family.js'
 
 /***
  *   [; nr] write code 4 JS class DateValues to use in Elte Calendar
@@ -9,11 +11,17 @@
  *
  */ // --> done
 
+export const LONG_FORM_SHIFT = 0;
+export const MID_FORM_SHIFT = 1;
+export const SHORT_FORM_SHIFT = 2;
+
+export const DATE_FULL_FORM = 0;
+export const DATE_MID_FORM = 1;
+export const DATE_SHORT_FORM = 2;
 
 
-const sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
 
-class DateValues {
+export default class DateValues {
     
     /** Here Date Values */
     
@@ -696,9 +704,6 @@ class DateValues {
 
         try {
             this.#bDateMeasured  = false;
-            if (isNetworkThrough() == false) {
-                throw new Error(`Cannot access the network through WiFi`);
-            }
 
             const response = await fetch('http://localhost:8080/api/TimeRequester');
             if (!response.ok) {

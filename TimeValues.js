@@ -1,4 +1,5 @@
 
+import Logger from './Re-used Components.js'
 
 // const sleep = milliseconds => {
 //             return new Promise(resolve => setTimeout(resolve, milliseconds));
@@ -10,7 +11,7 @@
  * 
  */ // --> done
 
-class TimeValues {
+export default class TimeValues {
 
     /***
      * [; nr] check how many ways to construct a JavaScript class; are there things like ctor overloading .?
@@ -443,5 +444,6 @@ TimeValues.Constants.FreshTimeLevels = class {
     }
 
 }
+
 
 

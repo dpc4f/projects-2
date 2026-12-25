@@ -489,12 +489,60 @@
         </div>
     </div>
 
-    <script type="module" src="TimeValues.js"></script>
-    <script src="DateValues.js"></script>
-    <script src='Re-used Components.js'></script>
-    <script src='Unyt Family.js'></script>
 
-    <script>
+    <script type="module" src="TimeValues.js"></script>
+    <script type="module" src="DateValues.js"></script>
+    <script type="module" src='Re-used Components.js'></script>
+    <script type="module" src='Unyt Family.js'></script>
+    
+
+    <script type="module">
+
+        const ZERO = 0;
+
+
+        async function changeDate(bHereDate = false) {
+            if (!dateVal) return;
+
+            if (bHereDate == true) {
+                
+                await updateToHereDate();
+                
+                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
+                document.getElementById('dateTextbox').value = elteRecentStandardDate;
+                
+                let wosyDiv = document.getElementById("weekOfSetYear");
+                wosyDiv.textContent = ZERO_PLAIN_TEXT;
+            } else {
+                let elteDateStr = document.getElementById('dateTextbox').value;
+                
+                dateVal.fromElteDate(elteDateStr);
+                renderCalendar(dateVal, false);
+                
+        
+                
+                /***
+                 * [; nr] double check the method to get date time-stamp to know why year is subtract by one
+                 * 
+                 * 
+                 */ // --> done
+                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
+                document.getElementById('dateTextbox').value = elteRecentStandardDate;
+                
+                let wosyDiv = document.getElementById("weekOfSetYear");
+                wosyDiv.textContent = dateVal.WeekNo.toString();
+            }
+        }
+
+                    
+
+        // Import name and age
+        import TimeValues from "./TimeValues.js";
+        import DateValues from "./DateValues.js";
+        import { UnytValues } from "./Unyt Family.js"
+        import { MonthValues } from "./Unyt Family.js"
+        import { sleep } from './Re-used Components.js'
+     
 
         /***
          * [; nr] due to shortage of memory; rewrite this application using functions rather than constant arrays; i.e MONTH_2 MONTH_3
@@ -592,7 +640,7 @@
             // }
                 
             while (!dateVal.IsDateTimeReady) {
-                await sleep(2300); // sleep 4, 2.3 second
+                await sleep(500); // sleep 4, 2+3 second
             }
          
             renderCalendar(dateVal);
@@ -773,40 +821,12 @@
           * [; nr] fix error 4, button H e R e
           * 
           */
+         function alertThings()
+         {
+            alert('things are alerted')
+         }
 
-        async function changeDate(bHereDate = false) {
-            if (!dateVal) return;
-
-            if (bHereDate == true) {
-                
-                await updateToHereDate();
-                
-                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
-                document.getElementById('dateTextbox').value = elteRecentStandardDate;
-                
-                let wosyDiv = document.getElementById("weekOfSetYear");
-                wosyDiv.textContent = ZERO_PLAIN_TEXT;
-            } else {
-                let elteDateStr = document.getElementById('dateTextbox').value;
-                
-                dateVal.fromElteDate(elteDateStr);
-                renderCalendar(dateVal, false);
-                
         
-                
-                /***
-                 * [; nr] double check the method to get date time-stamp to know why year is subtract by one
-                 * 
-                 * 
-                 */ // --> done
-                let elteRecentStandardDate = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
-                document.getElementById('dateTextbox').value = elteRecentStandardDate;
-                
-                let wosyDiv = document.getElementById("weekOfSetYear");
-                wosyDiv.textContent = dateVal.WeekNo.toString();
-            }
-        }
-
         
         async function changeDateWOUpdateTxtBox(event) {
             
@@ -932,6 +952,8 @@
         }
 
     </script>
+
+
 
     <div class="hidden">Hài Mộng Hy</div>
     <div class="hidden">làm theo momentum thoai; nếu chọn 2 trong 3 thì, {{ 27; 28 } && -{ 26 }} .! :-))</div>
