@@ -430,9 +430,12 @@ class CulaUnit {
     }
 
     requestDaysOfYearInUnit(pos = 0) {
-        if (pos == 0) return 366; // the first year which is a leap year 
         
-        let ret = pos > 0 ? pos < 4 ? 365 : ZERO : ZERO;
+        let ret = 365;
+        
+        if (pos == 0) ret = 366; // the first year which is a leap year 
+        if (0 > pos || pos >= 4) ret = ZERO;
+
         return ret;
     }
 
