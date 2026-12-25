@@ -59,6 +59,8 @@ class DateValues {
     #bDateMeasured;
     static #hereDate = null;
 
+    #subscriber = [];
+
     
     constructor(callbackUpdateGUI = null, yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
@@ -122,6 +124,17 @@ class DateValues {
 
     }
 
+    addSubscriber(object) {
+        if (!object) return;
+        subscriber.push(object);
+    }
+
+    notifySubscriber() {
+        subscriber.foreach((s, idx) => 
+        {
+            s.dispatchEvent(new CustomEvent('newday'));
+        });
+    }
 
     static get #Now() {
 
@@ -156,11 +169,11 @@ class DateValues {
                         
         setTimeout(async () => {
 
-            setInterval(async () => {
-                await this.timeTheDay(true);
-                MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
-                callback(this);
-            }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
+            // setInterval(async () => {
+            //     await this.timeTheDay(true);
+            //     MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
+            //     callback(this);
+            // }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
             
             // this.#firstTimeCalledBySetTimeOut = true;
 
@@ -168,9 +181,11 @@ class DateValues {
              * [; nr] check this again; seems that it's ahead of the time 2 minutes therefore callback won't change the GUI
              * 
              */ // --> done
-            await this.timeTheDay(true); // will be run @the beginning of the next day's
-            MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
-            callback(this);
+            // await this.timeTheDay(true); // will be run @the beginning of the next day's
+            // MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
+            // callback(this);
+
+            notifySubscriber();
         }, duration);
 
         

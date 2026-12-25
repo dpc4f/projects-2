@@ -407,7 +407,7 @@
         </div>
         
         <div class="left-panel">
-            <div id='cal-conta' class="calendar-container">             
+            <div id='cal-conta' class="calendar-container" onnewday="updateToHereDate()">             
                 <h1 class="center" id="monthYear"></h1>
                 <table>
                     <thead>
@@ -585,16 +585,17 @@
         async function updateToHereDate() {      
             // if (!dateVal) {
                 dateVal = new DateValues();
+                dateVal.addSubscriber(calendarContain);
             // } else {
             //    await dateVal.timeTheDay();
             // }
                 
             while (!dateVal.IsDateTimeReady) {
-                await sleep(4000); // sleep 4, .1 second
+                await sleep(2300); // sleep 4, 2.3 second
             }
          
             renderCalendar(dateVal);
-            await dateVal.refreshGUIOnTomorrow(renderCalendar);
+            // await dateVal.refreshGUIOnTomorrow(renderCalendar);
             
         }
 
@@ -908,6 +909,7 @@
 
         window.addEventListener('blur', updateTimeToHereMoment);
         window.addEventListener('focus', updateTimeToHereMoment);
+        calendarContain.addEventListener('newDay', updateToHereDate)
 
         /*** 4 debugging purpose */
         // in ra nam Elte cuoi cung cua Vocuc thu 2
