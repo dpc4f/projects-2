@@ -153,9 +153,7 @@ function isNetworkThrough() {
 //     }
 // }
 
-const sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
-
-export { sleep };
+export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
 
 
 

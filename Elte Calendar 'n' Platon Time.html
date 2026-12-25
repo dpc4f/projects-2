@@ -404,11 +404,11 @@
                     
 
         // Import name and age
-        import TimeValues from "./TimeValues.js";
-        import DateValues from "./DateValues.js";
-        import { UnytValues } from "./Unyt Family.js"
-        import { MonthValues } from "./Unyt Family.js"
-        import { sleep } from './Re-used Components.js'
+        
+        
+        // import { UnytValues } from "./Unyt Family.js"
+        // import { MonthValues } from "./Unyt Family.js"
+        
    
      
 
@@ -452,23 +452,11 @@
 
          
         let tVal = null;
+        let dateVal = null;
         const ZERO = 0;
         
 
-        function initializePlatonTime() {
-            tVal = new TimeValues(true, updatePlatonTime);
-            tVal.updateTimeWithIntervalOneSecond();
-        }
-
-        // initial render
-        initializePlatonTime();
-
-        function updateTimeToHereMoment() {
-            if (tVal) {
-                tVal.CallBack = updatePlatonTime;
-                tVal.timeTheRecentMoment();
-            }
-        }
+    
 
         /***
          * [; nr] check if in the first time Platon Time is displayed dubbedly 
@@ -779,12 +767,64 @@
              * */
 
         }
+
+        
        
-        let dateVal = null;
+        let TimeValues = null;
+        let DDAi = null;
+        let Logger = null;
+        let DateValues = null;
+        let CulaUnit, UnytValues, MonthValues, Life, World, VoCuc;
+        let sleep;
+
+
+
         window.onload = async () => {
+            let dTime = await import("./TimeValues.js");
+            TimeValues = dTime.default;
+            
+            
+
+            let unytClan = await import("./Unyt Family.js");
+            DDAi = unytClan.DDAi;
+            UnytValues = CulaUnit = unytClan.default;
+            MonthValues = unytClan.MonthValues;
+            Life = unytClan.Life;
+            World = unytClan.World;
+            VoCuc = unytClan.VoCuc;
+
+
+            let reUsed = await import ("./Re-used Components.js");
+            Logger = reUsed.default;
+            sleep = reUsed.Sleep;
+
+            let daVal = await import("./DateValues.js");
+            DateValues = daVal.default;
+
+            
+
+            initializePlatonTime();
             await updateToHereDate();
             renderDateTimeVarieties();
+
+            
+
         };
+
+
+        function initializePlatonTime() {
+            tVal = new TimeValues(true, updatePlatonTime);
+            tVal.updateTimeWithIntervalOneSecond();
+        }
+
+      
+
+        function updateTimeToHereMoment() {
+            if (tVal) {
+                tVal.CallBack = updatePlatonTime;
+                tVal.timeTheRecentMoment();
+            }
+        }
     
 
         window.addEventListener('blur', updateTimeToHereMoment);

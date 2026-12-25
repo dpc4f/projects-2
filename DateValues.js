@@ -1,6 +1,7 @@
 import TimeValues from './TimeValues.js';
 import Logger from './Re-used Components.js'
-import { CulaUnit, MonthValues, Iteration } from './Unyt Family.js'
+import CulaUnit from './Unyt Family.js'
+import { MonthValues, Iteration } from './Unyt Family.js'
 
 /***
  *   [; nr] write code 4 JS class DateValues to use in Elte Calendar

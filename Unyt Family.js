@@ -237,7 +237,7 @@ static SOLE_DATE_LUNAR_CALENDAR = [
 
 
 
-export class CulaUnit {
+export default class CulaUnit {
 
     static MONTH_NAMES = [ // original months' name
         "January", "February", "March", "April", "May", "June",
@@ -530,6 +530,8 @@ class DoubleIteration {
 
 }
 
+export { DoubleIteration };
+
 Object.freeze(DoubleIteration.WICKTORY_RATIO);
 Object.freeze(DoubleIteration.WAN_DDAi_IN_YEARS);
 
@@ -575,6 +577,8 @@ class Unit60 {
 }
 
 const GroupUnyt = Unit60;
+
+export { GroupUnyt, Unit60 };
 
 Object.freeze(Unit60.SLOGAN);
 
@@ -622,6 +626,8 @@ class MahaUnit {
 }
 
 const GrandUnytValues = MahaUnit;
+
+export { GrandUnytValues, MahaUnit };
 
 Object.freeze(GrandUnytValues.YEARS_COUNT);
 
@@ -806,6 +812,8 @@ Object.freeze(Life.CROCO_THE_ANIMAL);
 
 const Unit60PlusPlus = Life; // <-- need-less going back to C / C++
 const DDAi = DoubleIteration; // <-- /đi ai/
+
+export { Unit60PlusPlus, DDAi };
 
 
 class World {
@@ -1095,6 +1103,7 @@ class VoCuc { // Vô Cực
 
 }
 
+export { World, VoCuc };
 
 Object.freeze(VoCuc.NĂM_ELTE_ĐẦU_TIÊN_CỦA_VÔ_CỰC_ĐẦU_TIÊN);
 Object.freeze(VoCuc.FIRST_CANCHI_YEAR_OF_THE_FIRST_VOCUC);
