@@ -582,6 +582,7 @@
             document.getElementById('dmitry').textContent = `${timeVal.formatTime(20, true)}`; // -4
         }
 
+        const calendarContain = document.getElementById('cal-conta');
         async function updateToHereDate() {      
             // if (!dateVal) {
                 dateVal = new DateValues();
@@ -806,7 +807,7 @@
             }
         }
 
-        const calendarContain = document.getElementById('cal-conta');
+        
         async function changeDateWOUpdateTxtBox(event) {
             
             await updateToHereDate();

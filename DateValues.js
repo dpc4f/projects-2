@@ -126,11 +126,11 @@ class DateValues {
 
     addSubscriber(object) {
         if (!object) return;
-        subscriber.push(object);
+        this.#subscriber.push(object);
     }
 
     notifySubscriber() {
-        subscriber.foreach((s, idx) => 
+        this.#subscriber.foreach((s) => 
         {
             s.dispatchEvent(new CustomEvent('newday'));
         });
