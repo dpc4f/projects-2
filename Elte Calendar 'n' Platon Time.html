@@ -57,6 +57,11 @@
             padding-bottom: 3px;
         }
 
+        
+        .trăng-rằm {
+            color: rgb(71, 105, 6);
+        }
+
         button:active {
             transform: scale(0.95);
         }
@@ -394,11 +399,11 @@
     <script type="module" src='Re-used Components.js'></script>
     <script type="module" src='Unyt Family.js'></script>
     <script type="module" src='main.js'></script>
-     -->
+-->
 
 
     <div class="hidden-right">Lau Dai be'l Anna</div>
-    <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullscreen()"></button>
+    <button id="full-screen-btn" class="main-bckgrd-colo"></button>
     <div class="flex-container">   
         <div class="flex-months month" id="monthNames">
             <button class="months center dry-season" onclick="changeMonth('Athen')">Athen <span class="mini-creature">1</span></button>
@@ -517,6 +522,7 @@
         let ZERO;
         let tVal = null;
         let dateVal = null;
+        let toggleFullScreen = null;
       
                     
 
@@ -579,7 +585,7 @@
 
         async function updateToHereTime() {
             tVal = new TimeValues(true, updatePlatonTime);
-            // await tVal.timeTheRecentMoment();
+            await tVal.timeTheRecentMoment();
         }
 
         // refresh every second
@@ -884,6 +890,11 @@
 
         
         window.onload = async () => {
+
+            let reUsed = await import ("./Re-used Components.js");
+            Logger = reUsed.default;
+            sleep = reUsed.Sleep;
+            toggleFullScreen = reUsed.toggleFullScreen;
             
             let dTime = await import("./TimeValues.js");
             TimeValues = dTime.default;
@@ -900,9 +911,7 @@
 
 
             
-            let reUsed = await import ("./Re-used Components.js");
-            Logger = reUsed.default;
-            sleep = reUsed.Sleep;
+            
             
             ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
             ZERO = reUsed.ZERO;
@@ -928,6 +937,9 @@
             // let th = document.getElementById('th-aten');
             // th.addEventListener('click', changeMonth);
 
+            let btnFullScreen = document.getElementById("full-screen-btn");
+            btnFullScreen.addEventListener('click', toggleFullScreen);
+
 
         };
 
@@ -949,8 +961,9 @@
 
         window.addEventListener('blur', updateTimeToHereMoment);
         window.addEventListener('focus', updateTimeToHereMoment);
-        calendarContain.addEventListener('newDay', updateToHereDate)
-
+        calendarContain.addEventListener('newDay', updateToHereDate);
+       
+    
         /*** 4 debugging purpose */
         // in ra nam Elte cuoi cung cua Vocuc thu 2
         // let vc = new VoCuc(1);

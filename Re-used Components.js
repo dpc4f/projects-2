@@ -73,7 +73,7 @@ let bFullScreen = true;
 
 
 
-function fullscreenZoom(isZoomFull = true) {
+ function fullScreenZoom(isZoomFull = true) {
     try {
         if (isZoomFull == true) {
             document.documentElement.requestFullscreen()
@@ -96,9 +96,9 @@ function fullscreenZoom(isZoomFull = true) {
  */ // --> done [use the existing method naming convention]
 
 
-function toggleFullscreen() {
+export function toggleFullScreen() {
     try {
-        fullscreenZoom(bFullScreen);
+        fullScreenZoom(bFullScreen);
         bFullScreen = !bFullScreen;
     } catch (ex) {
         console.error(ex.toString());
