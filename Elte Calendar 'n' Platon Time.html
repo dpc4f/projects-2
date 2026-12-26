@@ -452,7 +452,7 @@
             <div>
                 <div id="dateWithoutTime" class="date-wo-time"></div>
                 <b style="display: inline-block; justify-content: left;">lịch Elephant giờ Platon</b>
-                <div class="note">For Your Infor: năm âm lịch [năm thường] chỉ có 360 ngày</div>
+                <div class="note">For Your Infor: năm âm lịch [năm thường] có nhiều nhất 360 ngày</div>
             </div>
             <span class="invisible">chân ngắn cần cố gắng</span>
             <div hidden>Hose <-- [horse] month to summarize all what've been done && prepare schedule(s) for the next year</div>
@@ -463,7 +463,7 @@
                 <em class="city">Galway</em>
                 <span class="excellent">GMT+7</span>-6
             </div>
-            <div id="narana" class="local-current-time"></div>
+            <div id="na_anan" class="local-current-time"></div>
 
             <div class="platon-time">
                 <em class="city">Matxkva</em>
@@ -594,7 +594,7 @@
             document.getElementById('beijing').textContent = `${timeVal.formatTime(1, true)}`; // +1
             
             // let rainingTime = 
-            document.getElementById('narana').textContent = `${timeVal.formatTime(18, true)}`; // -6
+            document.getElementById('na_anan').textContent = `${timeVal.formatTime(18, true)}`; // -6
             
             // let dacetTime = 
             document.getElementById('dustin-plural').textContent = `${timeVal.formatTime(0, true)}`;
@@ -962,14 +962,13 @@
             dacetPlural.addEventListener('newtime_second', createHandler(ZERO));
             
             let addedHours = 1;
-
             beijing = document.getElementById('beijing');
             tVal.addSubscribers(beijing);
             beijing.addEventListener('newtime_second', createHandler(addedHours));
             
-            galway = document.getElementById('galway');
+            galway = document.getElementById('na_anan');
             tVal.addSubscribers(galway);
-            addedHours = -6
+            addedHours = -6;
             galway.addEventListener('newtime_second', createHandler(addedHours));
             
             matxkva = document.getElementById('dmitry');
