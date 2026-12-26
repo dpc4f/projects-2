@@ -515,7 +515,7 @@
              * 
              * Solution: re-use the application Wand Tranh to store TDOBs so that no-need to manually enter DOBs everytime
              * 
-             */
+             */ // --> done
 
             aLife = new Life(document.getElementById('DOB-7').innerText);
             aLife = new Life(document.getElementById('DOB-7').innerText)
@@ -575,52 +575,6 @@
             // let tVal = new TimeValues(true, callback_time);
             // tVal.timeTheRecentMoment();
             // tVal.updateTimeWithIntervalOneMinute(callback_time);
-        }
-
-        function recursive(callback) {
-            
-            /***
-             * [; nr] fix a bug in this function
-             * 
-             */ // --> done
-            
-            const ONE_DAY_IN_MILLISECONDS = 86400000;
-            let nowInMilliSeconds = (Date.now() % ONE_DAY_IN_MILLISECONDS) + 2000; // 2 seconds added
-            let duration = ONE_DAY_IN_MILLISECONDS - nowInMilliSeconds; // elapsed time in milliseconds
-            let oldDateStr = DateValues.Helpers.getDateFullForm(true, true, true);
-            let dateStr = '';
-            
-            setTimeout(() => {
-                dateStr = DateValues.Helpers.getDateFullForm(true, true, true);
-
-                if (dateStr !== oldDateStr) {
-                    oldDateStr = dateStr;
-                    CurrentDateStr = dateStr;
-                    callback(CurrentDateStr);
-
-                    duration = 86395 * 1000; // up to the last 5 seconds of the new day; in milliseconds
-                    setTimeout(() => {
-                        dateStr = DateValues.Helpers.getDateFullForm(true, true, true);
-                        callback(dateStr);
-                    }, duration);
-                } else {
-                    duration = 10 * 1000; // set duration back to 10 seconds 
-                    
-                    let idcb = setInterval(() => {
-                        dateStr = DateValues.Helpers.getDateFullForm(true, true, true);
-                        CurrentDateStr = dateStr;
-                        callback(CurrentDateStr);
-                        
-                        if (dateStr !== oldDateStr) {
-                            oldDateStr = dateStr;
-                            clearInterval(idcb);
-                            duration = 12 * 60 * 1000; // set duration to 12 minutes
-                            
-                            setTimeout(() => recursive(callback), duration);        
-                        }
-                    }, duration);
-                }
-            }, duration + 100); // first time; 100 milliseconds added
         }
 
         function applyTransparentBlend(imageSelector, containerSelector, opacityValue) {
@@ -699,7 +653,7 @@
 
         
 
-        window.addEventListener('focus', updateTimeToRecentMoment);
+        // window.addEventListener('focus', updateTimeToRecentMoment);
         // window.addEventListener('blur', updateTimeToCurrentMoment);
     </script>
 

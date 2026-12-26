@@ -75,7 +75,6 @@ export default class DateValues {
 
         if (DateValues.Helpers.isValidNumeric(yr, mt, dt) == false) return; // invalid parameters
         
-        this.callbackUpdateGUI = callbackUpdateGUI;
         this.useDefaultValues();
         this.#helpers = new DateValues.Helpers(this);
         this.#timeVal = new TimeValues(false);
