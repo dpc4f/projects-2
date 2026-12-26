@@ -144,7 +144,7 @@
 </head>
 
 <body allowfullscreen class="main-bckgrd-colo">
-    <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullscreen()"></button>
+    <button id="full-screen-btn" class="main-bckgrd-colo"></button>
     <h1 class="center">Exchange To Animals</h1>
     <div class="flex-container">
         <div class="flex-gio-giac giac-trong-ngay">
@@ -271,6 +271,10 @@
 
             document.getElementById('birthYear-2').value = DateValues.convertToStandardElteDate(new Date());
             doCalculation();
+
+            let btnFullScreen = document.getElementById("full-screen-btn");
+            btnFullScreen.addEventListener('click', toggleFullScreen);
+
         }
 
         let count = 0;
