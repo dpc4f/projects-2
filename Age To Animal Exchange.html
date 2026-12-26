@@ -181,11 +181,6 @@
         { chó; mèo; chuột; thỏ } là các a/c/e .! &lt;3 hahah ...
     </div>
 
-    <script src='TimeValues.js'></script>
-    <script src='DateValues.js'></script>
-    <script src='Unyt Family.js'></script>
-    <script src='Re-used Components.js'></script>
-
     <script>
 
         /***
@@ -208,7 +203,7 @@
 
 
         // { dragon; Dragon }, 'Lý Dần' ð Snake */ /* Reindeer <> Goat
-        let dateVal = new DateValues();
+        // let dateVal = new DateValues();
 
         // function convertCurrentYear() {
 
@@ -223,8 +218,57 @@
         //     return 'current_year+' + subtract.toString();
         // }
 
+        let TimeValues = null;
+        let DDAi = null;
+        let Logger = null;
+        let DateValues = null;
+        let CulaUnit, UnytValues, MonthValues, Life, World, VoCuc;
+        let sleep;
+        let ZERO;
+        let tVal = null;
+        let dateVal = null;
+        let toggleFullScreen = null;
     
-        window.onload = function() {
+        window.onload = async() => {
+
+            let reUsed = await import ("./Re-used Components.js");
+            Logger = reUsed.default;
+            sleep = reUsed.Sleep;
+            toggleFullScreen = reUsed.toggleFullScreen;
+            
+            let dTime = await import("./TimeValues.js");
+            TimeValues = dTime.default;
+
+            let daVal = await import("./DateValues.js");
+            DateValues = daVal.default;
+            
+            
+
+            let unytClan = await import("./Unyt Family.js");
+            DDAi = unytClan.DDAi;
+            UnytValues = CulaUnit = unytClan.default;
+            MonthValues = unytClan.MonthValues;
+            Life = unytClan.Life;
+            World = unytClan.World;
+            VoCuc = unytClan.VoCuc;
+
+
+            ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
+            ZERO = reUsed.ZERO;
+            STR_LEN_ZERO = reUsed.STR_LEN_ZERO;
+            KÝ_SỐ_MỘT = reUsed.KÝ_SỐ_MỘT;
+
+            Object.freeze(ZERO_PLAIN_TEXT);
+            Object.freeze(ZERO);
+            Object.freeze(STR_LEN_ZERO);
+            Object.freeze(KÝ_SỐ_MỘT);
+
+
+            // eleGioPhut = document.getElementById('time_HHMM');
+            // eleGioPhut.addEventListener('newtime_second', onnewtime_second);
+            // tVal = new TimeValues(); 
+            // tVal.addSubscribers(eleGioPhut);
+
             document.getElementById('birthYear-2').value = DateValues.convertToStandardElteDate(new Date());
             doCalculation();
         }
@@ -307,6 +351,7 @@
 
             doCalculation();
         }
+    
         
         function doCalculation() {
             /***

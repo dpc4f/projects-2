@@ -406,7 +406,7 @@ export default class CulaUnit {
     }
 
     static isValidElteYear(paramElteYear, paramElteMonth) {
-        let gregorianMonthIndex = Iteration.revertElteMonthIdx(paramElteMonth);
+        let gregorianMonthIndex = Iteration.revertElteMonthLoc(paramElteMonth);
         let bAddOneYear = gregorianMonthIndex < 2 ? true : false;
         let y = Iteration.revertElteYear(paramElteYear, bAddOneYear);
         let bValid = CulaUnit.isValidGregorianYear(y);

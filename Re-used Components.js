@@ -108,7 +108,7 @@ export function toggleFullScreen() {
 
 // 1. Helper function to check actual internet access
 // async 
-function isNetworkThrough() {
+export function isNetworkThrough() {
     // Quick check: If the browser says we are offline, we are definitely offline
     // if (!navigator.onLine) {
     //     return false;
