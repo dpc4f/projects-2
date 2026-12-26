@@ -351,10 +351,10 @@
         </div>
         <div type="text" id="DOB-5" class="dob" text-rendered>Jan 4 2007</div>
         <div type="text" id="ANI-5" class="colourAnimal old-db-record"></div>
-    </div>
-    <div class="beloved">
-        <div type="text" class="名前" text-rendered>
-            Lưu Diệc Phi <span style="color: honeydew;">Cuồng Phong</span>
+    </div> 
+    <div class="beloved old-db-record">
+        <div type="text" class="名前 old-db-record" text-rendered>
+            Lưu Diệc Phi <span style="color: honeydew;" class="old-db-record">Cuồng Phong</span>
             <img id="myImage" class="image-size image-name-card"  src="name of Yifei Liu's.png" alt="davis' wife">
             <span class="colourAnimal-17">Bướm (Ngài)</span>
             <span class="bach-ma">Mã Vương Vaklahhaka</span>
@@ -368,10 +368,10 @@
         <div class="invisible">ra là péo Phi cũng là 1 con ngựa beautiful [cuoi ngua ngua Phi] =))</div>
         <div class="hidden">[1 ~ 8][9 ~ 2] 1096 --> 8026</div>
     </div>
-        <div class="beloved old-db-record">
-        <div type="text" class="名前 old-db-record" text-rendered>范冰冰 (Fan Bingbing)</div>
-        <div type="text" id="DOB-8" class="dob fromConverted old-db-record" text-rendered>Sept 16 1981</div>
-        <div type="text" id="ANI-8" class="colourAnimal old-db-record"></div>
+        <div class="beloved ">
+        <div type="text" class="名前" text-rendered>范冰冰 (Fan Bingbing)</div>
+        <div type="text" id="DOB-8" class="dob fromConverted" text-rendered>Sept 16 1981</div>
+        <div type="text" id="ANI-8" class="colourAnimal"></div>
     </div>
     <div class="note">[gender] woman, F; man, M; etc.</div>
     <div class="note">[a taxonomy] FA, Favourite Animals</div>
@@ -465,9 +465,11 @@
             DateValues = daVal.default;
 
             
+            eleNgayThang = document.getElementById('dateWithoutTime');
+            eleNgayThang.addEventListener('newday', onnewday);
+            dateVal = new DateValues();
+            dateVal.addSubscribers(eleNgayThang);
 
-            dateVal = new DateValues(callback_date);
-            dateVal.timeTheDay();
 
             /***
              * [; nr] update the application's favicon
@@ -537,11 +539,14 @@
 
         }
 
-        function callback_date(dateVal) {
+        function onnewday(event) {
+
             let ele = document.getElementById('dateWithoutTime');
             ele.innerText = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
+        
         }
 
+    
         function periodicalUpdateDateTime_TimeStamp(bMonth = true, bDateInMonth = true, bDayInWeek = true) {
 
              /***

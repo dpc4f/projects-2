@@ -71,7 +71,7 @@ export default class DateValues {
     #subscriber = [];
 
     
-    constructor(callbackUpdateGUI = null, yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
+    constructor(yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
         if (DateValues.Helpers.isValidNumeric(yr, mt, dt) == false) return; // invalid parameters
         
@@ -128,18 +128,18 @@ export default class DateValues {
         
         // logger.SetLogLevel(LogLevel.DEBUG);
         // if (callbackUpdateGUI) {
-        //     this.refreshGUIOnTomorrow();
+            this.informWatchersOnTomorrowArrives();
         // }
 
     }
 
-    addSubscriber(object) {
+    addSubscribers(object) {
         if (!object) return;
         this.#subscriber.push(object);
     }
 
-    notifySubscriber() {
-        this.#subscriber.foreach((s) => 
+    notifySubscribers() {
+        this.#subscriber.forEach((s) => 
         {
             s.dispatchEvent(new CustomEvent('newday'));
         });
@@ -170,19 +170,19 @@ export default class DateValues {
         return [ret, theCUInValidation];
     }
 
-    async refreshGUIOnTomorrow(callback) {
+    async informWatchersOnTomorrowArrives() {
          let duration = await this.#timeVal.remainingTimeTillEndOfTheDay(TimeValues.Constants.FreshTimeLevels.LevelThree) 
                         + TimeValues.Constants.WAN_MINUTE_IN_SECONDS * TimeValues.Constants.WAN_SECOND_IN_MILLISECONDS; // 1 minute added
 
-        this.#logger.logInfor('time to possibly update GUI 4, Elte Calendar: ' + duration.toString());
+        this.#logger.logInfor('time to possibly notify subscribers, e.g Elte Calendar: ' + duration.toString());
                         
         setTimeout(async () => {
 
-            // setInterval(async () => {
-            //     await this.timeTheDay(true);
-            //     MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
-            //     callback(this);
-            // }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
+            setInterval(async () => {
+                await this.timeTheDay();
+                MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
+                notifySubscribers();
+            }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
             
             // this.#firstTimeCalledBySetTimeOut = true;
 
@@ -190,11 +190,9 @@ export default class DateValues {
              * [; nr] check this again; seems that it's ahead of the time 2 minutes therefore callback won't change the GUI
              * 
              */ // --> done
-            // await this.timeTheDay(true); // will be run @the beginning of the next day's
-            // MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
-            // callback(this);
-
-            notifySubscriber();
+            await this.timeTheDay(); // will be run @the beginning of the next day's
+            MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
+            notifySubscribers();
         }, duration);
 
         
@@ -694,7 +692,7 @@ export default class DateValues {
       */
 
     async timeTheDay() {
-        // this.#logger.logInfor("timeTheDay gets called");
+        this.#logger.logInfor("timeTheDay gets called");
 
         /***
          * [; nr] fix a bug on this fetch() funtion
@@ -724,7 +722,7 @@ export default class DateValues {
 
             await doWaiting(this.#logger);
 
-            if (strDate) { // bSuccess == true
+            if (strDate) { // bDateMeasured == true
                 const Heredate = new Date(strDate);
                 this.#hdyIdx = Heredate.getDay();
                 this.#hdtIdx = Heredate.getDate();
@@ -740,7 +738,7 @@ export default class DateValues {
 
             // This catches the "Failed to fetch" error gracefully
             // console.error('Network error or CORS issue occurred:', error);
-            this.#logger.logInfor('Use the day of current_year as a replacement ...');
+            this.#logger.logInfor('Error!! Use the day of current_year as a replacement ...');
 
         } finally {
 
@@ -755,8 +753,6 @@ export default class DateValues {
                 this.#bDateMeasured = true;
                 this.useDefaultValues();
             }
-
-            // this.paintTheUI();
         }
     }
  

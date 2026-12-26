@@ -78,8 +78,6 @@ export default class TimeValues {
             default:
                 break;
         }
-
-        
     }
 
     async initializeLogging() {
@@ -144,8 +142,6 @@ export default class TimeValues {
             this.Minute = parseInt(mm);
             this.Second = parseInt(ss);
 
-            this.#callback && (this.#callback(this));
-
             return;
         }
         catch (error) 
@@ -154,7 +150,7 @@ export default class TimeValues {
             // This catches the "Failed to fetch" error gracefully
             // console.error('Network error or CORS issue occurred:', error);
         
-            this.#logger && (this.#logger.logInfor('Use the time queried from Windows OS as a replacement ...'));
+            this.#logger && this.#logger.logInfor('Use the time queried from Windows OS as a replacement ...');
             
         }
         finally 
@@ -168,17 +164,11 @@ export default class TimeValues {
             // clearTimeout(timeout);
 
             if (strJsonThoiGian === TimeValues.ERROR) {
-                this.#logger && (this.#logger.logInfor("[timeTheRecentMoment] finally block - use default values!"));
-
+                this.#logger && this.#logger.logInfor("[timeTheRecentMoment] finally block - use default values!");
                 this.useDefaultValues();
-                this.#callback && (this.#callback(this));
             }
         }
     }
-
-       
-       
-
 
     static isValidGioPhut(hour, minute, second) {
         let ret = true;
