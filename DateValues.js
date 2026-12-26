@@ -83,8 +83,9 @@ export default class DateValues {
         if (yr == DateValues.USE_HERE_DAY) { // == 0
 
             this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(DateValues.#Now));
-            this.timeTheDay(); // use Here Date Values     
-          
+            this.timeTheDay(); // use Here Date Values by contacting time server
+            
+            this.informWatchersOnTomorrowArrives();   
         } else {
             /* use Set Date Values */
 
@@ -122,14 +123,6 @@ export default class DateValues {
         // sleep(500).then(() => callbackUpdateGUI ? this.paintTheUI() : NO_OP);
         
         
-
-        // this.#logger.logInfor("time has been acquired <-- " + this.#bDateMeasured .toString());
-        
-        // logger.SetLogLevel(LogLevel.DEBUG);
-        // if (callbackUpdateGUI) {
-            this.informWatchersOnTomorrowArrives();
-        // }
-
     }
 
     addSubscribers(object) {
@@ -140,7 +133,7 @@ export default class DateValues {
     notifySubscribers() {
         this.#subscriber.forEach((s) => 
         {
-            s.dispatchEvent(new CustomEvent('newday'));
+            s.dispatchEvent(new CustomEvent('now_time'));
         });
     }
 
@@ -166,7 +159,7 @@ export default class DateValues {
             ret = this.isValidGregorianSoleDate(dtIndex, mtLocation, theCUInValidation);
         }
         
-        return [ret, theCUInValidation];
+        return [...ret, theCUInValidation];
     }
 
     async informWatchersOnTomorrowArrives() {
@@ -604,7 +597,7 @@ export default class DateValues {
             digiYear--;
         }
 
-        let dateVal = new DateValues(null, digiYear, monthLoc, soleDate);
+        let dateVal = new DateValues(digiYear, monthLoc, soleDate);
 
         return CulaUnit.getDateValuesTimeStamp(dateVal);
     }
@@ -752,6 +745,8 @@ export default class DateValues {
                 this.#bDateMeasured = true;
                 this.useDefaultValues();
             }
+
+            this.notifySubscribers();
         }
     }
  

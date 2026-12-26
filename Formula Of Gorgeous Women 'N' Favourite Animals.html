@@ -356,14 +356,14 @@
         <div type="text" class="名前 old-db-record" text-rendered>
             Lưu Diệc Phi <span style="color: honeydew;" class="old-db-record">Cuồng Phong</span>
             <img id="myImage" class="image-size image-name-card"  src="name of Yifei Liu's.png" alt="davis' wife">
-            <span class="colourAnimal-17">Bướm (Ngài)</span>
-            <span class="bach-ma">Mã Vương Vaklahhaka</span>
+            <span class="colourAnimal-17 old-db-record">Bướm (Ngài)</span>
+            <span class="bach-ma old-db-record">Mã Vương Vaklahhaka</span>
         </div>
         <div class="hidden invisible">
             ai nghèo nghèo ko có tiền Phi mới iu; còn ai giàu Phi ko có iu .. hahah ...
         </div>
-        <div type="text" id="DOB-7" class="dob" text-rendered>Aug 25 1987</div>
-        <div type="text" id="ANI-7" class="colourAnimal"></div>
+        <div type="text" id="DOB-7" class="dob old-db-record" text-rendered>Aug 25 1987</div>
+        <div type="text" id="ANI-7" class="colourAnimal old-db-record"></div>
         <div class="hidden">David, Mã Hài Cung</div>
         <div class="invisible">ra là péo Phi cũng là 1 con ngựa beautiful [cuoi ngua ngua Phi] =))</div>
         <div class="hidden">[1 ~ 8][9 ~ 2] 1096 --> 8026</div>
@@ -429,6 +429,9 @@
             
             let dTime = await import("./TimeValues.js");
             TimeValues = dTime.default;
+
+            let daVal = await import("./DateValues.js");
+            DateValues = daVal.default;
             
             
 
@@ -441,9 +444,6 @@
             VoCuc = unytClan.VoCuc;
 
 
-            
-            
-            
             ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
             ZERO = reUsed.ZERO;
             STR_LEN_ZERO = reUsed.STR_LEN_ZERO;
@@ -460,16 +460,7 @@
             tVal = new TimeValues(); 
             tVal.addSubscribers(eleGioPhut);
 
-            
-            let daVal = await import("./DateValues.js");
-            DateValues = daVal.default;
-
-            
-            eleNgayThang = document.getElementById('dateWithoutTime');
-            eleNgayThang.addEventListener('newday', onnewday);
-            dateVal = new DateValues();
-            dateVal.addSubscribers(eleNgayThang);
-
+           
 
             /***
              * [; nr] update the application's favicon
@@ -520,15 +511,18 @@
             aLife = new Life(document.getElementById('DOB-7').innerText);
             aLife = new Life(document.getElementById('DOB-7').innerText)
             document.getElementById('ANI-7').innerHTML = aLife.exchangeToAnimalByLunar()
-                + ` / <span class='bear'>Bear</span>`
-                + ` / <span class='diec-phi'>Cheetah</span>`
-                + ` / <span class='quail'>Quail</span>`
-                + ` / <span class='colourAnimal'>Lion</span>`; /* specially 4, Yifei Liu */
+            ; /* specially 4, Yifei Liu */
             
             aLife = new Life(document.getElementById('DOB-8').innerText);
             document.getElementById('ANI-8').innerHTML = aLife.exchangeToAnimalByLunar();
 
-            periodicalUpdateDateTime_TimeStamp();
+
+            eleNgayThang = document.getElementById('dateWithoutTime');
+            eleNgayThang.addEventListener('now_time', onnow_time);
+            dateVal = new DateValues();
+            dateVal.addSubscribers(eleNgayThang);
+            dateVal.timeTheDay();
+
             modifyOldDBRecordToAdhereToBackgroundColour();
         }
 
@@ -539,7 +533,7 @@
 
         }
 
-        function onnewday(event) {
+        function onnow_time(event) {
 
             let ele = document.getElementById('dateWithoutTime');
             ele.innerText = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
