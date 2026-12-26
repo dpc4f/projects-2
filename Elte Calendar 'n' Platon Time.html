@@ -588,6 +588,13 @@
             await tVal.timeTheRecentMoment();
         }
 
+         function onnewtime_second(event) {
+            
+            let ele = document.getElementById('time_HHMM');
+            ele.textContent = `${tVal.formatTime()}`;
+
+        }
+
         // refresh every second
         function updatePlatonTime(timeVal) {
             // oxakaSeoulTime = 
@@ -610,7 +617,7 @@
         async function updateToHereDate() {      
             // if (!dateVal) {
                 dateVal = new DateValues();
-                dateVal.addSubscriber(calendarContain);
+                dateVal.addSubscribers(calendarContain);
             // } else {
             //    await dateVal.timeTheDay();
             // }
@@ -931,7 +938,7 @@
             
             initializePlatonTime();
             await updateToHereDate();
-            await updateTimeToHereMoment();
+            await updateTimeToHereMoment(new TimeValues());
             renderDateShiftVarieties();
 
             
@@ -939,9 +946,7 @@
             // th.addEventListener('click', changeMonth);
 
             let btnFullScreen = document.getElementById("full-screen-btn");
-            btnFullScreen.addEventListener('click', toggleFullScreen);
-
-
+            btnFullScreen.addEventListener('click', toggleFullScreen);         
         };
 
 
@@ -950,13 +955,22 @@
             tVal.updateTimeWithIntervalOneSecond();
         }
 
+        function onnewtime_second(event) {
+            
+            // let ele = document.getElementById('time_HHMM');
+            event.target.textContent = `${timeVal.formatTime(ZERO, true)}`;
+
+        }
       
 
-        function updateTimeToHereMoment() {
-            if (tVal) {
-                tVal.CallBack = updatePlatonTime;
-                tVal.timeTheRecentMoment();
-            }
+        let timeVal = null;
+        function updateTimeToHereMoment(tVal) {
+            
+            tVal ? timeVal = tVal : timeVal = new TimeValues();
+            
+            dacetPlural = document.getElementById('dustin-plural');
+            dacetPlural.addEventListener('newtime_second', onnewtime_second);
+            timeVal.addSubscribers(dacetPlural);
         }
     
 
