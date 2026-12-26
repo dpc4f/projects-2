@@ -498,10 +498,26 @@
         </div>
     </div>
 
+
+
     <script>
+ 
+        let ZERO_PLAIN_TEXT;
+        // const ZERO = 0;
+        let STR_LEN_ZERO;
+        let KÝ_SỐ_MỘT;
 
-       
 
+        let TimeValues = null;
+        let DDAi = null;
+        let Logger = null;
+        let DateValues = null;
+        let CulaUnit, UnytValues, MonthValues, Life, World, VoCuc;
+        let sleep;
+        let ZERO;
+        let tVal = null;
+        let dateVal = null;
+      
                     
 
         // Import name and age
@@ -551,11 +567,7 @@
          * 
          */ // --> use mouse event onmousedown instead of onclick && saw that the issue couldn't happen
 
-         
-        let tVal = null;
-        let dateVal = null;
-        const ZERO = 0;
-        
+      
 
     
 
@@ -680,7 +692,7 @@
             }
         }
 
-        let fullMoonSoleDateIndex = ZERO;
+        
         async function renderCalendar(dateVal, bHereDate = true) {
             let year = dateVal.DigitalYear;
             let month = dateVal.MonthLocation;
@@ -691,6 +703,7 @@
             let recentDigiYear = DateValues.getYearNumberOnly(RecentDate);
             let recentMonthLoc = RecentDate.getMonth();
             let bRecentMonth = ((year == recentDigiYear && month == recentMonthLoc) || bHereDate);
+            let fullMoonSoleDateIndex = ZERO;
 
             if (year == null || month == null || suffixStr == null || recentDigiYear == null) 
                 return;
@@ -870,17 +883,8 @@
         }
 
         
-       
-        let TimeValues = null;
-        let DDAi = null;
-        let Logger = null;
-        let DateValues = null;
-        let CulaUnit, UnytValues, MonthValues, Life, World, VoCuc;
-        let sleep;
-
-
-
         window.onload = async () => {
+            
             let dTime = await import("./TimeValues.js");
             TimeValues = dTime.default;
             
@@ -895,15 +899,27 @@
             VoCuc = unytClan.VoCuc;
 
 
+            
             let reUsed = await import ("./Re-used Components.js");
             Logger = reUsed.default;
             sleep = reUsed.Sleep;
+            
+            ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
+            ZERO = reUsed.ZERO;
+            STR_LEN_ZERO = reUsed.STR_LEN_ZERO;
+            KÝ_SỐ_MỘT = reUsed.KÝ_SỐ_MỘT;
 
+            Object.freeze(ZERO_PLAIN_TEXT);
+            Object.freeze(ZERO);
+            Object.freeze(STR_LEN_ZERO);
+            Object.freeze(KÝ_SỐ_MỘT);
+
+
+            
             let daVal = await import("./DateValues.js");
             DateValues = daVal.default;
 
             
-
             initializePlatonTime();
             await updateToHereDate();
             renderDateTimeVarieties();
