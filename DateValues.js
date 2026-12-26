@@ -400,8 +400,6 @@ export default class DateValues {
         return sf;
     }
 
-
-
     static isValidGregorianMonth(paramMonth) {
         return 0 <= paramMonth && paramMonth < DateValues.Constants.ONE_YEAR_IN_MONTHS;
     }
@@ -419,7 +417,7 @@ export default class DateValues {
         if (arrayDOBStr.length < 3) {
             errorMsg = 'Please use the format "M1 27 current_year+6"';
             bValid = false;
-        } else if ((elteMonth = DateValues.getElteFromElteMonth(arrayDOBStr[0])) == DateValues.ERROR) {
+        } else if ((elteMonth = DateValues.getElteLocFromElteMonth(arrayDOBStr[0])) == DateValues.ERROR) {
             errorMsg = 'Wrong Elte month entered';
             bValid = false;
         } else {
@@ -448,7 +446,7 @@ export default class DateValues {
         return ret;
     }
 
-    static getElteFromElteMonth(elteMonth) {
+    static getElteLocFromElteMonth(elteMonth) {
 
         /***
          * if year then Year No
@@ -456,7 +454,7 @@ export default class DateValues {
          * if day then Day Index
          * if week then Week No <-- yes we don't use Week Index !!
          * --> [month, month being displayed in string data type] if month then Month Index OR Month No .?
-         * --> therefore; name the method, 'getElteFromElteMonth()' which will return position of the month in year 
+         * --> therefore; name the method, 'getElteLocFromElteMonth()' which will return position of the month in year 
          * 
          */
 

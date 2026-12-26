@@ -378,7 +378,7 @@ export default class CulaUnit {
     static revertElteMonthYear(elteStr) { // to become Gregorian month 'N' year
         let arr = elteStr.trim().split(/\s+/);
         
-        let m = DateValues.getElteFromElteMonth(arr[0]);
+        let m = DateValues.getElteLocFromElteMonth(arr[0]);
         if (m === -1 || arr.length < 3) {
             console.log('Please use the format "Duo 17 current_year+6"');
             return;
@@ -472,7 +472,7 @@ export default class CulaUnit {
     }
 
     static revertElteMonthLoc(elteMonthStr) {
-        const idx = DateValues.getElteFromElteMonth(elteMonthStr);
+        const idx = DateValues.getElteLocFromElteMonth(elteMonthStr);
 
         return (idx + 2) % DateValues.Constants.ONE_YEAR_IN_MONTHS;
     }
@@ -754,7 +754,7 @@ export class Life {
         }
 
         const arr = this.#cdob.trim().split(/\s+/);
-        const m = DateValues.getElteFromElteMonth(arr[0]);
+        const m = DateValues.getElteLocFromElteMonth(arr[0]);
 
         if (m === -1 || arr.length < 3) {
             return [Life.ERROR, 'Please use the format "M11 1 current_year±N"'];
