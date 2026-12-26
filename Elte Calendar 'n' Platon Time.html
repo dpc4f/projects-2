@@ -895,7 +895,8 @@
 
         }
 
-        
+        let timeVal = null;
+
         window.onload = async () => {
 
             let reUsed = await import ("./Re-used Components.js");
@@ -934,13 +935,13 @@
             
             let daVal = await import("./DateValues.js");
             DateValues = daVal.default;
+            await updateToHereDate();
 
             
-            initializePlatonTime();
-            await updateToHereDate();
-            await updateTimeToHereMoment(new TimeValues());
-            renderDateShiftVarieties();
+            timeVal = new TimeValues(); 
+            initializePlatonTime(timeVal);
 
+            renderDateShiftVarieties();
             
             // let th = document.getElementById('th-aten');
             // th.addEventListener('click', changeMonth);
@@ -949,33 +950,35 @@
             btnFullScreen.addEventListener('click', toggleFullScreen);         
         };
 
+        function initializePlatonTime(tVal) {
+            if (!tVal) tVal = new TimeValues();
 
-        function initializePlatonTime() {
-            tVal = new TimeValues(true, updatePlatonTime);
-            tVal.updateTimeWithIntervalOneSecond();
+            dacetPlural = document.getElementById('dustin-plural');
+            dacetPlural.addEventListener('newtime_second', onnewtime_second);
+            tVal.addSubscribers(dacetPlural);
+            
+            beijing = document.getElementById('beijing');
+            beijing.addEventListener('newtime_second', onnewtime_second_beijing);
+            tVal.addSubscribers(beijing);
         }
 
         function onnewtime_second(event) {
-            
-            // let ele = document.getElementById('time_HHMM');
             event.target.textContent = `${timeVal.formatTime(ZERO, true)}`;
-
         }
-      
 
-        let timeVal = null;
-        function updateTimeToHereMoment(tVal) {
-            
-            tVal ? timeVal = tVal : timeVal = new TimeValues();
-            
-            dacetPlural = document.getElementById('dustin-plural');
-            dacetPlural.addEventListener('newtime_second', onnewtime_second);
-            timeVal.addSubscribers(dacetPlural);
+        function onnewtime_second_beijing(event) {
+            event.target.textContent = `${timeVal.formatTime(1, true)}`; // GMT+8 <-- one hour added
         }
-    
+        
+        function updateTimeToHere() {
+            if (!timeVal) return;
+            
+            timeVal.timeTheRecent();
+        }
 
-        window.addEventListener('blur', updateTimeToHereMoment);
-        window.addEventListener('focus', updateTimeToHereMoment);
+        window.addEventListener('blur', updateTimeToHere);
+        window.addEventListener('focus', updateTimeToHere);
+
         calendarContain.addEventListener('newDay', updateToHereDate);
        
     
