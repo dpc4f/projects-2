@@ -210,6 +210,10 @@ export default class DateValues {
         return this.#helpers;
     }
 
+    get isAdditionalYear() {
+        return this.#mtIdx < 2;
+    }
+
     addSubscribers(object) {
         if (!object) return;
         this.#subscriber.push(object);
@@ -579,10 +583,10 @@ export default class DateValues {
      * gregorian month will use denote, 'monthLocation'
      * 
      */
-    static #getElteMonthThroughElte(elteMonthLocation, form = Iteration.FULL_FORM_DATE) {
+    static #getElteMonthThroughElte(elteMonthLoc, form = Iteration.FULL_FORM_DATE) {
         let ret = '';
 
-        switch (elteMonthLocation) {
+        switch (elteMonthLoc) {
             case 0:
                 ret = form == Iteration.FULL_FORM_DATE ? 'Athen' : (form == Iteration.MID_FORM_DATE ? 'At' : 'a');
                 break;
@@ -648,7 +652,7 @@ export default class DateValues {
 
         let date = null;
 
-        if (dateStr !== '' && dateStr !== undefined && dateStr !== null) {
+        if (typeof dateStr === 'string') {
             date = new Date(dateStr);
         } else {
             date = new Date();
@@ -659,17 +663,17 @@ export default class DateValues {
             return;
         }
 
-        let monthLoc = date.getMonth();
+        let monthLocation = date.getMonth();
         let soleDate = date.getDate();
         let digiYear = DateValues.getYearNumberOnly(date);
 
         if (bFromDavid == true) {
             digiYear -= 4;
-        } else if (monthLoc < 2) { // month is Jan OR Feb
+        } else if (monthLocation < 2) { // month is Jan OR Feb
             digiYear--;
         }
 
-        let dateVal = new DateValues(digiYear, monthLoc, soleDate);
+        let dateVal = new DateValues(digiYear, monthLocation, soleDate);
 
         return CulaUnit.getDateValuesTimeStamp(dateVal);
     }
@@ -720,10 +724,6 @@ export default class DateValues {
         const strDate = DateValues.createDateStrFromGregorian(yearNo, monthLoc, soleDateIndex);
 
         return await MonthValues.requestLunarValues(strDate);
-    }
-
-    get isAdditionalYear() {
-        return this.#mtIdx < 2;
     }
 
     getElteDateWithElteMonthProvided(elteMonth) {
