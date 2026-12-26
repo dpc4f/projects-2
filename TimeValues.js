@@ -29,8 +29,9 @@ export default class TimeValues {
     // #freshTimeLevels;
 
     #logger;
+    #subscribers = [];
 
-    constructor(bEnableLogging = true, updatePlatonTime = null) { 
+    constructor(bEnableLogging = true) { 
         /***
          * [Request 4 Comments]
          * @recent time due to not necessary to set TimeValues therefore leave the ctor as it is
@@ -43,20 +44,42 @@ export default class TimeValues {
          * 
          */ // --> done
   
-        this.#callback = updatePlatonTime;
+        // this.#callback = updatePlatonTime;
         this.idcb = null;
         
         this.useDefaultValues(); // use default values needed 4 logging feature to work; although it might not a correct time value
         
-        if (bEnableLogging) {
-            setTimeout(() => this.initializeLogging(), 100); // init logger after Timevalues' ctor .1 second
-        } else {
-            setTimeout(() => this.timeTheRecentMoment(), 100); // otherwise measure the time in .1 second
-        }
+        // if (bEnableLogging) {
+        //     setTimeout(() => this.initializeLogging(), 100); // init logger after Timevalues' ctor .1 second
+        // }
+        
+        this.timeTheRecent(); // otherwise measure the time in .1 second
+       
+
+
+
         
         // periodically sync local time w/ time server
         setInterval(() => this.timeTheRecentMoment(), TimeValues.Constants.CANH_GIỜ_TÍNH_THEO_MIÊU_LY_GIÂY);
 
+    }
+
+    async timeTheRecent(duration = 1) { // 1, second; 2, minute; 3, hour; 0, CANH_GIỜ
+        this.timeTheRecentMoment();
+        switch (duration) {
+            case 1:
+                this.updateTimeWithIntervalOneSecond();
+            break;
+        
+            case 2:
+                this.updateTimeWithIntervalOneMinute();
+                break;
+        
+            default:
+                break;
+        }
+
+        
     }
 
     async initializeLogging() {
@@ -67,7 +90,17 @@ export default class TimeValues {
 
     }
 
+    addSubscribers(object) {
+        if (!object) return;
+        this.#subscribers.push(object);
+    }
 
+    notifySubscribers() {
+        this.#subscribers.forEach((s) => 
+        {
+            s.dispatchEvent(new CustomEvent('newtime_second'));
+        });
+    }
     /***
      * [; nr] check how to use async / await appropriately
      * 
@@ -142,6 +175,10 @@ export default class TimeValues {
             }
         }
     }
+
+       
+       
+
 
     static isValidGioPhut(hour, minute, second) {
         let ret = true;
@@ -251,7 +288,8 @@ export default class TimeValues {
             }
         }
         
-        if (this.#callback) this.#callback(this);
+        // notify subscribers
+        this.notifySubscribers();
     }
 
     increaseMinute() {

@@ -417,6 +417,7 @@
         let tVal = null;
         let dateVal = null;
         let toggleFullScreen = null;
+        let eleGioPhut = null;
         
 
         window.onload = async function () {
@@ -454,11 +455,16 @@
             Object.freeze(KÝ_SỐ_MỘT);
 
 
+            eleGioPhut = document.getElementById('time_HHMM');
+            eleGioPhut.addEventListener('newtime_second', onnewtime_second);
+            tVal = new TimeValues(); 
+            tVal.addSubscribers(eleGioPhut);
+
             
             let daVal = await import("./DateValues.js");
             DateValues = daVal.default;
 
-            updateTimeToRecentMoment();
+            
 
             dateVal = new DateValues(callback_date);
             dateVal.timeTheDay();
@@ -524,9 +530,11 @@
             modifyOldDBRecordToAdhereToBackgroundColour();
         }
 
-        function callback_time(timeVal) {
+        function onnewtime_second(event) {
+            
             let ele = document.getElementById('time_HHMM');
-            ele.textContent = `${timeVal.formatTime()}`;
+            ele.textContent = `${tVal.formatTime()}`;
+
         }
 
         function callback_date(dateVal) {
@@ -559,9 +567,9 @@
             // recursive(callback_date); // date timestamp
             // updateTimeWithIntervalOneMinute(callback_time); // time timestamp
             
-            let tVal = new TimeValues(callback_time);
-            tVal.timeTheRecentMoment();
-            tVal.updateTimeWithIntervalOneMinute(callback_time);
+            // let tVal = new TimeValues(true, callback_time);
+            // tVal.timeTheRecentMoment();
+            // tVal.updateTimeWithIntervalOneMinute(callback_time);
         }
 
         function recursive(callback) {
@@ -657,22 +665,19 @@
             return targetDate;
         }
 
-        function updateTimeToRecentMoment() {
-            if (tVal) {
-                tVal.clearTimerId();
-            }
+        // function updateTimeToRecentMoment() {
+        //     if (tVal) {
+        //         tVal.clearTimerId();
+        //     }
 
 
-            /***
-             * [; nr] fix a bug when passing paramemter of logging through ctor of tVal's 
-             * 
-             */
-            tVal = new TimeValues(callback_time); 
+        //     /***
+        //      * [; nr] fix a bug when passing paramemter of logging through ctor of tVal's 
+        //      * 
+        //      */
+            
 
-
-            tVal.timeTheRecentMoment();
-            tVal.updateTimeWithIntervalOneMinute();
-        }
+        // }
 
         /***
          * [; nr] check the case in that date is missing if netwok can't be accessed
@@ -684,8 +689,8 @@
         applyTransparentBlend('#myImage', '#bodyTage', 0.56);
         modifyOldDBRecordToAdhereToBackgroundColour();
 
-        window.addEventListener('focus', periodicalUpdateDateTime_TimeStamp);
-        window.addEventListener('blur', periodicalUpdateDateTime_TimeStamp);
+        // window.addEventListener('focus', periodicalUpdateDateTime_TimeStamp);
+        // window.addEventListener('blur', periodicalUpdateDateTime_TimeStamp);
 
         
 
