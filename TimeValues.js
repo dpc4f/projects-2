@@ -1,5 +1,7 @@
 
 import Logger from './Re-used Components.js'
+import { Sleep } from './Re-used Components.js'
+import DateValues from './DateValues.js'
 
 // const sleep = milliseconds => {
 //             return new Promise(resolve => setTimeout(resolve, milliseconds));
@@ -21,7 +23,6 @@ export default class TimeValues {
 
     static ERROR = Number.MIN_SAFE_INTEGER; // in fact; define constant(s)
 
-    #callback = null;
     #h = null;
     #m = null;
     #s = null;
@@ -30,6 +31,8 @@ export default class TimeValues {
 
     #logger;
     #subscribers = [];
+
+    #timeIsReady = false;
 
     constructor(bEnableLogging = true) { 
         /***
@@ -49,23 +52,27 @@ export default class TimeValues {
         
         this.useDefaultValues(); // use default values needed 4 logging feature to work; although it might not a correct time value
         
-        // if (bEnableLogging) {
-        //     setTimeout(() => this.initializeLogging(), 100); // init logger after Timevalues' ctor .1 second
-        // }
+        if (bEnableLogging) {
+            this.initializeLogging(); // init logger after Timevalues' ctor .1 second
+        }
         
         this.timeTheRecent(); // otherwise measure the time in .1 second
        
+        void (async () => {
+            while (!this.#h) {
+                await Sleep(500);
+            }
 
-
-
-        
-        // periodically sync local time w/ time server
-        setInterval(() => this.timeTheRecentMoment(), TimeValues.Constants.CANH_GIỜ_TÍNH_THEO_MIÊU_LY_GIÂY);
+            // periodically sync local time w/ time server
+            setInterval(() => this.timeTheRecentMoment(), TimeValues.Constants.CANH_GIỜ_TÍNH_THEO_MIÊU_LY_GIÂY);
+        })();
 
     }
 
     async timeTheRecent(duration = 1) { // 1, second; 2, minute; 3, hour; 0, CANH_GIỜ
-        this.timeTheRecentMoment();
+        await this.timeTheRecentMoment();
+        
+
         switch (duration) {
             case 1:
                 this.updateTimeWithIntervalOneSecond();
@@ -80,9 +87,9 @@ export default class TimeValues {
         }
     }
 
-    async initializeLogging() {
+    initializeLogging() {
         
-        await this.timeTheRecentMoment(); // this will have value for being used when assigning it to the Singleton logger
+        //await this.timeTheRecentMoment(); // this will have value for being used when assigning it to the Singleton logger
         this.#logger = Logger.getLogger();
         this.#logger.TimeVal = this;
 
@@ -115,8 +122,9 @@ export default class TimeValues {
         let strJsonThoiGian = TimeValues.ERROR;
         
         try {
-
+            this.#h = null;
             let response = await fetch('http://localhost:8080/api/TimeRequester');  
+            
             if (!response.ok) {
                 throw new Error(`HTTP Error: ${response.status}`);
             }
@@ -293,7 +301,8 @@ export default class TimeValues {
             }
         }
 
-        if (this.#callback) this.#callback(this);
+         // notify subscribers
+        this.notifySubscribers();
     }
 
     updateTimeWithIntervalOneSecond() { // for time value; in HH:MM:SS
@@ -340,10 +349,6 @@ export default class TimeValues {
             this.idcb = setInterval(() => this.increaseMinute(), TimeValues.Constants.WAN_MINUTE_IN_MILLISECONDS);
             this.increaseMinute(); // doesn't cost much
         }, RemainingOfHereMinuteInMilliseconds + 12); // 12 milli-seconds added
-    }
-
-    set CallBack(f) {
-        this.#callback = f;
     }
 
     get Hour() {
