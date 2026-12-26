@@ -583,22 +583,12 @@
          * 
          */ // --> done
 
-        async function updateToHereTime() {
-            tVal = new TimeValues(true, updatePlatonTime);
-            await tVal.timeTheRecentMoment();
-        }
-
-         function onnewtime_second(event) {
-            
-            let ele = document.getElementById('time_HHMM');
-            ele.textContent = `${tVal.formatTime()}`;
-
-        }
 
         // refresh every second
         function updatePlatonTime(timeVal) {
             // oxakaSeoulTime = 
             document.getElementById('oxaka-seoul').textContent = `${timeVal.formatTime(6, true)}`; // +5 --> +6 (GMT+7+6)
+            // --> ram down this city 'til the time of DST back to +5 [Du 4 cur_yea+7]
             
             // let beijingTime = 
             document.getElementById('beijing').textContent = `${timeVal.formatTime(1, true)}`; // +1
@@ -950,21 +940,56 @@
             btnFullScreen.addEventListener('click', toggleFullScreen);         
         };
 
+        function onnewtime_second_param(target, hoursAdded) {
+            //event.target.textContent = `${timeVal.formatTime(hoursAdded, true)}`;
+            target.textContent = `${timeVal.formatTime(hoursAdded, true)}`;
+        }
+
+        function createHandler(addedHours) {
+            // Event handler
+            return function (event) {
+                onnewtime_second_param(event.target, addedHours);
+            };
+        }
+
         function initializePlatonTime(tVal) {
             if (!tVal) tVal = new TimeValues();
 
-            dacetPlural = document.getElementById('dustin-plural');
-            dacetPlural.addEventListener('newtime_second', onnewtime_second);
-            tVal.addSubscribers(dacetPlural);
             
+
+            dacetPlural = document.getElementById('dustin-plural');
+            tVal.addSubscribers(dacetPlural);
+            dacetPlural.addEventListener('newtime_second', createHandler(ZERO));
+            
+            let addedHours = 1;
+
             beijing = document.getElementById('beijing');
-            beijing.addEventListener('newtime_second', onnewtime_second_beijing);
             tVal.addSubscribers(beijing);
+            beijing.addEventListener('newtime_second', createHandler(addedHours));
+            
+            galway = document.getElementById('galway');
+            tVal.addSubscribers(galway);
+            addedHours = -6
+            galway.addEventListener('newtime_second', createHandler(addedHours));
+            
+            matxkva = document.getElementById('dmitry');
+            tVal.addSubscribers(matxkva);
+            addedHours = -4;
+            matxkva.addEventListener('newtime_second', createHandler(addedHours));
+            // }
+            
+            
+            // tVal.addSubscribers(beijing);
+
+            // galway = document.getElementById('galway');
+            // onnewtime_second.apply(beijing, 1);
+            
+            
+            // onnewtime_second.apply(galway, -6);
+
         }
 
-        function onnewtime_second(event) {
-            event.target.textContent = `${timeVal.formatTime(ZERO, true)}`;
-        }
+        
 
         function onnewtime_second_beijing(event) {
             event.target.textContent = `${timeVal.formatTime(1, true)}`; // GMT+8 <-- one hour added

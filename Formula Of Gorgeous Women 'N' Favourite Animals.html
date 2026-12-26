@@ -542,6 +542,14 @@
         
         }
 
+        window.addEventListener('focus', updateTimeToHere);
+
+        function updateTimeToHere() {
+            if (!tVal) return;
+            
+            tVal.timeTheRecent();
+        }
+
     
         function periodicalUpdateDateTime_TimeStamp(bMonth = true, bDateInMonth = true, bDayInWeek = true) {
 
