@@ -807,7 +807,7 @@
          * 
          */ // --> done
 
-        function renderDateTimeVarieties() {
+        function renderDateShiftVarieties() {
             const infor = document.getElementById("dateWithoutTime");
             let form = UnytValues.SHORT_FORM_DATE;
             // dateValue.getDuration4SwitchingDateForms(); // temporarily increase to a big amount to test updating GUI when tomorrow comes
@@ -931,7 +931,8 @@
             
             initializePlatonTime();
             await updateToHereDate();
-            renderDateTimeVarieties();
+            await updateTimeToHereMoment();
+            renderDateShiftVarieties();
 
             
             // let th = document.getElementById('th-aten');

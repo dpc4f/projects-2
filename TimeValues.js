@@ -102,7 +102,7 @@ export default class TimeValues {
             /***
              * [; nr] check why there's no log message from timeTheRecentMoment
              * 
-             */
+             */ // --> done
 
             this.#logger && (this.#logger.logInfor("Response from DLL: " + gioPhut, true, 'timeTheRecentMoment'));
             

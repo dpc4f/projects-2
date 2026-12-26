@@ -396,19 +396,72 @@
     </div>
     <div class="infor currentYear" hidden>current_year, 2020</div>
     <div hidden>3 vợ yêu tạo thế liên hoàn địch quân khó lòng công phá</div>
-    
 
-    <script src="TimeValues.js"></script>
-    <script src="DateValues.js"></script>
-    <script src='Re-used Components.js'></script>
-    <script src='Unyt Family.js'></script>
 
     <script>
 
         let CurrentDateStr = '';
+        let ZERO_PLAIN_TEXT;
+        // const ZERO = 0;
+        let STR_LEN_ZERO;
+        let KÝ_SỐ_MỘT;
+
+
+        let TimeValues = null;
+        let DDAi = null;
+        let Logger = null;
+        let DateValues = null;
+        let CulaUnit, UnytValues, MonthValues, Life, World, VoCuc;
+        let sleep;
+        let ZERO;
+        let tVal = null;
+        let dateVal = null;
+        let toggleFullScreen = null;
         
 
-        window.onload = function () {
+        window.onload = async function () {
+
+            let reUsed = await import ("./Re-used Components.js");
+            Logger = reUsed.default;
+            sleep = reUsed.Sleep;
+            toggleFullScreen = reUsed.toggleFullScreen;
+            
+            let dTime = await import("./TimeValues.js");
+            TimeValues = dTime.default;
+            
+            
+
+            let unytClan = await import("./Unyt Family.js");
+            DDAi = unytClan.DDAi;
+            UnytValues = CulaUnit = unytClan.default;
+            MonthValues = unytClan.MonthValues;
+            Life = unytClan.Life;
+            World = unytClan.World;
+            VoCuc = unytClan.VoCuc;
+
+
+            
+            
+            
+            ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
+            ZERO = reUsed.ZERO;
+            STR_LEN_ZERO = reUsed.STR_LEN_ZERO;
+            KÝ_SỐ_MỘT = reUsed.KÝ_SỐ_MỘT;
+
+            Object.freeze(ZERO_PLAIN_TEXT);
+            Object.freeze(ZERO);
+            Object.freeze(STR_LEN_ZERO);
+            Object.freeze(KÝ_SỐ_MỘT);
+
+
+            
+            let daVal = await import("./DateValues.js");
+            DateValues = daVal.default;
+
+            updateTimeToRecentMoment();
+
+            dateVal = new DateValues(callback_date);
+            dateVal.timeTheDay();
 
             /***
              * [; nr] update the application's favicon
@@ -503,12 +556,12 @@
             // callback_date();
             // callback_time();
 
-            // recursive(callback_date); // date timestamp
-            // updateTimeWithIntervalOneMinute(callback_time); // time timestamp
+            recursive(callback_date); // date timestamp
+            updateTimeWithIntervalOneMinute(callback_time); // time timestamp
             
-            // let tVal = new TimeValues(callback_time);
-            // tVal.timeTheRecentMoment();
-            // tVal.updateTimeWithIntervalOneMinute(callback_time);
+            let tVal = new TimeValues(callback_time);
+            tVal.timeTheRecentMoment();
+            tVal.updateTimeWithIntervalOneMinute(callback_time);
         }
 
         function recursive(callback) {
@@ -624,14 +677,10 @@
         applyTransparentBlend('#myImage', '#bodyTage', 0.56);
         modifyOldDBRecordToAdhereToBackgroundColour();
 
-        // window.addEventListener('focus', periodicalUpdateDateTime_TimeStamp);
-        // window.addEventListener('blur', periodicalUpdateDateTime_TimeStamp);
+        window.addEventListener('focus', periodicalUpdateDateTime_TimeStamp);
+        window.addEventListener('blur', periodicalUpdateDateTime_TimeStamp);
 
-        let tVal = null;
-        updateTimeToRecentMoment();
-
-        dateVal = new DateValues(callback_date);
-        dateVal.timeTheDay();
+        
 
         window.addEventListener('focus', updateTimeToRecentMoment);
         // window.addEventListener('blur', updateTimeToCurrentMoment);
