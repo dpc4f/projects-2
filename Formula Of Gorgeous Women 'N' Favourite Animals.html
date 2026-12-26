@@ -556,8 +556,8 @@
             // callback_date();
             // callback_time();
 
-            recursive(callback_date); // date timestamp
-            updateTimeWithIntervalOneMinute(callback_time); // time timestamp
+            // recursive(callback_date); // date timestamp
+            // updateTimeWithIntervalOneMinute(callback_time); // time timestamp
             
             let tVal = new TimeValues(callback_time);
             tVal.timeTheRecentMoment();
@@ -662,7 +662,14 @@
                 tVal.clearTimerId();
             }
 
-            tVal = new TimeValues(callback_time);
+
+            /***
+             * [; nr] fix a bug when passing paramemter of logging through ctor of tVal's 
+             * 
+             */
+            tVal = new TimeValues(callback_time); 
+
+
             tVal.timeTheRecentMoment();
             tVal.updateTimeWithIntervalOneMinute();
         }
