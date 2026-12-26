@@ -98,6 +98,12 @@ export default class TimeValues {
              * 
              */ // --> done
             
+
+            /***
+             * [; nr] check why there's no log message from timeTheRecentMoment
+             * 
+             */
+
             this.#logger && (this.#logger.logInfor("Response from DLL: " + gioPhut, true, 'timeTheRecentMoment'));
             
             const [hh, mm, ss] = gioPhut.split(":");    
