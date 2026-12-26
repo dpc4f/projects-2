@@ -269,6 +269,25 @@
     </div>
 
     <script>
+
+        let ZERO_PLAIN_TEXT;
+        // const ZERO = 0;
+        let STR_LEN_ZERO;
+        let KÝ_SỐ_MỘT;
+
+
+        let TimeValues = null;
+        let DDAi = null;
+        let Logger = null;
+        let DateValues = null;
+        let CulaUnit, UnytValues, MonthValues, Life, World, VoCuc;
+        let sleep;
+        let ZERO;
+        let tVal = null;
+        let dateVal = null;
+        let toggleFullScreen = null;
+
+
         function getPinkA() {
             // create a span container 4, character 'a' && apply colour
             let spanA = document.createElement("span");
@@ -342,15 +361,39 @@
             }
         }
 
-        window.onload = function () {
+        window.onload = async function () {
+            let reUsed = await import ("./Re-used Components.js");
+            Logger = reUsed.default;
+            sleep = reUsed.Sleep;
+            toggleFullScreen = reUsed.toggleFullScreen;
+            
+            let dTime = await import("./TimeValues.js");
+            TimeValues = dTime.default;
+            
+            let unytClan = await import("./Unyt Family.js");
+            DDAi = unytClan.DDAi;
+            UnytValues = CulaUnit = unytClan.default;
+            MonthValues = unytClan.MonthValues;
+            Life = unytClan.Life;
+            World = unytClan.World;
+            VoCuc = unytClan.VoCuc;
+
+            ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
+            ZERO = reUsed.ZERO;
+            STR_LEN_ZERO = reUsed.STR_LEN_ZERO;
+            KÝ_SỐ_MỘT = reUsed.KÝ_SỐ_MỘT;
+
+            Object.freeze(ZERO_PLAIN_TEXT);
+            Object.freeze(ZERO);
+            Object.freeze(STR_LEN_ZERO);
+            Object.freeze(KÝ_SỐ_MỘT);
+
+            let btnFullScreen = document.getElementById("full-screen-btn");
+            btnFullScreen.addEventListener('click', toggleFullScreen);
+
             colourize_aMBITIOUS();
         };
 
     </script>
-
-    <script src='TimeValues.js'></script>
-    <script src='DateValues.js'></script>
-    <script src='Unyt Family.js'></script>
-    <script src='Re-used Components.js'></script>
 </body>
 </html>
