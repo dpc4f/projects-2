@@ -23,9 +23,9 @@ export const DATE_SHORT_FORM = 2;
 
 
 export default class DateValues {
-    
+
     /** Here Date Values */
-    
+
     /** Set Date Values */
 
     static HOSE = 11;
@@ -70,11 +70,11 @@ export default class DateValues {
 
     #subscriber = [];
 
-    
+
     constructor(yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
         if (DateValues.Helpers.isValidNumeric(yr, mt, dt) == false) return; // invalid parameters
-        
+
         this.useDefaultValues();
         this.#helpers = new DateValues.Helpers(this);
         this.#timeVal = new TimeValues(false);
@@ -84,8 +84,8 @@ export default class DateValues {
 
             this.#cUnit = new CulaUnit(DateValues.getYearNumberOnly(DateValues.#Now));
             this.timeTheDay(); // use Here Date Values by contacting time server
-            
-            this.informWatchersOnTomorrowArrives();   
+
+            this.informWatchersOnTomorrowArrives();
         } else {
             /* use Set Date Values */
 
@@ -98,7 +98,7 @@ export default class DateValues {
              * [; nr] create a method like, 'DateValues.isValidGregorianValues(mt, yr, dt)' so that it's able to be re-used elsewhere
              * 
              */ // --> done
-            
+
             let resultValidation = this.isValidGregorianValues(mt, yr, dt);
             if (resultValidation[0] == true) {
                 this.#setDigiYear = yr; // yr > -1
@@ -107,10 +107,10 @@ export default class DateValues {
                 // DateValues.#LeapYear = DateValues.isLeapYear(this.#setDigiYear); 
                 // // [; nr] why is this variable a static variable .? <-- done
                 this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay();
-                this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
-                            this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx)); // <-- modify OR code a new function
-                                                                                                // --> new function implemented
-                this.useSetValues();  
+                this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear,
+                    this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx)); // <-- modify OR code a new function
+                // --> new function implemented
+                this.useSetValues();
             }
         }
 
@@ -121,8 +121,93 @@ export default class DateValues {
         //
 
         // sleep(500).then(() => callbackUpdateGUI ? this.paintTheUI() : NO_OP);
-        
-        
+
+
+    }
+
+    static get #Now() {
+
+        this.#hereDate = new Date();
+
+        return this.#hereDate;
+    }
+
+    get IsDateTimeReady() {
+        return this.#bDateMeasured;
+    }
+
+    get DigitalYear() {
+        return this.#digitalYear;
+    }
+
+    set DigitalYear(year) {
+        this.#digitalYear = year;
+    }
+
+    /***
+     * [; nr] refactor this property of DateValues'
+     * 
+     */
+    get MonthLocation() {
+        return this.#mtIdx;
+    }
+
+    set MonthLocation(monthLoc) {
+        /*** 
+         * do parameter's validation 
+         * 
+         * */ // --> done
+
+        if (monthLoc < 0 || monthLoc >= DateValues.Constants.ONE_YEAR_IN_MONTHS) {
+            this.#logger.logInfor('Invalid month index provided');
+            return;
+        }
+
+        this.#mtIdx = monthLoc;
+        this.#dtIdx = 1; // update date to the beginning of the month <-- will revise later <-- done
+    }
+
+    get ElteMonthLoc() { // getter to return elte month index
+
+        /*** 
+         * [; nr] return the Elte Month
+         * 
+         * 
+         * */ // --> done
+
+        return DateValues.convertToElteMonthLoc(this.#mtIdx);
+    }
+
+    get DayIndex() {
+        return this.#dyIdx;
+    }
+
+    get ElteDayIndex() {
+        return DateValues.toTuesdayFirst(this.DayIndex);
+    }
+
+    get WeekFall() {
+        return this.whichDayIsTheDay(this.#dyIdx);
+    }
+
+    get SoleDateIdx() {
+        return this.#dtIdx; // sole-date index in the month
+    }
+
+    get WeekNo() {
+        return this.#wkNo; // week index in the year
+    }
+
+    get IsLeapYear() {
+        return this.#cUnit.BoolLeapYear;
+    }
+
+    get TimeValues() {
+        return this.#timeVal;
+    }
+
+    get Helpers() {
+        return this.#helpers;
     }
 
     addSubscribers(object) {
@@ -131,118 +216,41 @@ export default class DateValues {
     }
 
     notifySubscribers() {
-        this.#subscriber.forEach((s) => 
-        {
+        this.#subscriber.forEach((s) => {
             s.dispatchEvent(new CustomEvent('now_time'));
         });
-    }
-
-    static get #Now() {
-
-        if (!this.#hereDate) {
-            this.#hereDate = new Date();
-        }
-
-        return this.#hereDate;
-    }
-
-    get IsDateTimeReady() {
-        return this.#bDateMeasured ;
     }
 
     isValidGregorianValues(mtLocation, yrNo, dtIndex) {
         let theCUInValidation = null;
         let ret = false;
-        
+
         if (DateValues.isValidGregorianMonth(mtLocation) && CulaUnit.isValidGregorianYear(yrNo)) {
             theCUInValidation = new CulaUnit(yrNo);
             ret = this.isValidGregorianSoleDate(dtIndex, mtLocation, theCUInValidation);
         }
-        
+
         return [...ret, theCUInValidation];
-    }
-
-    async informWatchersOnTomorrowArrives() {
-         let duration = await this.#timeVal.remainingTimeTillEndOfTheDay(TimeValues.Constants.FreshTimeLevels.LevelThree) 
-                        + TimeValues.Constants.WAN_MINUTE_IN_SECONDS * TimeValues.Constants.WAN_SECOND_IN_MILLISECONDS; // 1 minute added
-
-        this.#logger.logInfor('time to possibly notify subscribers, e.g Elte Calendar: ' + duration.toString());
-                        
-        setTimeout(async () => {
-
-            setInterval(async () => {
-                await this.timeTheDay();
-                MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
-                notifySubscribers();
-            }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
-            
-            // this.#firstTimeCalledBySetTimeOut = true;
-
-            /***
-             * [; nr] check this again; seems that it's ahead of the time 2 minutes therefore callback won't change the GUI
-             * 
-             */ // --> done
-            await this.timeTheDay(); // will be run @the beginning of the next day's
-            MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
-            notifySubscribers();
-        }, duration);
-
-        
     }
 
     isValidGregorianSoleDate(paramSoleDateIdx, paramElteMonthLocation, culaUnit = this.#cUnit) {
         let ret = true;
-        
+
         // if (paramYear < 1) ret = false;
         // if (parammonthLoc < 0 || parammonthLoc >= DateValues.Constants.ONE_YEAR_IN_MONTHS) ret = false;
-        
+
         /***
          * [; nr] refine this code segment
          * 
          * 
          */ // --> done
-        
+
         let dayCount = culaUnit.DayCountInElteMonths[paramElteMonthLocation];
         if (paramSoleDateIdx < 1 || paramSoleDateIdx > dayCount) {
             ret = false;
         }
 
         return [ret, dayCount];
-    }
-
-    static isValidGregorianMonth(paramMonth) {
-        return 0 <= paramMonth && paramMonth < DateValues.Constants.ONE_YEAR_IN_MONTHS;
-    }
-
-    static isValidElteMonth(paramElteMonth) {
-        return DateValues.isValidGregorianMonth(paramElteMonth);
-    }
-
-    static isValidElteDateString(strNgayNhi) {
-        let bValid = true;
-        let errorMsg = null;
-        let arrayDOBStr = strNgayNhi.split(/\s+/);
-        let elteMonth = null;
-        
-        if (arrayDOBStr.length < 3) {
-            errorMsg = 'Please use the format "M1 27 current_year+6"';
-            bValid = false;
-        } else if ((elteMonth = DateValues.getElteFromElteMonth(arrayDOBStr[0])) == DateValues.ERROR) {
-            errorMsg = 'Wrong Elte month entered';
-            bValid = false;
-        } else { 
-            let [bVlid, grMonthLoc] = CulaUnit.isValidElteYear(arrayDOBStr[2], elteMonth);
-
-            if (bVlid == DateValues.ERROR) { 
-                errorMsg = 'Wrong Elte year entered';
-                bValid = false;
-            } else if (CulaUnit.isValidElteSoleDate(arrayDOBStr[1], grMonthLoc) == DateValues.ERROR) {
-                errorMsg = 'Wrong Elte sole date entered';
-                bValid = false;
-            }
-        }
-
-        return [bValid, errorMsg];
     }
 
     /***
@@ -255,14 +263,14 @@ export default class DateValues {
      * 
      */ // --> done in converting Elte values to Gregorian values
 
-     /***
-      * [; nr] fix a bug when jumping to days like, 'DEC 31 current_year' <-- it cannot 'cause it's February in Gregorian Calendar
-      * 
-      * 
-      */ // --> done
+    /***
+     * [; nr] fix a bug when jumping to days like, 'DEC 31 current_year' <-- it cannot 'cause it's February in Gregorian Calendar
+     * 
+     * 
+     */ // --> done
 
-    fromElteDate(standardElteDate) { 
-        let arr = standardElteDate.trim().split(/\s+/); 
+    fromElteDate(standardElteDate) {
+        let arr = standardElteDate.trim().split(/\s+/);
         let d = parseInt(arr[1]);
         let m = Iteration.revertElteMonthLoc(arr[0]);
         let bValidElteDate = !(m === -1 || arr.length < 3);
@@ -279,24 +287,160 @@ export default class DateValues {
         let elteMonthLoc = DateValues.convertToElteMonthLoc(m);
         let [ret, maxDayInMonth] = this.isValidGregorianSoleDate(d, elteMonthLoc);
         if (ret == false) {
-            d = maxDayInMonth; 
+            d = maxDayInMonth;
         }
 
         this.#setDigiYear = y;
         this.#smtIdx = m;
         this.#sdtIdx = d;
         this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay(); // index of the day in its week; 0..6
-        this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear, 
-                        this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx));
-        
+        this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear,
+            this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx));
+
         this.useSetValues();
         this.#logger.logInfor('fromElteDate() has called; now it is the time to re-draw the calendar');
+    }
+
+    /***
+     * [; nr] consider to revise shifts in a day; decide whether time shitfs will follow VNMese OR working style
+     * 
+     * 
+     */ // --> done [no-op]
+
+    getShiftOfTheday(hr, mi, longShort = LONG_FORM_SHIFT) {
+
+        let sf = "H'T"; // Here shifT
+        if (4 <= hr && hr < 12) {
+            switch (longShort) {
+                case LONG_FORM_SHIFT:
+                    sf = 'iTm'; // in ð morning
+                    break;
+
+                case MID_FORM_SHIFT:
+                    sf = 'Tm'; // the morning
+                    break;
+
+                case SHORT_FORM_SHIFT:
+                    sf = 'm'; // morning
+                    break;
+
+                default:
+                    break;
+            }
+        } else if (12 <= hr && hr < 17) {
+            switch (longShort) {
+                case LONG_FORM_SHIFT:
+                    sf = 'iTa'; // afternoon
+                    break;
+
+                case MID_FORM_SHIFT:
+                    sf = 'Ta';
+                    break;
+
+                case SHORT_FORM_SHIFT:
+                    sf = 'a';
+                    break;
+
+                default:
+                    break;
+            }
+        } else if ((17 <= hr && hr < 20) || (hr == 20 && mi < 30)) {
+            switch (longShort) {
+                case LONG_FORM_SHIFT:
+                    sf = 'iTe'; // evening
+                    break;
+
+                case MID_FORM_SHIFT:
+                    sf = 'Te';
+                    break;
+
+                case SHORT_FORM_SHIFT:
+                    sf = 'e';
+                    break;
+
+                default:
+                    break;
+            }
+        } else if (20 <= hr && hr < 24) {
+            switch (longShort) {
+                case LONG_FORM_SHIFT:
+                    sf = 'iTn'; // night
+                    break;
+
+                case MID_FORM_SHIFT:
+                    sf = 'Tn';
+                    break;
+
+                case SHORT_FORM_SHIFT:
+                    sf = 'n';
+                    break;
+
+                default:
+                    break;
+            }
+        } else {
+            switch (longShort) {
+                case LONG_FORM_SHIFT:
+                    sf = 'aMn'; // 4b mid-night
+                    break;
+
+                case MID_FORM_SHIFT:
+                    sf = 'Mn';
+                    break;
+
+                case SHORT_FORM_SHIFT:
+                    sf = '4';
+                    break;
+
+                default:
+                    break;
+            }
+        }
+
+        return sf;
+    }
+
+
+
+    static isValidGregorianMonth(paramMonth) {
+        return 0 <= paramMonth && paramMonth < DateValues.Constants.ONE_YEAR_IN_MONTHS;
+    }
+
+    static isValidElteMonth(paramElteMonth) {
+        return DateValues.isValidGregorianMonth(paramElteMonth);
+    }
+
+    static isValidElteDateString(strNgayNhi) {
+        let bValid = true;
+        let errorMsg = null;
+        let arrayDOBStr = strNgayNhi.split(/\s+/);
+        let elteMonth = null;
+
+        if (arrayDOBStr.length < 3) {
+            errorMsg = 'Please use the format "M1 27 current_year+6"';
+            bValid = false;
+        } else if ((elteMonth = DateValues.getElteFromElteMonth(arrayDOBStr[0])) == DateValues.ERROR) {
+            errorMsg = 'Wrong Elte month entered';
+            bValid = false;
+        } else {
+            let [bVlid, grMonthLoc] = CulaUnit.isValidElteYear(arrayDOBStr[2], elteMonth);
+
+            if (bVlid == DateValues.ERROR) {
+                errorMsg = 'Wrong Elte year entered';
+                bValid = false;
+            } else if (CulaUnit.isValidElteSoleDate(arrayDOBStr[1], grMonthLoc) == DateValues.ERROR) {
+                errorMsg = 'Wrong Elte sole date entered';
+                bValid = false;
+            }
+        }
+
+        return [bValid, errorMsg];
     }
 
     static convertToElteMonthLoc(monthLocation) { // monthLoc = 0..11 <-- valid
         let ret = -1;
         let bInvalid = monthLocation < 0 || monthLocation >= DateValues.Constants.ONE_YEAR_IN_MONTHS;
-        
+
         if (!bInvalid) { // nếu ko bất thường
             ret = monthLocation < 2 ? monthLocation + 10 : monthLocation - 2;
         }
@@ -304,8 +448,8 @@ export default class DateValues {
         return ret;
     }
 
-    static getElteFromElteMonth(elteMonth) { 
-        
+    static getElteFromElteMonth(elteMonth) {
+
         /***
          * if year then Year No
          * if sole date then Sole Date Idx
@@ -331,7 +475,7 @@ export default class DateValues {
          * 
          * 
          */
-        
+
         let ret = DateValues.ERROR;
 
         switch (elteMonth) {
@@ -402,105 +546,35 @@ export default class DateValues {
         return ret;
     }
 
-    
-    /***
-     * [; nr] consider to revise shifts in a day; decide whether time shitfs will follow VNMese OR working style
-     * 
-     * 
-     */ // --> done [no-op]
+    async informWatchersOnTomorrowArrives() {
+        let duration = await this.#timeVal.remainingTimeTillEndOfTheDay(TimeValues.Constants.FreshTimeLevels.LevelThree)
+            + TimeValues.Constants.WAN_MINUTE_IN_SECONDS * TimeValues.Constants.WAN_SECOND_IN_MILLISECONDS; // 1 minute added
 
-    getShiftOfTheday(hr, mi, longShort = LONG_FORM_SHIFT) {
-        
-        let sf = "H'T"; // Here shifT
-        if (4 <= hr && hr < 12) {
-            switch(longShort) {
-                case LONG_FORM_SHIFT:
-                    sf = 'iTm'; // in ð morning
-                    break;
+        this.#logger.logInfor('time to possibly notify subscribers, e.g Elte Calendar: ' + duration.toString());
 
-                case MID_FORM_SHIFT:
-                    sf = 'Tm'; // the morning
-                    break;
+        setTimeout(async () => {
 
-                case SHORT_FORM_SHIFT:
-                    sf = 'm'; // morning
-                    break;
+            setInterval(async () => {
+                await this.timeTheDay();
+                MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
+                notifySubscribers();
+            }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
 
-                default: 
-                    break;
-            }
-        } else if (12 <= hr && hr < 17) {
-            switch(longShort) {
-                case LONG_FORM_SHIFT:
-                    sf = 'iTa'; // afternoon
-                    break;
+            // this.#firstTimeCalledBySetTimeOut = true;
 
-                case MID_FORM_SHIFT:
-                    sf = 'Ta';
-                    break;
+            /***
+             * [; nr] check this again; seems that it's ahead of the time 2 minutes therefore callback won't change the GUI
+             * 
+             */ // --> done
+            await this.timeTheDay(); // will be run @the beginning of the next day's
+            MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
+            notifySubscribers();
+        }, duration);
 
-                case SHORT_FORM_SHIFT:
-                    sf = 'a';
-                    break;
 
-                default: 
-                    break;
-            }
-        } else if ((17 <= hr && hr < 20) || (hr == 20 && mi < 30)) {
-            switch(longShort) {
-                case LONG_FORM_SHIFT:
-                    sf = 'iTe'; // evening
-                    break;
-
-                case MID_FORM_SHIFT:
-                    sf = 'Te';
-                    break;
-
-                case SHORT_FORM_SHIFT:
-                    sf = 'e';
-                    break;
-
-                default: 
-                    break;
-            }
-        } else if (20 <= hr && hr < 24) {
-            switch(longShort) {
-                case LONG_FORM_SHIFT:
-                    sf = 'iTn'; // night
-                    break;
-
-                case MID_FORM_SHIFT:
-                    sf = 'Tn';
-                    break;
-
-                case SHORT_FORM_SHIFT:
-                    sf = 'n';
-                    break;
-
-                default: 
-                    break;
-            } 
-        } else {
-            switch(longShort) {
-                case LONG_FORM_SHIFT:
-                    sf = 'aMn'; // 4b mid-night
-                    break;
-
-                case MID_FORM_SHIFT:
-                    sf = 'Mn';
-                    break;
-
-                case SHORT_FORM_SHIFT:
-                    sf = '4';
-                    break;
-
-                default:
-                    break;
-            }
-        }
-        
-        return sf;
     }
+
+
 
     /***
      * elteMonth will use denote, 'eltemonthLoc'
@@ -566,13 +640,13 @@ export default class DateValues {
         return ret;
     }
 
-    static convertToStandardElteDate(dateStr, bFromDavid = false) { 
-        
+    static convertToStandardElteDate(dateStr, bFromDavid = false) {
+
         /***
          * convert to Elte date w/ Gregorian date provided
          * standard format which is the form, { FULL_FORM_DATE; Iteration.STANDARD_FORM_OF_DATE_FORMAT_STRINGS }
          * 
-         */ 
+         */
 
         let date = null;
 
@@ -607,7 +681,7 @@ export default class DateValues {
         let latterElteYearStr = '';
 
         bOneYearAdded && --digiYear;
-        
+
         if (digiYear > DateValues.Constants.CURRENT_YEAR) {
             latterElteYearStr = (digiYear - DateValues.Constants.CURRENT_YEAR).toString();
             sign = '+';
@@ -638,15 +712,15 @@ export default class DateValues {
          * { idx, index }
          *   
          */
-        
+
         let elteMonthLoc = DateValues.convertToElteMonthLoc(monthLocation);
-        
+
         return DateValues.#getElteMonthThroughElte(elteMonthLoc, form);
     }
 
     static async IsFullMoon(yearNo, monthLoc, soleDateIndex) {
         const strDate = DateValues.createDateStrFromGregorian(yearNo, monthLoc, soleDateIndex);
-        
+
         return await MonthValues.requestLunarValues(strDate);
     }
 
@@ -656,20 +730,10 @@ export default class DateValues {
 
     getElteDateWithElteMonthProvided(elteMonth) {
         let elteYear = Iteration.convertToElteYear(this.#digitalYear, this.#mtIdx);
-        
+
         return elteMonth + ' ' + this.#dtIdx.toString() + ' ' + elteYear;
     }
 
-    set CallBackUpdateGUI(f) {
-        this.callbackUpdateGUI = f;
-    }
-
-    static createDateStrFromGregorian(strYear, strMonth, strSoleDate) {
-        let strDate = strYear + "-" + strMonth + "-" + strSoleDate;
-        
-        return strDate;
-    }
-    
 
     /***
      * [; nr] check if possible to revert the code 4, testing online status
@@ -677,11 +741,11 @@ export default class DateValues {
      * 
      */ // --> done
 
-     /***
-      * [; nr] separate business logic w/ GUI updating; i.e re-locate part of code on GUI to another method of class
-      * 
-      * 
-      */
+    /***
+     * [; nr] separate business logic w/ GUI updating; i.e re-locate part of code on GUI to another method of class
+     * 
+     * 
+     */
 
     async timeTheDay() {
         this.#logger.logInfor("timeTheDay gets called");
@@ -690,11 +754,11 @@ export default class DateValues {
          * [; nr] fix a bug on this fetch() funtion
          * 
          */ // --> done
- 
+
         // let bSuccess = false; // this variable is to denote that the acquire of date-time values has been finished
 
         try {
-            this.#bDateMeasured  = false;
+            this.#bDateMeasured = false;
 
             const response = await fetch('http://localhost:8080/api/TimeRequester');
             if (!response.ok) {
@@ -708,7 +772,7 @@ export default class DateValues {
                 const [day, month, year] = ngayThang.split("/"); // Fixing a "DD/MM/YYYY" format
 
                 strDate = DateValues.createDateStrFromGregorian(year, month, day);
-                
+
                 dwLog.logInfor("Response from DLL: " + strJsonThoiGian);
             }
 
@@ -722,7 +786,7 @@ export default class DateValues {
                 this.#hereDigiYear = DateValues.getYearNumberOnly(Heredate);
                 this.#cUnit = new CulaUnit(this.#hereDigiYear);
                 this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hmtIdx, this.#hdtIdx, this.#hdyIdx);
-                this.#bDateMeasured  = true;
+                this.#bDateMeasured = true;
 
                 this.useHereValues();
             }
@@ -749,112 +813,15 @@ export default class DateValues {
             this.notifySubscribers();
         }
     }
- 
 
     getDuration4SwitchingDateForms() { // <-- temporarily un-used
         // divide to have time slots equally 
-        
-        return Math.floor(DateValues.Constants.ONE_DAY_IN_HOURS * 
-                            TimeValues.Constants.WAN_HOUR_IN_MILLISECONDS / 
-                            Iteration.DATE_FORMAT_STRINGS.length);
+
+        return Math.floor(DateValues.Constants.ONE_DAY_IN_HOURS *
+            TimeValues.Constants.WAN_HOUR_IN_MILLISECONDS /
+            Iteration.DATE_FORMAT_STRINGS.length);
 
     } // <-- a red leopard function
-
-    // getTimeStamp() {
-    //     let hh = this.#timeVal.Hour;
-    //     let mm = this.#timeVal.Minute;
-    //     let ss = this.#timeVal.Second;
-
-    //     return '[' + hh + ':' + mm + ':' + ss + ']\t';
-    // }
-
-    get DigitalYear() {
-        return this.#digitalYear;
-    }
-
-    // set year 
-    // --> done
-    set DigitalYear(year) {
-        this.#digitalYear = year;
-    }
-
-    /***
-     * [; nr] refactor this property of DateValues'
-     * 
-     */
-    get MonthLocation() {
-        return this.#mtIdx;
-    }
-
-    set MonthLocation(monthLoc) {
-        /*** 
-         * do parameter's validation 
-         * 
-         * */ // --> done
-
-        if (monthLoc < 0 || monthLoc >= DateValues.Constants.ONE_YEAR_IN_MONTHS) {
-            this.#logger.logInfor('Invalid month index provided');
-            return;
-        }
-        
-        this.#mtIdx = monthLoc;
-        this.#dtIdx = 1; // update date to the beginning of the month <-- will revise later <-- done
-    }
-
-    get ElteMonthLoc() { // getter to return elte month index
-        
-        /*** 
-         * [; nr] return the Elte Month
-         * 
-         * 
-         * */ // --> done
-        
-        return DateValues.convertToElteMonthLoc(this.#mtIdx);
-    }
-
-    get DayIndex() {
-        return this.#dyIdx;
-    }
-
-    get ElteDayIndex() {
-        return DateValues.toTuesdayFirst(this.DayIndex);
-    }
-
-    get WeekFall() {
-        return this.whichDayIsTheDay(this.#dyIdx);
-    }
-
-    get SoleDateIdx() {
-        return this.#dtIdx; // sole-date index in the month
-    }
-
-    get WeekNo() {
-        return this.#wkNo; // week index in the year
-    }
-
-    get IsLeapYear() {
-        return this.#cUnit.BoolLeapYear;
-    }
-
-    get TimeValues() {
-        return this.#timeVal;
-    }
-
-    get Helpers() {
-        return this.#helpers;
-    }
-
-    /*** 
-     * to correct the name of the get year function
-     * don't accept string as input parameter
-     * 
-     * */ 
-    static getYearNumberOnly(instanceOfDate = null) { // 
-        if (instanceOfDate && instanceOfDate instanceof Date) 
-            return instanceOfDate.getFullYear(); // <-- return year number only; not the year in full form 
-
-        return DateValues.ERROR;
-    }
 
     getWeekNoWithProvidedParameters(distance, monthLocation, soleDateIdx) {
         let weekNo = 1; // the first week of the year; at most fifty three weeks in a year
@@ -866,23 +833,23 @@ export default class DateValues {
                 dayCount += 7; // seven days in a week
                 ++weekNo;
             }
-            
+
             // here; reach the next month
             // 
             dayCount -= this.#cUnit.DayCountInElteMonths[monthCount];
             ++monthCount;
         }
 
-        /*** monthCount == Month */ 
+        /*** monthCount == Month */
         if (distance == Math.abs(dayCount - soleDateIdx)) {
             return weekNo;
         } else {
-            while (dayCount <= this.#cUnit.DayCountInElteMonths[monthCount]) { 
-                /*** [; nr] revise to consider the case of leap year */ 
+            while (dayCount <= this.#cUnit.DayCountInElteMonths[monthCount]) {
+                /*** [; nr] revise to consider the case of leap year */
                 // --> done
                 dayCount += 7; // seven days in a week
                 ++weekNo;
-                
+
                 if (distance == Math.abs(dayCount - soleDateIdx))
                     break;
             }
@@ -891,90 +858,8 @@ export default class DateValues {
         return weekNo;
     }
 
-    static toTuesdayFirst(dayIndex) { // it is, 'Thaw day'
-        return (dayIndex + 5) % DateValues.Constants.ONE_WEEK_IN_DAYS;
-    }
-
-    static revertOfTuesdayFirst(elteDayIndex) { // it is, revert of Thaw the fist Day
-        return (elteDayIndex + 9) % DateValues.Constants.ONE_WEEK_IN_DAYS;
-    }
-
-
-    /***
-     * [; nr] double check the method getWeekNumber() to calculate week No
-     * 
-     */ // --> done
-    
-    static getWeekNumber(dateVal, digitalYear, monthLocation, soleDateIdx, elteDayIndex) {
-
-        /***
-         * [; nr] convert this method into a static method of class'
-         * 
-         * 
-         */ // --> done
-
-
-         /***
-          * [; nr] revise this method
-          * 
-          */ // --> done
-
-        // let TheYear = digitalYear;
-        let TheYear = digitalYear > DateValues.getYearNumberOnly(DateValues.#Now) ? digitalYear - 1 : digitalYear;
-        
-        const FirstDateOfTheYear = new Date(TheYear, 2, 1); // March becomes Athen
-        const FirstDateIndex = DateValues.toTuesdayFirst(FirstDateOfTheYear.getDay()); // the year's first day's index in the first week; 0..6
-        
-        const TheMonth = DateValues.convertToElteMonthLoc(monthLocation);
-        const TheDayIndex = elteDayIndex; // index of the day in its week; in 0..6
-        const TheSoleDate = soleDateIdx; // only the date's number in its month; starts from 1
-        const Distance = Math.abs(FirstDateIndex - TheDayIndex);
-
-        return dateVal.getWeekNoWithProvidedParameters(Distance, TheMonth, TheSoleDate);
-    }
-
     whichDayIsTheDay(form = Iteration.FULL_FORM_DATE) {
         return DateValues.whichDayIshereDay(this.#dyIdx, form);
-    }
-
-    static whichDayIshereDay(heredayIndex, form = Iteration.FULL_FORM_DATE) {
-        let ret = '';
-
-        switch (heredayIndex) {
-            case 0:
-                ret = form == Iteration.FULL_FORM_DATE ? 'Thaw' : (form == Iteration.MID_FORM_DATE ? 'th' : 'T');
-                break;
-            
-            case 1:
-                ret = form == Iteration.FULL_FORM_DATE ? 'Wan' : (form == Iteration.MID_FORM_DATE ? 'wa' : 'W');
-                break;
-
-            case 2:
-                ret = form == Iteration.FULL_FORM_DATE ? 'Uth' : (form == Iteration.MID_FORM_DATE ? 'ut' : 'U');
-                break;
-
-            case 3:
-                ret = form == Iteration.FULL_FORM_DATE ? 'Fri' : (form == Iteration.MID_FORM_DATE ? 'fr' : 'F');
-                break;
-
-            case 4:
-                ret = form == Iteration.FULL_FORM_DATE ? 'Sat' : (form == Iteration.MID_FORM_DATE ? 'sa' : 'S');
-                break;
-
-            case 5:
-                ret = form == Iteration.FULL_FORM_DATE ? 'Hie' : (form == Iteration.MID_FORM_DATE ? 'hi' : 'H');
-                break;
-
-            case 6:
-                ret = form == Iteration.FULL_FORM_DATE ? 'Dak' : (form == Iteration.MID_FORM_DATE ? 'da' : 'D');
-                break;
-
-            default:
-                ret = 'Thaw the Day';
-                break;
-        }
-
-        return ret;
     }
 
     useSetValues() {
@@ -1012,6 +897,108 @@ export default class DateValues {
     isSetDate(dateIndex, monthLocation, digiYear) {
         return (dateIndex === this.#sdtIdx && monthLocation === this.#smtIdx && digiYear === this.#setDigiYear);
     }
+
+    static toTuesdayFirst(dayIndex) { // it is, 'Thaw day'
+        return (dayIndex + 5) % DateValues.Constants.ONE_WEEK_IN_DAYS;
+    }
+
+    static revertOfTuesdayFirst(elteDayIndex) { // it is, revert of Thaw the fist Day
+        return (elteDayIndex + 9) % DateValues.Constants.ONE_WEEK_IN_DAYS;
+    }
+
+    static createDateStrFromGregorian(strYear, strMonth, strSoleDate) {
+        let strDate = strYear + "-" + strMonth + "-" + strSoleDate;
+
+        return strDate;
+    }
+
+     /*** 
+     * to correct the name of the get year function
+     * don't accept string as input parameter
+     * 
+     * */
+    static getYearNumberOnly(instanceOfDate = null) { // 
+        if (instanceOfDate && instanceOfDate instanceof Date)
+            return instanceOfDate.getFullYear(); // <-- return year number only; not the year in full form 
+
+        return DateValues.ERROR;
+    }
+
+
+    /***
+     * [; nr] double check the method getWeekNumber() to calculate week No
+     * 
+     */ // --> done
+
+    static getWeekNumber(dateVal, digitalYear, monthLocation, soleDateIdx, elteDayIndex) {
+
+        /***
+         * [; nr] convert this method into a static method of class'
+         * 
+         * 
+         */ // --> done
+
+
+        /***
+         * [; nr] revise this method
+         * 
+         */ // --> done
+
+        // let TheYear = digitalYear;
+        let TheYear = digitalYear > DateValues.getYearNumberOnly(DateValues.#Now) ? digitalYear - 1 : digitalYear;
+
+        const FirstDateOfTheYear = new Date(TheYear, 2, 1); // March becomes Athen
+        const FirstDateIndex = DateValues.toTuesdayFirst(FirstDateOfTheYear.getDay()); // the year's first day's index in the first week; 0..6
+
+        const TheMonth = DateValues.convertToElteMonthLoc(monthLocation);
+        const TheDayIndex = elteDayIndex; // index of the day in its week; in 0..6
+        const TheSoleDate = soleDateIdx; // only the date's number in its month; starts from 1
+        const Distance = Math.abs(FirstDateIndex - TheDayIndex);
+
+        return dateVal.getWeekNoWithProvidedParameters(Distance, TheMonth, TheSoleDate);
+    }
+
+
+    static whichDayIshereDay(heredayIndex, form = Iteration.FULL_FORM_DATE) {
+        let ret = '';
+
+        switch (heredayIndex) {
+            case 0:
+                ret = form == Iteration.FULL_FORM_DATE ? 'Thaw' : (form == Iteration.MID_FORM_DATE ? 'th' : 'T');
+                break;
+
+            case 1:
+                ret = form == Iteration.FULL_FORM_DATE ? 'Wan' : (form == Iteration.MID_FORM_DATE ? 'wa' : 'W');
+                break;
+
+            case 2:
+                ret = form == Iteration.FULL_FORM_DATE ? 'Uth' : (form == Iteration.MID_FORM_DATE ? 'ut' : 'U');
+                break;
+
+            case 3:
+                ret = form == Iteration.FULL_FORM_DATE ? 'Fri' : (form == Iteration.MID_FORM_DATE ? 'fr' : 'F');
+                break;
+
+            case 4:
+                ret = form == Iteration.FULL_FORM_DATE ? 'Sat' : (form == Iteration.MID_FORM_DATE ? 'sa' : 'S');
+                break;
+
+            case 5:
+                ret = form == Iteration.FULL_FORM_DATE ? 'Hie' : (form == Iteration.MID_FORM_DATE ? 'hi' : 'H');
+                break;
+
+            case 6:
+                ret = form == Iteration.FULL_FORM_DATE ? 'Dak' : (form == Iteration.MID_FORM_DATE ? 'da' : 'D');
+                break;
+
+            default:
+                ret = 'Thaw the Day';
+                break;
+        }
+
+        return ret;
+    }
+
 }
 
 // make class' properties constants
@@ -1030,7 +1017,7 @@ DateValues.Constants = class {
     #oneDayInMilliseconds = 86400000;
     static #wanWeekInDays = 7;
     static #MÃI_MÃI_LÀ_ĐANG_Ở_THỜI_KHẮC_CỦA_NĂM_2020 = 2020; /** CURRENT_YEAR */
-    
+
     get WAN_DAY_IN_HOURS() {
         return this.#oneDayInHours;
     }
@@ -1063,7 +1050,7 @@ DateValues.Constants = class {
      * being in the year 2020; 4-ever
      * 
      * */
-    static get CURRENT_YEAR() { 
+    static get CURRENT_YEAR() {
         return DateValues.Constants.#MÃI_MÃI_LÀ_ĐANG_Ở_THỜI_KHẮC_CỦA_NĂM_2020;
     }
 
@@ -1078,7 +1065,7 @@ DateValues.Constants = class {
 
     static GetCurrentYearStringShortForm(digiYear = DateValues.Constants.CURRENT_YEAR, bMonth = false) { // form = Iteration.SHORT_FORM_DATE
         let ret = 'O'; // digiYear == 2020
-        
+
         if (digiYear !== DateValues.Constants.CURRENT_YEAR) {
             if (bMonth == false) {
                 if (digiYear > DateValues.Constants.CURRENT_YEAR)
@@ -1099,7 +1086,7 @@ DateValues.Constants = class {
     static ONE_YEAR_IN_MONTHS = 12;
 
 
-    
+
 }
 
 
@@ -1133,15 +1120,15 @@ const CURRENT_YEAR_4_SHORT = DateValues.Constants.CURRENT_YEAR;
 
 
 DateValues.Helpers = class {
-    
+
     #dateValues;
 
     constructor(dateValues) {
         this.#dateValues = dateValues;
     }
-    
-     getDateFullForm(bMonth = false, bSoleDate = false, bDayIndex = false, bShiftInADay = false, bWeekNo = false) {
-        
+
+    getDateFullForm(bMonth = false, bSoleDate = false, bDayIndex = false, bShiftInADay = false, bWeekNo = false) {
+
         if (this.#dateValues instanceof DateValues == false) return STR_LEN_ZERO;
 
         let month = this.#dateValues.MonthLocation;
@@ -1165,9 +1152,9 @@ DateValues.Helpers = class {
     }
 
     getDateMidForm(bMonth = false, bSoleDate = false, bDayIndex = false, bShiftInADay = false, bWeekNo = false) {
-        
+
         if (this.#dateValues instanceof DateValues == false) return STR_LEN_ZERO;
-        
+
         let month = this.#dateValues.MonthLocation;
         let soleDate = this.#dateValues.SoleDateIdx;
         let year = this.#dateValues.DigitalYear;
@@ -1189,9 +1176,9 @@ DateValues.Helpers = class {
     }
 
     getDateShortForm(bMonth = false, bSoleDate = false, bDayIndex = false, bShiftInADay = false, bWeekNo = false) {
-        
+
         if (this.#dateValues instanceof DateValues == false) return STR_LEN_ZERO;
-        
+
         let month = this.#dateValues.MonthLocation;
         let soleDate = this.#dateValues.SoleDateIdx;
         let year = this.#dateValues.DigitalYear;
@@ -1207,15 +1194,15 @@ DateValues.Helpers = class {
         let elteYear = DateValues.getElteYearFromDigiYear(year, bAdditionalYear, Iteration.SHORT_FORM_DATE, bMonth);
         let dayIndex = bDayIndex ? DateValues.whichDayIshereDay(day, Iteration.SHORT_FORM_DATE) : '';
         let shift = bShiftInADay ? this.#dateValues.getShiftOfTheday(hr, mi, SHORT_FORM_SHIFT) : '';
-        let weekNo = bWeekNo? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
+        let weekNo = bWeekNo ? DateValues.getWeekNumber(dateVal, year, month, soleDate, day) : ''; //
 
         return `${elteMonth} ${elteSoleDate} ${elteYear} ${weekNo} ${dayIndex} ${shift}`;
     }
 
-    
+
     static isValidNumeric(yearNo, monthLocation, soleDateIdx, dayIndex = null) {
         let ret = true;
-        
+
         if (typeof yearNo !== 'number') ret = false;
         if (typeof monthLocation !== 'number') ret = false;
         if (typeof soleDateIdx !== 'number') ret = false;
