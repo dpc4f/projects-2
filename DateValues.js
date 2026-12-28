@@ -68,7 +68,16 @@ export default class DateValues {
     #bDateMeasured;
     static #hereDate = null;
 
-    #subscriber = [];
+    #subscribers = [];
+    
+    static #dayBefore;
+    static get TestTomorrowFlag() {
+        return DateValues.#dayBefore;
+    }
+
+    static set TestTomorrowFlag(value) {
+        DateValues.#dayBefore = value;
+    }
 
     constructor(yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
@@ -127,12 +136,12 @@ export default class DateValues {
 
     addSubscribers(object) {
         if (!object) return;
-        this.#subscriber.push(object);
+        this.#subscribers.push(object);
     }
 
     notifySubscribers() {
-        this.#subscriber.forEach((s) => {
-            s.dispatchEvent(new CustomEvent('now_time'));
+        this.#subscribers.forEach((s) => {
+            s.dispatchEvent(new CustomEvent('newday'));
         });
     }
 
@@ -688,16 +697,21 @@ export default class DateValues {
             await doWaiting(this.#logger);
 
             if (strDate) { // bDateMeasured == true
-                const Heredate = new Date(strDate);
+                let Heredate = new Date(strDate);
+
+                if (DateValues.TestTomorrowFlag == true) {
+                    Heredate.setDate(Heredate.getDate() - 1);
+                }
+
                 this.#hdyIdx = Heredate.getDay();
                 this.#hdtIdx = Heredate.getDate();
                 this.#hmtIdx = Heredate.getMonth();
                 this.#hereDigiYear = DateValues.getYearNumberOnly(Heredate);
                 this.#cUnit = new CulaUnit(this.#hereDigiYear);
                 this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hmtIdx, this.#hdtIdx, this.#hdyIdx);
-                this.#bDateMeasured = true;
-
                 this.useHereValues();
+
+                this.#bDateMeasured = true;
             }
         } catch (error) {
 

@@ -604,21 +604,20 @@
         }
 
         const calendarContain = document.getElementById('cal-conta');
-        async function updateToHereDate() {      
-            // if (!dateVal) {
+        async function updateToHereDate() {   
+
+            if (!dateVal) {
                 dateVal = new DateValues();
                 dateVal.addSubscribers(calendarContain);
-            // } else {
-            //    await dateVal.timeTheDay();
-            // }
+            } else {
+                await dateVal.timeTheDay();
+            }
                 
             while (!dateVal.IsDateTimeReady) {
                 await sleep(500); // sleep 4, 2+3 second
             }
          
             renderCalendar(dateVal);
-            // await dateVal.refreshGUIOnTomorrow(renderCalendar);
-            
         }
 
         /***
