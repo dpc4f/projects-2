@@ -133,7 +133,7 @@ export default class TimeValues {
             const [, gioPhut] = strJsonThoiGian.split(" ");
 
             /***
-             * [; nr] replace all NO_OP command in tennary evaluation
+             * [; nr] replace all NO_OP command in ternary evaluation
              * 
              */ // --> done
             
