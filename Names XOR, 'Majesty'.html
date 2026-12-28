@@ -362,21 +362,25 @@
         }
 
         window.onload = async function () {
+            let daVal = await import("./DateValues.js");
+            DateValues = daVal.default;
+
+            let dTime = await import("./TimeValues.js");
+            TimeValues = dTime.default;
+
             let reUsed = await import ("./Re-used Components.js");
             Logger = reUsed.default;
             sleep = reUsed.Sleep;
             toggleFullScreen = reUsed.toggleFullScreen;
-            
-            let dTime = await import("./TimeValues.js");
-            TimeValues = dTime.default;
-            
+                        
             let unytClan = await import("./Unyt Family.js");
-            DDAi = unytClan.DDAi;
             UnytValues = CulaUnit = unytClan.default;
+            DDAi = unytClan.DDAi;
             MonthValues = unytClan.MonthValues;
             Life = unytClan.Life;
             World = unytClan.World;
             VoCuc = unytClan.VoCuc;
+
 
             ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
             ZERO = reUsed.ZERO;
@@ -387,6 +391,7 @@
             Object.freeze(ZERO);
             Object.freeze(STR_LEN_ZERO);
             Object.freeze(KÝ_SỐ_MỘT);
+
 
             let btnFullScreen = document.getElementById("full-screen-btn");
             btnFullScreen.addEventListener('click', toggleFullScreen);

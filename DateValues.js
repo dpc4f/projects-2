@@ -70,7 +70,6 @@ export default class DateValues {
 
     #subscriber = [];
 
-
     constructor(yr = DateValues.USE_HERE_DAY, mt = -1, dt = -1) {
 
         if (DateValues.Helpers.isValidNumeric(yr, mt, dt) == false) return; // invalid parameters
@@ -125,94 +124,6 @@ export default class DateValues {
 
     }
 
-    static get #Now() {
-
-        this.#hereDate = new Date();
-
-        return this.#hereDate;
-    }
-
-    get IsDateTimeReady() {
-        return this.#bDateMeasured;
-    }
-
-    get DigitalYear() {
-        return this.#digitalYear;
-    }
-
-    set DigitalYear(year) {
-        this.#digitalYear = year;
-    }
-
-    /***
-     * [; nr] refactor this property of DateValues'
-     * 
-     */
-    get MonthLocation() {
-        return this.#mtIdx;
-    }
-
-    set MonthLocation(monthLoc) {
-        /*** 
-         * do parameter's validation 
-         * 
-         * */ // --> done
-
-        if (monthLoc < 0 || monthLoc >= DateValues.Constants.ONE_YEAR_IN_MONTHS) {
-            this.#logger.logInfor('Invalid month index provided');
-            return;
-        }
-
-        this.#mtIdx = monthLoc;
-        this.#dtIdx = 1; // update date to the beginning of the month <-- will revise later <-- done
-    }
-
-    get ElteMonthLoc() { // getter to return elte month index
-
-        /*** 
-         * [; nr] return the Elte Month
-         * 
-         * 
-         * */ // --> done
-
-        return DateValues.convertToElteMonthLoc(this.#mtIdx);
-    }
-
-    get DayIndex() {
-        return this.#dyIdx;
-    }
-
-    get ElteDayIndex() {
-        return DateValues.toTuesdayFirst(this.DayIndex);
-    }
-
-    get WeekFall() {
-        return this.whichDayIsTheDay(this.#dyIdx);
-    }
-
-    get SoleDateIdx() {
-        return this.#dtIdx; // sole-date index in the month
-    }
-
-    get WeekNo() {
-        return this.#wkNo; // week index in the year
-    }
-
-    get IsLeapYear() {
-        return this.#cUnit.BoolLeapYear;
-    }
-
-    get TimeValues() {
-        return this.#timeVal;
-    }
-
-    get Helpers() {
-        return this.#helpers;
-    }
-
-    get isAdditionalYear() {
-        return this.#mtIdx < 2;
-    }
 
     addSubscribers(object) {
         if (!object) return;
@@ -559,7 +470,7 @@ export default class DateValues {
             setInterval(async () => {
                 await this.timeTheDay();
                 MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
-                notifySubscribers();
+                this.notifySubscribers();
             }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
 
             // this.#firstTimeCalledBySetTimeOut = true;
@@ -570,7 +481,7 @@ export default class DateValues {
              */ // --> done
             await this.timeTheDay(); // will be run @the beginning of the next day's
             MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
-            notifySubscribers();
+            this.notifySubscribers();
         }, duration);
 
 
@@ -995,6 +906,95 @@ export default class DateValues {
         }
 
         return ret;
+    }
+
+      static get #Now() {
+
+        this.#hereDate = new Date();
+
+        return this.#hereDate;
+    }
+
+    get IsDateTimeReady() {
+        return this.#bDateMeasured;
+    }
+
+    get DigitalYear() {
+        return this.#digitalYear;
+    }
+
+    set DigitalYear(year) {
+        this.#digitalYear = year;
+    }
+
+    /***
+     * [; nr] refactor this property of DateValues'
+     * 
+     */
+    get MonthLocation() {
+        return this.#mtIdx;
+    }
+
+    set MonthLocation(monthLoc) {
+        /*** 
+         * do parameter's validation 
+         * 
+         * */ // --> done
+
+        if (monthLoc < 0 || monthLoc >= DateValues.Constants.ONE_YEAR_IN_MONTHS) {
+            this.#logger.logInfor('Invalid month index provided');
+            return;
+        }
+
+        this.#mtIdx = monthLoc;
+        this.#dtIdx = 1; // update date to the beginning of the month <-- will revise later <-- done
+    }
+
+    get ElteMonthLoc() { // getter to return elte month index
+
+        /*** 
+         * [; nr] return the Elte Month
+         * 
+         * 
+         * */ // --> done
+
+        return DateValues.convertToElteMonthLoc(this.#mtIdx);
+    }
+
+    get DayIndex() {
+        return this.#dyIdx;
+    }
+
+    get ElteDayIndex() {
+        return DateValues.toTuesdayFirst(this.DayIndex);
+    }
+
+    get WeekFall() {
+        return this.whichDayIsTheDay(this.#dyIdx);
+    }
+
+    get SoleDateIdx() {
+        return this.#dtIdx; // sole-date index in the month
+    }
+
+    get WeekNo() {
+        return this.#wkNo; // week index in the year
+    }
+
+    get IsLeapYear() {
+        return this.#cUnit.BoolLeapYear;
+    }
+
+    get TimeValues() {
+        return this.#timeVal;
+    }
+
+    get Helpers() {
+        return this.#helpers;
+    }
+
+    get isAdditionalYear() {
+        return this.#mtIdx < 2;
     }
 
 }
