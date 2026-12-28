@@ -305,7 +305,7 @@
 </head>
 
 <body allowfullscreen class="main-bckgrd-colo">
-    <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullscreen()"></button>
+    <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullScreen()"></button>
     <div id="wordings" class="morph-container word">
         <div class="letter-L change-grad"></div>
         <div class="u change-grad">u</div>
@@ -314,6 +314,56 @@
     </div>
 
     <script>
+
+         window.onload = async () => {
+
+            let daVal = await import("./DateValues.js");
+            DateValues = daVal.default;
+
+            let dTime = await import("./TimeValues.js");
+            TimeValues = dTime.default;
+
+            let reUsed = await import ("./Re-used Components.js");
+            Logger = reUsed.default;
+            sleep = reUsed.Sleep;
+            toggleFullScreen = reUsed.toggleFullScreen;
+                        
+            let unytClan = await import("./Unyt Family.js");
+            UnytValues = CulaUnit = unytClan.default;
+            DDAi = unytClan.DDAi;
+            MonthValues = unytClan.MonthValues;
+            Life = unytClan.Life;
+            World = unytClan.World;
+            VoCuc = unytClan.VoCuc;
+
+
+            ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
+            ZERO = reUsed.ZERO;
+            STR_LEN_ZERO = reUsed.STR_LEN_ZERO;
+            KÝ_SỐ_MỘT = reUsed.KÝ_SỐ_MỘT;
+
+            Object.freeze(ZERO_PLAIN_TEXT);
+            Object.freeze(ZERO);
+            Object.freeze(STR_LEN_ZERO);
+            Object.freeze(KÝ_SỐ_MỘT);
+
+
+            
+            await updateToHereDate();
+
+            
+            timeVal = new TimeValues(); 
+            initializePlatonTime(timeVal);
+
+            renderDateShiftVarieties();
+            
+            // let th = document.getElementById('th-aten');
+            // th.addEventListener('click', changeMonth);
+
+            let btnFullScreen = document.getElementById("full-screen-btn");
+            btnFullScreen.addEventListener('click', toggleFullScreen);         
+        };
+
         function createParticle() { // Particles
             const p = document.createElement("div");
             const size = Math.random() * 8 + 2;
@@ -382,9 +432,6 @@
         
     </script>
 
-    <script src='TimeValues.js'></script>
-    <script src='DateValues.js'></script>
-    <script src='Unyt Family.js'></script>
-    <script src='Re-used Components.js'></script>
+  
 </body>
 </html>
