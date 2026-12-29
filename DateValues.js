@@ -31,19 +31,19 @@ export default class DateValues {
     static HOSE = 11;
 
     #digitalYear; // elte year is a string; while Gregorian year is a number && in Computers it's represented by digit(s)
-    #mtIdx; // represent month index in gregorian calendar
+    #monthLocat; // represent month index in gregorian calendar
     #dtIdx; // sole-date index of the gregorian month
     #dyIdx; // day index in the week
     #wkNo; // week number in the elte year
 
     #hereDigiYear; // here digital gregorian year
-    #hmtIdx; // here month index
+    #hMonthLoc; // here month index
     #hdtIdx; // here sole-date index
     #hdyIdx; // here day index
     #hwkNo; // here week number
 
     #setDigiYear; //
-    #smtIdx; //
+    #sMonthLoc; //
     #sdtIdx;
     #sdyIdx;
     #swkNo;
@@ -110,13 +110,13 @@ export default class DateValues {
             let resultValidation = this.isValidGregorianValues(mt, yr, dt);
             if (resultValidation[0] == true) {
                 this.#setDigiYear = yr; // yr > -1
-                this.#smtIdx = mt;
+                this.#sMonthLoc = mt;
                 this.#sdtIdx = dt;
                 // DateValues.#LeapYear = DateValues.isLeapYear(this.#setDigiYear); 
                 // // [; nr] why is this variable a static variable .? <-- done
-                this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay();
+                this.#sdyIdx = (new Date(this.#setDigiYear, this.#sMonthLoc, this.#sdtIdx)).getDay();
                 this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear,
-                    this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx)); // <-- modify OR code a new function
+                    this.#sMonthLoc, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx)); // <-- modify OR code a new function
                 // --> new function implemented
                 this.useSetValues();
             }
@@ -215,11 +215,11 @@ export default class DateValues {
         }
 
         this.#setDigiYear = y;
-        this.#smtIdx = m;
+        this.#sMonthLoc = m;
         this.#sdtIdx = d;
-        this.#sdyIdx = (new Date(this.#setDigiYear, this.#smtIdx, this.#sdtIdx)).getDay(); // index of the day in its week; 0..6
+        this.#sdyIdx = (new Date(this.#setDigiYear, this.#sMonthLoc, this.#sdtIdx)).getDay(); // index of the day in its week; 0..6
         this.#swkNo = DateValues.getWeekNumber(this, this.#setDigiYear,
-            this.#smtIdx, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx));
+            this.#sMonthLoc, this.#sdtIdx, DateValues.toTuesdayFirst(this.#sdyIdx));
 
         this.useSetValues();
         this.#logger.logInfor('fromElteDate() has called; now it is the time to re-draw the calendar');
@@ -478,7 +478,7 @@ export default class DateValues {
 
             setInterval(async () => {
                 await this.timeTheDay();
-                MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
+                MonthValues.requestLunarValues(this.#hereDigiYear, this.#hMonthLoc);
                 this.notifySubscribers();
             }, DateValues.Constants.ONE_DAY_IN_MILLISECONDS); // will be run every day 4b the first day
 
@@ -489,7 +489,7 @@ export default class DateValues {
              * 
              */ // --> done
             await this.timeTheDay(); // will be run @the beginning of the next day's
-            MonthValues.requestLunarValues(this.#hereDigiYear, this.#hmtIdx);
+            MonthValues.requestLunarValues(this.#hereDigiYear, this.#hMonthLoc);
             this.notifySubscribers();
         }, duration);
 
@@ -647,7 +647,7 @@ export default class DateValues {
     }
 
     getElteDateWithElteMonthProvided(elteMonth) {
-        let elteYear = Iteration.convertToElteYear(this.#digitalYear, this.#mtIdx);
+        let elteYear = Iteration.convertToElteYear(this.#digitalYear, this.#monthLocat);
 
         return elteMonth + ' ' + this.#dtIdx.toString() + ' ' + elteYear;
     }
@@ -705,10 +705,10 @@ export default class DateValues {
 
                 this.#hdyIdx = Heredate.getDay();
                 this.#hdtIdx = Heredate.getDate();
-                this.#hmtIdx = Heredate.getMonth();
+                this.#hMonthLoc = Heredate.getMonth();
                 this.#hereDigiYear = DateValues.getYearNumberOnly(Heredate);
                 this.#cUnit = new CulaUnit(this.#hereDigiYear);
-                this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hmtIdx, this.#hdtIdx, this.#hdyIdx);
+                this.#hwkNo = DateValues.getWeekNumber(this, this.#hereDigiYear, this.#hMonthLoc, this.#hdtIdx, this.#hdyIdx);
                 this.useHereValues();
 
                 this.#bDateMeasured = true;
@@ -787,7 +787,7 @@ export default class DateValues {
 
     useSetValues() {
         this.#digitalYear = this.#setDigiYear;
-        this.#mtIdx = this.#smtIdx;
+        this.#monthLocat = this.#sMonthLoc;
         this.#dtIdx = this.#sdtIdx;
         this.#dyIdx = this.#sdyIdx;
         this.#wkNo = this.#swkNo;
@@ -795,7 +795,7 @@ export default class DateValues {
 
     useHereValues() {
         this.#digitalYear = this.#hereDigiYear;
-        this.#mtIdx = this.#hmtIdx;
+        this.#monthLocat = this.#hMonthLoc;
         this.#dtIdx = this.#hdtIdx;
         this.#dyIdx = this.#hdyIdx;
         this.#wkNo = this.#hwkNo;
@@ -804,7 +804,7 @@ export default class DateValues {
     useDefaultValues() {
         this.#hdyIdx = 0; // Thaw
         this.#hdtIdx = 1; // first day of the month
-        this.#hmtIdx = 2; // March of Gregorian Calendar
+        this.#hMonthLoc = 2; // March of Gregorian Calendar
         this.#hereDigiYear = DateValues.CURRENT_YEAR;
         this.#cUnit = new CulaUnit(DateValues.CURRENT_YEAR); // luckily 2020 is a leap year :-)
         this.#wkNo = 1;
@@ -814,11 +814,11 @@ export default class DateValues {
     }
 
     isHereDate(dateIndex, monthLocation, digiYear) {
-        return (dateIndex === this.#hdtIdx && monthLocation === this.#hmtIdx && digiYear === this.#hereDigiYear);
+        return (dateIndex === this.#hdtIdx && monthLocation === this.#hMonthLoc && digiYear === this.#hereDigiYear);
     }
 
     isSetDate(dateIndex, monthLocation, digiYear) {
-        return (dateIndex === this.#sdtIdx && monthLocation === this.#smtIdx && digiYear === this.#setDigiYear);
+        return (dateIndex === this.#sdtIdx && monthLocation === this.#sMonthLoc && digiYear === this.#setDigiYear);
     }
 
     static toTuesdayFirst(dayIndex) { // it is, 'Thaw day'
@@ -946,7 +946,7 @@ export default class DateValues {
      * 
      */
     get MonthLocation() {
-        return this.#mtIdx;
+        return this.#monthLocat;
     }
 
     set MonthLocation(monthLoc) {
@@ -960,7 +960,7 @@ export default class DateValues {
             return;
         }
 
-        this.#mtIdx = monthLoc;
+        this.#monthLocat = monthLoc;
         this.#dtIdx = 1; // update date to the beginning of the month <-- will revise later <-- done
     }
 
@@ -972,7 +972,7 @@ export default class DateValues {
          * 
          * */ // --> done
 
-        return DateValues.convertToElteMonthLoc(this.#mtIdx);
+        return DateValues.convertToElteMonthLoc(this.#monthLocat);
     }
 
     get DayIndex() {
@@ -1008,7 +1008,7 @@ export default class DateValues {
     }
 
     get isAdditionalYear() {
-        return this.#mtIdx < 2;
+        return this.#monthLocat < 2;
     }
 
 }
