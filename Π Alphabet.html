@@ -192,12 +192,15 @@
             div.appendChild(divNum);
             container.appendChild(div);
         }
+
+        window.onload = async () => {
+            let reUsed = await import ("./Re-used Components.js");
+            Logger = reUsed.default;
+            sleep = reUsed.Sleep;
+            toggleFullScreen = reUsed.toggleFullScreen;
+        }
     </script>
 
-    <script src='TimeValues.js'></script>
-    <script src='DateValues.js'></script>
-    <script src='Unyt Family.js'></script>
-    <script src='Re-used Components.js'></script>
     <div class="hidden invisible">Lau Dai be'l Anna</div>
 </body>
 
