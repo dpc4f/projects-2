@@ -133,7 +133,6 @@ export default class DateValues {
 
     }
 
-
     addSubscribers(object) {
         if (!object) return;
         this.#subscribers.push(object);
@@ -495,8 +494,6 @@ export default class DateValues {
 
 
     }
-
-
 
     /***
      * elteMonth will use denote, 'eltemonthLoc'
