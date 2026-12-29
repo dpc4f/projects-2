@@ -49,6 +49,13 @@ export default class DateValues {
     #swkNo;
 
     #timeVal;
+
+
+    /***
+     * [; nr] refactor hereDay 'n' hereDate
+     * 
+     * 
+     */
     hereDay;
 
     static CURRENT_YEAR = 2020;
