@@ -28,7 +28,7 @@ let bFullScreen = true;
 /***
  * 
  * class Logger
- * function toggleFullscreen()
+ * function toggleFullScreen()
  * 
  * 
  */
