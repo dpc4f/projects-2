@@ -161,6 +161,9 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
 /***
  * [; nr] extend the JS class Logger to make it a mini-system to replace Browser Debugger
  *
+ * still very soon; keep using Vanilla JavaScript
+ * 
+ * 
  *
  */ 
 
