@@ -522,10 +522,12 @@
 
 
             eleNgayThang = document.getElementById('dateWithoutTime');
-            eleNgayThang.addEventListener('now_time', onnow_time);
+            eleNgayThang.addEventListener('newDay', onnow_time);
             dateVal = new DateValues();
             dateVal.addSubscribers(eleNgayThang);
-            // dateVal.timeTheDay();
+            await sleep(1500);
+            let ele = document.getElementById('dateWithoutTime');
+            ele.innerText = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
 
             modifyOldDBRecordToAdhereToBackgroundColour();
         }
