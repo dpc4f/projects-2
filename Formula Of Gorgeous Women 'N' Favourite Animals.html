@@ -342,7 +342,7 @@
     </div>
     <div class="beloved old-db-record text-rendered invisible">
         <div type="text" class="名前" text-rendered></div>
-        <div type="text" id="DOB-3" class="dob" text-rendered></div>
+        <div type="text" id="DOB-3" class="dob" text-rendered>March 1 2020</div>
         <div type="text" id="ANI-3" class="colourAnimal invisible"></div>
     </div>
     <div hidden class="beloved old-db-record">
@@ -491,14 +491,14 @@
             let aLife = new Life(document.getElementById('DOB-2').innerText);
             document.getElementById('ANI-2').innerHTML = aLife.exchangeToAnimalByLunar();
 
-            aLife = new Life(document.getElementById('DOB-3').innerText);
-            document.getElementById('ANI-3').innerHTML = aLife.exchangeToAnimalByLunar();
+            // aLife = new Life(document.getElementById('DOB-3').innerText);
+            // document.getElementById('ANI-3').innerHTML = aLife.exchangeToAnimalByLunar();
             
-            // aLife = new Life(document.getElementById('DOB-4').innerText);
-            // document.getElementById('ANI-4').innerHTML = aLife.exchangeToAnimalByLunar();
+            // // aLife = new Life(document.getElementById('DOB-4').innerText);
+            // // document.getElementById('ANI-4').innerHTML = aLife.exchangeToAnimalByLunar();
             
-            aLife = new Life(document.getElementById('DOB-5').innerText);
-            document.getElementById('ANI-5').innerHTML = aLife.exchangeToAnimalByLunar();
+            // aLife = new Life(document.getElementById('DOB-5').innerText);
+            // document.getElementById('ANI-5').innerHTML = aLife.exchangeToAnimalByLunar();
             
             // document.getElementById('ANI-6').innerHTML =
             //     exchange2Animal(revertElteYear(document.getElementById('DOB-6').innerHTML.split(' ')[2]));
@@ -510,20 +510,20 @@
              * 
              */ // --> done
 
-            aLife = new Life(document.getElementById('DOB-7').innerText);
-            aLife = new Life(document.getElementById('DOB-7').innerText)
-            document.getElementById('ANI-7').innerHTML = aLife.exchangeToAnimalByLunar()
-            ; /* specially 4, Yifei Liu */
+            // aLife = new Life(document.getElementById('DOB-7').innerText);
+            // // aLife = new Life(document.getElementById('DOB-7').innerText)
+            // document.getElementById('ANI-7').innerHTML = aLife.exchangeToAnimalByLunar();
+           
             
-            aLife = new Life(document.getElementById('DOB-8').innerText);
-            document.getElementById('ANI-8').innerHTML = aLife.exchangeToAnimalByLunar();
+            // aLife = new Life(document.getElementById('DOB-8').innerText);
+            // document.getElementById('ANI-8').innerHTML = aLife.exchangeToAnimalByLunar();
 
 
             eleNgayThang = document.getElementById('dateWithoutTime');
             eleNgayThang.addEventListener('now_time', onnow_time);
             dateVal = new DateValues();
             dateVal.addSubscribers(eleNgayThang);
-            dateVal.timeTheDay();
+            // dateVal.timeTheDay();
 
             modifyOldDBRecordToAdhereToBackgroundColour();
         }
