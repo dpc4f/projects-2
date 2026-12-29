@@ -261,20 +261,19 @@ export default class TimeValues {
         /***
          * [; nr] investigate the sublte bug in displaying Galway time
          * 
-         */
+         */ // --> done
 
-        this.useDefaultValues();
-
-        let tmp = this.#h + additionalHours;
         let ret = '';
+        let tmp = this.#h + additionalHours;
         
-        if (tmp >= 0) { 
-            let hh = String(tmp % 24).padStart(2, '0');
-            let mm = String(this.#m).padStart(2, '0');
-            let ss = String(this.#s).padStart(2, '0');
-            
-            ret = `${hh}:${mm}` + (bSecond ? `:${ss}` : '');
+        while (tmp < 0) {
+            tmp = tmp < 0 ? 24 + tmp : tmp;
         }
+         
+        let hh = String(tmp % 24).padStart(2, '0');
+        let mm = String(this.#m).padStart(2, '0');
+        let ss = String(this.#s).padStart(2, '0');
+        ret = `${hh}:${mm}` + (bSecond ? `:${ss}` : '');
         
         return ret;
     }
