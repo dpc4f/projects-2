@@ -257,6 +257,14 @@ export default class TimeValues {
     }
 
     formatTime(additionalHours = 0, bSecond = false) {
+
+        /***
+         * [; nr] investigate the sublte bug in displaying Galway time
+         * 
+         */
+
+        this.useDefaultValues();
+
         let tmp = this.#h + additionalHours;
         let ret = '';
         
