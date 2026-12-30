@@ -177,10 +177,19 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
      * --> log outputs to files is very limited through vanilla JavaScript  
      * 
      * INFO
+     *  ˚˚˚ function name; timestamp; message
+     * 
+     * VERBOSE
+     *  ˚˚˚ method name; class name; timestamp; message(s)
+     * 
      * DEBUG
-     * DETAILEDLY
-     * LOG_SYSTEM
-     *       
+     *  ˚˚˚ method+class name; timestamp; variable(s) on the broad space; message(s)
+     * 
+     * IN_DETAIL
+     *  ˚˚˚ method+class name; timestamp; variable(s) on broad; call-stack on deep space; message(s)
+     * 
+     * SYSTEM_LOG
+     *  ˚˚˚ browers; OS infor; weather conditions; user accounts; ...
      * 
      * 
      *  // I love Annabel therefore I prefer Anna than Va^n
