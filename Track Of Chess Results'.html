@@ -297,22 +297,14 @@
     </div>
 
     <script>
-        const queenBody = document.getElementById("queenBody");
-        let rowCounter = 0;
-
-        function saveState() {
-            localStorage.setItem("davios_rows", queenBody.innerHTML);
-            localStorage.setItem("davios_counter", rowCounter);
-            localStorage.setItem("davios_king_status", document.getElementById("kingStatus").innerHTML);
-        }
 
         window.onload = async () => {
 
             let daVal = await import("./DateValues.js");
             DateValues = daVal.default;
 
-            // let dTime = await import("./TimeValues.js");
-            // TimeValues = dTime.default;
+            let dTime = await import("./TimeValues.js");
+            TimeValues = dTime.default;
 
             let reUsed = await import ("./Re-used Components.js");
             Logger = reUsed.default;
@@ -327,6 +319,7 @@
             World = unytClan.World;
             VoCuc = unytClan.VoCuc;
 
+
             ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
             ZERO = reUsed.ZERO;
             STR_LEN_ZERO = reUsed.STR_LEN_ZERO;
@@ -336,6 +329,16 @@
             Object.freeze(ZERO);
             Object.freeze(STR_LEN_ZERO);
             Object.freeze(KÝ_SỐ_MỘT);
+        }
+
+        
+        const queenBody = document.getElementById("queenBody");
+        let rowCounter = 0;
+
+        function saveState() {
+            localStorage.setItem("davios_rows", queenBody.innerHTML);
+            localStorage.setItem("davios_counter", rowCounter);
+            localStorage.setItem("davios_king_status", document.getElementById("kingStatus").innerHTML);
         }
 
         function loadState() {
