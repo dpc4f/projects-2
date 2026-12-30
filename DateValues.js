@@ -667,7 +667,7 @@ export default class DateValues {
      * 
      * time the day ~ measure values of the recent day
      * 
-     * now trending >< current power
+     * now trending >< current energy
      * 
      * 
      */
