@@ -101,7 +101,7 @@
         }
 
         .yao, .yao-1 {
-            background: darkorange;
+            background: rgb(0, 4, 255);
         }
 
         .yao-1 {
@@ -214,7 +214,7 @@
                 <button id="createRowBtn">
                     Add Queen Row
                 </button>
-                <div class="note right-align invisible">there's only 3 queens. always.</div>
+                <div class="note right-align invisible" class="hidden deprecated">there's only 3 queens. always.</div>
             </div>
             <div class="invisible obsoleted">
                 [a fact][Kate, nickname of whores'][updated][obsoleted] các { Phương --> Chi --> My } là các gái điếm :-|
@@ -226,7 +226,7 @@
                             <th>Nam Cung Hoàng Hậu</th>
                             <th>Đông Cung Hoàng Hậu</th>
                             <th>Tây Cung Hoàng Hậu</th>
-                            <th>General Purpose Castle</th>
+                            <th>Bắc Cung Hoàng Hậu</th>
                         </tr>
                     </thead>
                     <tbody id="queenBody">
@@ -291,11 +291,6 @@
         <div class="side"></div>
     </div>
 
-    <script src='TimeValues.js'></script>
-    <script src='DateValues.js'></script>
-    <script src='Unyt Family.js'></script>
-    <script src='Re-used Components.js'></script>
-
     <script>
         const queenBody = document.getElementById("queenBody");
         let rowCounter = 0;
@@ -304,6 +299,38 @@
             localStorage.setItem("davios_rows", queenBody.innerHTML);
             localStorage.setItem("davios_counter", rowCounter);
             localStorage.setItem("davios_king_status", document.getElementById("kingStatus").innerHTML);
+        }
+
+        window.onload = async () => {
+
+            let daVal = await import("./DateValues.js");
+            DateValues = daVal.default;
+
+            let dTime = await import("./TimeValues.js");
+            TimeValues = dTime.default;
+
+            let reUsed = await import ("./Re-used Components.js");
+            Logger = reUsed.default;
+            sleep = reUsed.Sleep;
+            toggleFullScreen = reUsed.toggleFullScreen;
+                        
+            let unytClan = await import("./Unyt Family.js");
+            UnytValues = CulaUnit = unytClan.default;
+            DDAi = unytClan.DDAi;
+            MonthValues = unytClan.MonthValues;
+            Life = unytClan.Life;
+            World = unytClan.World;
+            VoCuc = unytClan.VoCuc;
+
+            ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
+            ZERO = reUsed.ZERO;
+            STR_LEN_ZERO = reUsed.STR_LEN_ZERO;
+            KÝ_SỐ_MỘT = reUsed.KÝ_SỐ_MỘT;
+
+            Object.freeze(ZERO_PLAIN_TEXT);
+            Object.freeze(ZERO);
+            Object.freeze(STR_LEN_ZERO);
+            Object.freeze(KÝ_SỐ_MỘT);
         }
 
         function loadState() {
