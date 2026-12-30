@@ -552,9 +552,8 @@
             if (hh == hhOld && mm == mmOld && ss == ssOld) { // nothing changes
                 setTimeout(() => checkTimeChange(), duration);
                 duration = 10; // 10 milli-seconds
+                return;
             }
-
-            return;
             
             duration *= 100; // check time each one second
             setTimeout(() => checkTimeChange(), duration);
