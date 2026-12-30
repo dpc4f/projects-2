@@ -459,10 +459,10 @@
             Object.freeze(KÝ_SỐ_MỘT);
 
 
-            eleGioPhut = document.getElementById('time_HHMM');
-            eleGioPhut.addEventListener('newtime_second', onnewtime_second);
+            // eleGioPhut = document.getElementById('time_HHMM');
+            // eleGioPhut.addEventListener('newtime_second', onnewtime_second);
             tVal = new TimeValues(); 
-            tVal.addSubscribers(eleGioPhut);
+            // tVal.addSubscribers(eleGioPhut);
 
            
 
@@ -525,16 +525,47 @@
             eleNgayThang.addEventListener('newDay', onnow_time);
             dateVal = new DateValues();
             dateVal.addSubscribers(eleNgayThang);
+
+            checkTimeChange();
             await sleep(2000);
             eleNgayThang.innerText = UnytValues.getDateValuesTimeStamp(dateVal, UnytValues.FULL_FORM_DATE, DateValues.NGÀY_NHÌ);
 
             modifyOldDBRecordToAdhereToBackgroundColour();
         }
 
+        let hh = null;
+        let mm = null;
+        let ss = null;
+        function checkTimeChange() {
+            let duration = 10; // 10 milliseconds
+            let hhOld = hh, mmOld = mm, ssOld = ss;
+
+            
+            hh = tVal.Hour;
+            mm = tVal.Minute;
+            ss = tVal.Second;
+
+            if (hh == null) {
+                setTimeout(() => checkTimeChange(), duration);
+            }
+
+            if (hh == hhOld && mm == mmOld && ss == ssOld) { // nothing changes
+                setTimeout(() => checkTimeChange(), duration);
+                duration = 10; // 10 milli-seconds
+            }
+
+            return;
+            
+            duration *= 100; // check time each one second
+            setTimeout(() => checkTimeChange(), duration);
+
+            onnewtime_second();
+        }
+
         function onnewtime_second(event) {
             
-            let ele = document.getElementById('time_HHMM');
-            ele.textContent = `${tVal.formatTime()}`;
+            let eleGioPhut = document.getElementById('time_HHMM');
+            eleGioPhut.textContent = `${tVal.formatTime()}`;
 
         }
 
