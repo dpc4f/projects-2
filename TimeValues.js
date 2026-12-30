@@ -32,7 +32,7 @@ export default class TimeValues {
     #logger;
     #subscribers = [];
 
-    #timeIsReady = false;
+    static IsTimeValuesReady = false;
 
     constructor(bEnableLogging = true) { 
         /***
@@ -122,7 +122,7 @@ export default class TimeValues {
         let strJsonThoiGian = TimeValues.ERROR;
         
         try {
-            this.#h = null;
+            TimeValues.IsTimeValuesReady = false;
             let response = await fetch('http://localhost:8080/api/TimeRequester');  
             
             if (!response.ok) {
@@ -145,6 +145,7 @@ export default class TimeValues {
 
             this.#logger && (this.#logger.logInfor("Response from DLL: " + gioPhut, true, 'timeTheRecentMoment'));
             
+            TimeValues.IsTimeValuesReady = true;
             const [hh, mm, ss] = gioPhut.split(":");    
             this.Hour = parseInt(hh);
             this.Minute = parseInt(mm);

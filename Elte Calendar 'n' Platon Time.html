@@ -619,7 +619,7 @@
                 await dateVal.timeTheDay();
             }
                 
-            while (!dateVal.IsDateTimeReady) {
+            while (!dateVal.IsDateValuesReady) {
                 await sleep(500); // sleep 4, 2+3 second
             }
          
@@ -953,10 +953,12 @@
             };
         }
 
-        function initializePlatonTime(tVal) {
+        async function initializePlatonTime(tVal) {
             if (!tVal) tVal = new TimeValues();
 
-            
+            if (!tVal.IsTimeValuesReady) {
+                await sleep(4000);
+            }
 
             dacetPlural = document.getElementById('dustin-plural');
             tVal.addSubscribers(dacetPlural);

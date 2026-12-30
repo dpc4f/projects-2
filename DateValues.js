@@ -926,7 +926,7 @@ export default class DateValues {
         return this.#hereDate;
     }
 
-    get IsDateTimeReady() {
+    get IsDateValuesReady() {
         return this.#bDateMeasured;
     }
 
