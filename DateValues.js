@@ -660,6 +660,16 @@ export default class DateValues {
      * [; nr] separate business logic w/ GUI updating; i.e re-locate part of code on GUI to another method of class
      * 
      * 
+     * 
+     * today current year current month current moment <-- belong to the time of 2020
+     * 
+     * hereday now here year recent moment <-- here time
+     * 
+     * time the day ~ measure values of the recent day
+     * 
+     * now trending >< current power
+     * 
+     * 
      */
 
     async timeTheDay() {
