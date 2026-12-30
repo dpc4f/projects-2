@@ -162,18 +162,20 @@
             await writeLog_02();
 
             alert('abcd');
+
+            writeLog();
         }
 
         function writeLog() {
             sleep(15000); // call Sleep to hold on 4, 15 seconds
             text_change.innerHTML = 'DONE The Testing';
-            console.log('done the testing');
+            console.log('done the testing - final');
 
         }
 
         async function writeLog_02() {
             await sleep(11000); // call Sleep to hold on 4, 11 seconds
-            text_change.value = 'DONE The Testing [writeLog_02]';
+            text_change.inner = 'DONE The Testing [writeLog_02]';
             alert('done the testing - 02');
 
         }
