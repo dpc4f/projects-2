@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/jpeg" href="FavouriteIcons/theta-kim-thoa.jpeg">
     <link rel="stylesheet" type="text/css" href="Re-used Styles.css">
-    <title>{ Π, Bi } ðɪ Alphabet</title>
+    <title>Sleep Function Trying</title>
 
     <style>
         body {
@@ -128,10 +128,40 @@
     <script>
     
         window.onload = async () => {
+              let daVal = await import("./DateValues.js");
+            DateValues = daVal.default;
+
+            let dTime = await import("./TimeValues.js");
+            TimeValues = dTime.default;
+
             let reUsed = await import ("./Re-used Components.js");
             Logger = reUsed.default;
             sleep = reUsed.Sleep;
             toggleFullScreen = reUsed.toggleFullScreen;
+                        
+            let unytClan = await import("./Unyt Family.js");
+            UnytValues = CulaUnit = unytClan.default;
+            DDAi = unytClan.DDAi;
+            MonthValues = unytClan.MonthValues;
+            Life = unytClan.Life;
+            World = unytClan.World;
+            VoCuc = unytClan.VoCuc;
+
+
+            ZERO_PLAIN_TEXT = reUsed.ZERO_PLAIN_TEXT;
+            ZERO = reUsed.ZERO;
+            STR_LEN_ZERO = reUsed.STR_LEN_ZERO;
+            KÝ_SỐ_MỘT = reUsed.KÝ_SỐ_MỘT;
+
+            Object.freeze(ZERO_PLAIN_TEXT);
+            Object.freeze(ZERO);
+            Object.freeze(STR_LEN_ZERO);
+            Object.freeze(KÝ_SỐ_MỘT);
+
+
+            await writeLog_02();
+
+            alert('abcd');
         }
 
         function writeLog() {
@@ -140,6 +170,23 @@
             console.log('done the testing');
 
         }
+
+        async function writeLog_02() {
+            await sleep(11000); // call Sleep to hold on 4, 11 seconds
+            text_change.value = 'DONE The Testing [writeLog_02]';
+            alert('done the testing - 02');
+
+        }
+
+        
+
+        
+
+        
+
+        writeLog_02();
+
+        
 
     </script>
 
