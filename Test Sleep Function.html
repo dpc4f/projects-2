@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="FavouriteIcons/theta-kim-thoa.jpeg">
+    <link rel="stylesheet" type="text/css" href="Re-used Styles.css">
+    <title>{ Π, Bi } ðɪ Alphabet</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            align-items: center;
+            align-content: center;
+            text-align: center;
+            background-color: rgb(206, 206, 224) !important;
+        }
+
+        h1 {
+            text-align: center;
+            align-self: center;
+            align-content: center;
+        }
+
+        #alphabet {
+            display: inline-grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            justify-items: center;
+            align-self: center;
+            align-content: center;
+            margin: 20px;
+        }
+
+        .letter {
+            background-color: #e7dfdf;
+            border: 1px solid #1f15aa;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            min-width: 80px;
+            font-size: 26px;
+        }
+
+        .number {
+            background-color: #e7dfdf;
+            text-align: center;
+            font-size: 13px;
+            color: black;
+        }
+
+        .box {
+            box-shadow: 0 2px 8px 0 rgb(0 0 0 / 14%);
+            border-radius: 15px;
+            padding: 10px 5px;
+            margin: 5px;
+        }
+
+        .symbol {
+            font-size: 1.9em;
+            font-family: -webkit-pictograph;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        .ambitious-odin {
+            color: darkviolet;
+            /* change from dark-magenta to magenta */
+            /* [NOV 16 current_year+6] change magenta to dark-violet */
+        }
+
+        .censored {
+            color: transparent;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .pale-indigo {
+            color: #C8A2C8;
+            font-size: 17px;
+        }
+
+        .mini-creature {
+            font-size: 12px;
+            color: rgb(20, 33, 220);
+            /*font-weight: normal;*/
+            margin-left: -14px;
+            margin-top: -12px;
+            position: absolute;
+        }
+
+        .note,
+        .note-green,
+        .note-blue {
+            font-size: 17px;
+            color: darkgreen;
+            margin-left: 483px;
+            margin-top: 14px;
+        }
+
+        .note-blue {
+            color: rgb(106, 209, 228);
+            margin-left: 483px;
+            margin-top: 14px;
+        }
+
+        .note-green {
+            margin: 0;
+        }
+
+        .character-z {
+            color: darkred;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body allowfullscreen class="main-bckgrd-colo">
+    <button id="full-screen-btn" class="main-bckgrd-colo" onclick="toggleFullScreen()"></button>
+    <h1 id="text_change">This Is To Test SLEEP Function</h1>
+
+    <script>
+    
+        window.onload = async () => {
+            let reUsed = await import ("./Re-used Components.js");
+            Logger = reUsed.default;
+            sleep = reUsed.Sleep;
+            toggleFullScreen = reUsed.toggleFullScreen;
+        }
+
+        await sleep(15000); // call Sleep to hold on 4, 15 seconds
+
+        text_change.innerHTML = 'DONE The Testing';
+
+    </script>
+
+    <div class="hidden invisible">Castle Of The Arbitrary Tester</div>
+</body>
+
+</html>
