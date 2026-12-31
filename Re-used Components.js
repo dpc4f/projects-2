@@ -255,12 +255,15 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
     //     file.close();
     // }
 
-    logInfor(message, bTimeStamp = true, bCallerName = true) {   
+    // INFO
+    // *  ˚˚˚ function name (caller's name); timestamp; message
+    logInfor(message, bCallerName = true) {   
         
         if (Logger.Initialized == false) {
             this.initializeLogging();
         }
 
+        let bTimeStamp = true;
         let timeStamp = bTimeStamp ? this.#timeVal.formatTime(ZERO, true) : STR_LEN_ZERO;
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
 
@@ -277,15 +280,31 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         console.log(strMsg);
     }
 
-    logDebug(message, bTimeStamp, method, className = null, ...variables) {
+    //VERBOSE
+    // *  ˚˚˚ method name; class name; timestamp; message(s)
+    logVerbose(message, className = null, ...variables) {
 
     }
 
-    logDetailedly(message, bTimeStamp, method, className = null, callstack = null, input = null, output = null, lineNumber = null, ...variables) {
+    //* DEBUG
+    // *  ˚˚˚ method+class name; timestamp; variable(s) on the broad space; message(s)
+     * 
+    // 
+    logDebug(message, input = null, output = null, lineNumber = null, ...variables) {
 
     }
 
-    logLogSystem(message, bTimeStamp, className, method, browser, version, input, output, lineNumber, ...variables) { 
+    //* IN_DETAIL
+    // *  ˚˚˚ method+class name; timestamp; variable(s) on broad; call-stack on deep space; message(s)
+    // * 
+    logInDetail(message, listOfVariables, ...callstacks) {
+
+    }
+     
+    //* SYSTEM_LOG
+    // *  ˚˚˚ browers; OS infor; weather conditions; user accounts; ...
+    // *
+    logSystem(message, bTimeStamp, className, method, browser, version, input, output, lineNumber, ...variables) { 
         
         /***
          * TBD
