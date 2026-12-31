@@ -146,10 +146,16 @@
         .hidden, .invisible {
             display: none;
         }
+        
+        .debugger {
+            width: 100%;
+            height: 100vh;
+
+        }
     </style>
 </head>
 
-<body allowfullscreen class="main-bckgrd-colo">
+<body allowfullscreen class="main-bckgrd-colo" onmousedown="toggleDebugger()">
     <div class="container">
         <h1 class="center">Age Calculator</h1>
         <div>
@@ -189,8 +195,17 @@
             <div>6 tuổi vào lớp 1
         </div>
     </div>
+    <div id="debger" class="debugger" hidden>
+
+
+    </div>
 
     <script>     
+    
+        function toggleDebugger() {
+            debger.hidden = !debger.hidden;
+        }
+
 
         // Athena is a goddess, wife of Zeus'
 
