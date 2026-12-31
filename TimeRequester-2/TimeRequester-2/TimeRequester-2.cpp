@@ -32,6 +32,7 @@ System::DateTime TimeRequester::GetNetworkTime()
 		fractPart = SwapEndianness(fractPart);
 
 		UInt64 milliseconds = (intPart * 1000L) + ((fractPart * 1000L) / 0x100000000L);
+		milliseconds += 480 * 1000; // 8 mintues added
 
 		//// NTP time starts on Jan 1, 1900
 		networkDateTime = 
