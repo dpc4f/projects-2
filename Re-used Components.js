@@ -320,6 +320,8 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         }
         
         strMsg += message;
+        strMsg += `<br />`;
+        
         return strMsg;
     }
 
@@ -350,27 +352,39 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         method = typeof bCallerName === 'string' ? bCallerName : method;
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
         strMsg += className !== Logger.DEFAULT ?  '[' + className + ']' : STR_LEN_ZERO;
+        strMsg += message;
         strMsg += `<br />`;
 
-        strMsg += lineNumber != Logger.DEFAULT ? '    line number: ' + lineNumber : STR_LEN_ZERO;
-        strMsg += `<br />`;
+        strMsg += `<div><span style='display: inline; font-weight: 700;'>    line number: `;
+        strMsg += `</span>`;
+        strMsg += lineNumber != Logger.DEFAULT ? lineNumber : STR_LEN_ZERO;
+        strMsg +=`</div>`;
+      
 
-        strMsg += variables != Logger.DEFAULT ? '    variables: ' + variables.toString() : STR_LEN_ZERO;
-        strMsg += `<br />`;
+        strMsg += `<div><span style='display: inline; font-weight: 700;'>    variables: `;
+        strMsg += `</span>`;
+        strMsg += variables != Logger.DEFAULT ? variables.toString() : STR_LEN_ZERO;
+        strMsg +=`</div>`;
+     
 
-        strMsg += inputParams != Logger.DEFAULT ? '    input parameters: ' + inputParams.toString() : STR_LEN_ZERO;
-        strMsg += `<br />`;
+        strMsg += `<div><span style='display: inline; font-weight: 700;'>    input parameters: `;
+        strMsg += `</span>`;
+        strMsg += inputParams != Logger.DEFAULT ? inputParams.toString() : STR_LEN_ZERO;
+        strMsg +=`</div>`;
+  
 
-        strMsg += outputRet != Logger.DEFAULT ? '    output: ' + outputRet.toString() : STR_LEN_ZERO;
-        strMsg += `<br />`;
+        strMsg += `<div><span style='display: inline; font-weight: 700;'>    output: `;
+        strMsg += `</span>`;
+        strMsg += outputRet != Logger.DEFAULT ? outputRet.toString() : STR_LEN_ZERO;
+        strMsg +=`</div>`;
+    
         
         strMsg = strMsg.trim();
         while (strMsg.length < Logger.Constants.STANDARD_HEADER_LENGTH) {
             strMsg += ' ';
         }
         
-        strMsg += message;
-        strMsg += `<br /><br />`;
+        strMsg += `<br />`;
 
         return strMsg;
 
