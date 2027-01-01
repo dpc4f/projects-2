@@ -255,21 +255,33 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         return Logger.#logger;
     }
 
-    static DEFAULT = 0
+    static DEFAULT = 0;
+    static #htmlString = null;
+    #ctrHandle = null;
+
+    set ControlHandle(idControl) {
+        if (!idControl) return;
+
+        this.#ctrHandle = idControl;
+
+    }
+
 
     logginFullMessage(message, functionName = Logger.DEFAULT, timestamp = Logger.DEFAULT, //infor
                         className = Logger.DEFAULT, lineNumber = Logger.DEFAULT, callStack = Logger.DEFAULT, // verbose
                         variables = Logger.DEFAULT, inputParams = Logger.DEFAULT, outputRet = Logger.DEFAULT, // debug
                         ...systemInfor /* system_log */) {
-        switch (logLevel) {
+        switch (this.#logLevel) {
             case LOG_INFOR:
-                logInfor(message);    
+                Logger.#htmlString = logInfor(message);    
             break;
             
             case LOG_VERBOSE:
+                logVerbose(message);
                 break;
             
-            case LOG_DEBUG: 
+            case LOG_DEBUG:
+                logDebug(message);
                 break;
             
             case IN_DETAIL:
@@ -278,6 +290,9 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
             default: // LOG_SYSTEM
                 break;
         }
+
+        // showLogInControl();
+        this.#ctrHandle.innerHTML += Logger.#htmlString;
     }
 
     // INFO
@@ -303,7 +318,7 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         }
         
         strMsg += message;
-        console.log(strMsg);
+        return strMsg;
     }
 
     //VERBOSE
@@ -340,22 +355,30 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
 
 }
 
+Object.freeze(Logger.DEFAULT);
+
+
+
 Logger.Constants = class {
 
     static get INFO() {
         return 0;
     }
 
-    static get DEBUG() {
+    static get VERBOSE() {
         return 1;
     }
 
-    static get DETAILEDLY() {
+    static get DEBUG() {
         return 2;
     }
 
-    static get LOG_SYSTEM() {
+    static get IN_DETAIL() {
         return 3;
+    }
+
+    static get LOG_SYSTEM() {
+        return 4;
     }
 
     static get STANDARD_HEADER_LENGTH() {
