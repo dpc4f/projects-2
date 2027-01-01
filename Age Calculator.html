@@ -243,6 +243,9 @@
 
             const gregorianDOB = document.getElementById('gregorianDOB').value;
             if (gregorianDOB.trim().split(' ').length < 3) return;
+
+            logger.LogLevel = Logger.Constants.INFOR;
+            logger.logginFullMessage(gregorianDOB);
             
             const date = new Date(gregorianDOB);
             if (isNaN(date.getTime())) return;
@@ -251,7 +254,7 @@
             let day = date.getDate();
             let year = DateValues.getYearNumberOnly(date);
             let checkbox = document.getElementById('injectedCheckbox');
-            
+
             if (month == 10 && (day == 27 || day == 28) && year == 1982) {
                 checkbox.checked = true;
                 checkbox.disabled = false;
@@ -259,6 +262,12 @@
                 checkbox.checked = false;
                 checkbox.disabled = true;
             }
+
+            logger.LogLevel = Logger.Constants.DEBUG;
+            logger.logginFullMessage(' ', Logger.DEFAULT, Logger.DEFAULT, 
+                                        Logger.DEFAULT, '260', Logger.DEFAULT, 
+                                        ['month', 'day', 'year'], Logger.DEFAULT, [month.toString(), day.toString(), year.toString(), checkbox.checked] 
+                                    ); 
         }
 
         function calculateAge() {
