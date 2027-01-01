@@ -349,7 +349,9 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
 
         let bCallerName = true;
         let err = new Error();
-        let lineNo = err.lineNumber;
+        var caller_line = err.stack.split("\n")[4];
+        var index = caller_line.indexOf("at ");
+        lineNo = caller_line.slice(index+2, caller_line.length);
         let method = bCallerName ? err.stack?.split("\n")[3]?.trim().split(" ")[1] : null;
         method = typeof bCallerName === 'string' ? bCallerName : method;
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
@@ -359,7 +361,7 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
 
         strMsg += `<div><span style='display: inline; font-style: italic;'>    line number: `;
         strMsg += `</span>`;
-        strMsg += lineNumber != Logger.DEFAULT ? lineNo : STR_LEN_ZERO;
+        strMsg += lineNo != Logger.DEFAULT ? lineNo : STR_LEN_ZERO;
         strMsg +=`</div>`;
       
 
