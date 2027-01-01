@@ -348,17 +348,22 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         let bCallerName = true;
         let method = bCallerName ? (new Error()).stack?.split("\n")[3]?.trim().split(" ")[1] : null;
         method = typeof bCallerName === 'string' ? bCallerName : method;
-        strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
+        strMsg += method ? '[\tmethod: ' + method + ']' : STR_LEN_ZERO;
 
-        strMsg += className !== Logger.DEFAULT ?  '[' + className + ']' : STR_LEN_ZERO;
+        strMsg += className !== Logger.DEFAULT ?  '[\tclass name: ' + className + ']' : STR_LEN_ZERO;
+        strMsg += `<br >`;
 
-        strMsg += lineNumber != Logger.DEFAULT ? '[' + lineNumber + ']' : STR_LEN_ZERO;
+        strMsg += lineNumber != Logger.DEFAULT ? '[\tline number: ' + lineNumber + ']' : STR_LEN_ZERO;
+        strMsg += `<br >`;
 
-        strMsg += variables != Logger.DEFAULT ? '[' + variables.toString() + ']' : STR_LEN_ZERO;
+        strMsg += variables != Logger.DEFAULT ? '[\tvariables: ' + variables.toString() + ']' : STR_LEN_ZERO;
+        strMsg += `<br >`;
 
-        strMsg += inputParams != Logger.DEFAULT ? '[' + inputParams.toString() + ']' : STR_LEN_ZERO;
+        strMsg += inputParams != Logger.DEFAULT ? '[\tinput parameters: ' + inputParams.toString() + ']' : STR_LEN_ZERO;
+        strMsg += `<br >`;
 
-        strMsg += outputRet != Logger.DEFAULT ? '[' + outputRet.toString() + ']' : STR_LEN_ZERO;
+        strMsg += outputRet != Logger.DEFAULT ? '[\toutput: ' + outputRet.toString() + ']' : STR_LEN_ZERO;
+        strMsg += `<br >`;
         
         strMsg = strMsg.trim();
         while (strMsg.length < Logger.Constants.STANDARD_HEADER_LENGTH) {
@@ -366,6 +371,8 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         }
         
         strMsg += message;
+        strMsg += `<br >`;
+
         return strMsg;
 
     }

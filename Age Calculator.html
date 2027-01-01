@@ -283,7 +283,8 @@
             logger.LogLevel = Logger.Constants.DEBUG;
             logger.logginFullMessage('call thisLife.calculateAge: ', Logger.DEFAULT, Logger.DEFAULT, 
                                         Logger.DEFAULT, '282', Logger.DEFAULT, 
-                                        ['dayDiff', 'yearsOld', 'residuce', 'roundingYearsOld'], '', [dayDiff.toString(), yearsOld.toString(), residuce.toString()], Logger.DEFAULT); 
+                                        ['dayDiff', 'yearsOld', 'residuce', 'roundingYearsOld'], '', [dayDiff.toString(), yearsOld.toString(), residuce.toString(), roundingYearsOld.toString()], 
+                                    ); 
             
             
             resultDiv.textContent = `You are ${ dayDiff.toLocaleString() } days old`;
