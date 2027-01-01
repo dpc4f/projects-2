@@ -352,28 +352,28 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         method = typeof bCallerName === 'string' ? bCallerName : method;
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
         strMsg += className !== Logger.DEFAULT ?  '[' + className + ']' : STR_LEN_ZERO;
-        strMsg += message;
+        strMsg += ' ' + message;
         strMsg += `<br />`;
 
-        strMsg += `<div><span style='display: inline; font-weight: 700;'>    line number: `;
+        strMsg += `<div><span style='display: inline; font-style: italic;'>    line number: `;
         strMsg += `</span>`;
         strMsg += lineNumber != Logger.DEFAULT ? lineNumber : STR_LEN_ZERO;
         strMsg +=`</div>`;
       
 
-        strMsg += `<div><span style='display: inline; font-weight: 700;'>    variables: `;
+        strMsg += `<div><span style='display: inline; font-style: italic;'>    variables: `;
         strMsg += `</span>`;
         strMsg += variables != Logger.DEFAULT ? variables.toString() : STR_LEN_ZERO;
         strMsg +=`</div>`;
      
 
-        strMsg += `<div><span style='display: inline; font-weight: 700;'>    input parameters: `;
+        strMsg += `<div><span style='display: inline; font-style: italic;'>    input parameters: `;
         strMsg += `</span>`;
         strMsg += inputParams != Logger.DEFAULT ? inputParams.toString() : STR_LEN_ZERO;
         strMsg +=`</div>`;
   
 
-        strMsg += `<div><span style='display: inline; font-weight: 700;'>    output: `;
+        strMsg += `<div><span style='display: inline; font-style: italic;'>    output: `;
         strMsg += `</span>`;
         strMsg += outputRet != Logger.DEFAULT ? outputRet.toString() : STR_LEN_ZERO;
         strMsg +=`</div>`;
