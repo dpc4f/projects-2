@@ -108,21 +108,19 @@ export function toggleFullScreen() {
 
 // 1. Helper function to check actual internet access
 // async 
-export function isNetworkThrough() {
+export async function isNetworkThrough() {
     // Quick check: If the browser says we are offline, we are definitely offline
-    // if (!navigator.onLine) {
-    //     return false;
-    // }
-
-    return navigator.onLine;
+    if (!navigator.onLine) {
+        return false;
+    }
 
     try {
         // Perform a lightweight 'HEAD' request to avoid downloading data
         // Use a cache-busting timestamp so the browser doesn't give a false positive from cache
-        // const response = await fetch('/favicon.ico', {
-        //     method: 'HEAD',
-        //     cache: 'no-store'
-        // });
+        const response = await fetch('/favicon.ico', {
+            method: 'HEAD',
+            cache: 'no-store'
+        });
 
         // If the status is in the 200-299 range, the network is through
         return response.ok;
