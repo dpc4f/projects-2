@@ -152,6 +152,10 @@
             height: 100vh;
 
         }
+
+        #debger {
+            width:max-content;
+        }
     </style>
 </head>
 
@@ -187,20 +191,23 @@
         * // ->> done [use div tag instead]
         -->
 
-        <div class="note">
-            <div>khi sinh ra zero tuổi</div>
-            <div>được 1 tháng tuổi &lt;-- đầy tháng</div>
-            <div>sống trọn 12 tháng dc 1 tuổi &lt;-- thôi nôi</div>
-            <div>tính tuổi bằng phép trừ sau đó xem xét làm tròn</div>
-            <div>6 tuổi vào lớp 1
+            <div class="note">
+                <div>khi sinh ra zero tuổi</div>
+                <div>được 1 tháng tuổi &lt;-- đầy tháng</div>
+                <div>sống trọn 12 tháng dc 1 tuổi &lt;-- thôi nôi</div>
+                <div>tính tuổi bằng phép trừ sau đó xem xét làm tròn</div>
+                <div>6 tuổi vào lớp 1
+            </div>
         </div>
     </div>
+
     <div id="debger" class="debugger" hidden>
         <div id="logMsg">
 
         </div>
 
     </div>
+    
 
     <script>     
 
@@ -310,7 +317,7 @@
             let reUsed = await import ("./Re-used Components.js");
             Logger = reUsed.default;
             logger = Logger.getLogger();
-            Logger.ControlHandle = 'logMsg';
+            logger.ControlHandle = 'logMsg';
 
 
             sleep = reUsed.Sleep;
@@ -355,4 +362,6 @@
     </script>
 
 </body>
+
+
 </html>

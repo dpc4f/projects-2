@@ -272,19 +272,19 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
                         variables = Logger.DEFAULT, inputParams = Logger.DEFAULT, outputRet = Logger.DEFAULT, // debug
                         ...systemInfor /* system_log */) {
         switch (this.#logLevel) {
-            case LOG_INFOR:
-                Logger.#htmlString = logInfor(message);    
+            case Logger.Constants.LOG_INFOR:
+                Logger.#htmlString = this.logInfor(message);    
             break;
             
-            case LOG_VERBOSE:
+            case Logger.Constants.LOG_VERBOSE:
                 logVerbose(message);
                 break;
             
-            case LOG_DEBUG:
+            case Logger.Constants.LOG_DEBUG:
                 logDebug(message);
                 break;
             
-            case IN_DETAIL:
+            case Logger.Constants.IN_DETAIL:
                 break;
             
             default: // LOG_SYSTEM
@@ -292,7 +292,7 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         }
 
         // showLogInControl();
-        this.#ctrHandle.innerHTML += Logger.#htmlString;
+        document.getElementById(this.#ctrHandle).innerHTML += Logger.#htmlString;
     }
 
     // INFO
@@ -308,7 +308,7 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         let timeStamp = bTimeStamp ? this.#timeVal.formatTime(ZERO, true) : STR_LEN_ZERO;
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
 
-        let method = bCallerName ? (new Error()).stack?.split("\n")[2]?.trim().split(" ")[1] : null;
+        let method = bCallerName ? (new Error()).stack?.split("\n")[3]?.trim().split(" ")[1] : null;
         method = typeof bCallerName === 'string' ? bCallerName : method;
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
         
@@ -361,7 +361,7 @@ Object.freeze(Logger.DEFAULT);
 
 Logger.Constants = class {
 
-    static get INFO() {
+    static get INFOR() {
         return 0;
     }
 
