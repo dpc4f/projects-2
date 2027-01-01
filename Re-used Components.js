@@ -196,7 +196,7 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
      * 
      */
 
-    #logLevel = Logger.Constants.INFO;
+    #logLevel = Logger.Constants.INFOR;
     static #logger = null;
     #timeVal;
     static Initialized = null;
@@ -272,16 +272,18 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
                         variables = Logger.DEFAULT, inputParams = Logger.DEFAULT, outputRet = Logger.DEFAULT, // debug
                         ...systemInfor /* system_log */) {
         switch (this.#logLevel) {
-            case Logger.Constants.LOG_INFOR:
+            case Logger.Constants.INFOR:
                 Logger.#htmlString = this.logInfor(message);    
             break;
             
-            case Logger.Constants.LOG_VERBOSE:
+            case Logger.Constants.VERBOSE:
                 logVerbose(message);
                 break;
             
-            case Logger.Constants.LOG_DEBUG:
-                logDebug(message);
+            case Logger.Constants.DEBUG:
+                Logger.#htmlString = this.logDebug(message, functionName, timestamp,
+                                                    className, lineNumber, callStack,
+                                                    variables, inputParams, outputRet);
                 break;
             
             case Logger.Constants.IN_DETAIL:
@@ -292,7 +294,7 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         }
 
         // showLogInControl();
-        document.getElementById(this.#ctrHandle).innerHTML += Logger.#htmlString;
+        document.getElementById(this.#ctrHandle).innerHTML += Logger.#htmlString + `<br />`;
     }
 
     // INFO
@@ -330,7 +332,39 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
     //* DEBUG
     // ˚˚˚ method+class name; timestamp; variable(s) on the broad space; message(s)
     // 
-    logDebug(message, input = null, output = null, lineNumber = null, ...variables) {
+    logDebug(message, functionName = Logger.DEFAULT, timestamp = Logger.DEFAULT, //infor
+                        className = Logger.DEFAULT, lineNumber = Logger.DEFAULT, callStack = Logger.DEFAULT, // verbose
+                        variables = Logger.DEFAULT, inputParams = Logger.DEFAULT, outputRet = Logger.DEFAULT, // debug
+                        ) {
+
+        if (Logger.Initialized == false) {
+            this.initializeLogging();
+        }
+
+        let bTimeStamp = true;
+        let timeStamp = bTimeStamp ? this.#timeVal.formatTime(ZERO, true) : STR_LEN_ZERO;
+        let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
+
+        let bCallerName = true;
+        let method = bCallerName ? (new Error()).stack?.split("\n")[3]?.trim().split(" ")[1] : null;
+        method = typeof bCallerName === 'string' ? bCallerName : method;
+        strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
+
+        strMsg += className !== Logger.DEFAULT ?  '[' + className + ']' : STR_LEN_ZERO;
+
+        strMsg += lineNumber != Logger.DEFAULT ? '[' + lineNumber + ']' : STR_LEN_ZERO;
+
+        strMsg += inputParams != Logger.DEFAULT ? '[' + inputParams.toString() + ']' : STR_LEN_ZERO;
+
+        strMsg += outputRet != Logger.DEFAULT ? '[' + outputRet.toString() + ']' : STR_LEN_ZERO;
+        
+        strMsg = strMsg.trim();
+        while (strMsg.length < Logger.Constants.STANDARD_HEADER_LENGTH) {
+            strMsg += ' ';
+        }
+        
+        strMsg += message;
+        return strMsg;
 
     }
 

@@ -159,7 +159,7 @@
     </style>
 </head>
 
-<body allowfullscreen class="main-bckgrd-colo">
+<body allowfullscreen class="main-bckgrd-colo" onkeydown="detectF4()">
     <div class="container">
         <h1 class="center">Age Calculator</h1>
         <div>
@@ -211,8 +211,11 @@
 
     <script>     
 
-     
-    
+        function detectF4() {
+            if (event.code == 'F4')
+                toggleDebugger();
+        }
+
         function toggleDebugger() {
             debger.hidden = !debger.hidden;
         }
@@ -256,9 +259,12 @@
         }
 
         function calculateAge() {
+            logger.LogLevel = Logger.Constants.INFOR;
             logger.logginFullMessage('begin of the function calculateAge');
 
             const TDOB = document.getElementById('birthDate').value;
+
+            logger.logginFullMessage('birthDate: ' + TDOB);
         
             thisLife = new Life(TDOB);
             let retArray = thisLife.calculateAge();
@@ -274,6 +280,13 @@
             let residuce = retArray[2];
             let roundingYearsOld = retArray[3];
 
+            logger.LogLevel = Logger.Constants.DEBUG;
+            logger.logginFullMessage('call thisLife.calculateAge: ', Logger.DEFAULT, Logger.DEFAULT, 
+                                        Logger.DEFAULT, '282', Logger.DEFAULT, 
+                                        ['dayDiff', 'yearsOld', 'residuce', 'roundingYearsOld'], '', [dayDiff.toString(), yearsOld.toString(), residuce.toString()], 
+                                        null); 
+            
+            
             resultDiv.textContent = `You are ${ dayDiff.toLocaleString() } days old`;
             document.getElementById('reference').textContent = '~' + yearsOld + ' years old';
             document.getElementById('reference').textContent += '; the age is accurately ' + (residuce >= 70 
@@ -312,6 +325,7 @@
             target.appendChild(container);
         }
 
+        let logger;
         window.onload = async function() {
 
             let reUsed = await import ("./Re-used Components.js");
