@@ -202,6 +202,13 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
     static Initialized = null;
 
 
+    /***
+     * 
+     * pour full of information into the Logger
+     * depends on Log Level we have messages logged
+     * 
+     *     
+     */
 
 
     constructor() {
@@ -248,15 +255,34 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         return Logger.#logger;
     }
 
-    // exportText(message) {
-    //     let file = new File(this.#fName);
-    //     file.open("a"); // open file with write access
-    //     file.writeln(message);
-    //     file.close();
-    // }
+    static DEFAULT = 0
+
+    logginFullMessage(message, functionName = Logger.DEFAULT, timestamp = Logger.DEFAULT, //infor
+                        className = Logger.DEFAULT, lineNumber = Logger.DEFAULT, callStack = Logger.DEFAULT, // verbose
+                        variables = Logger.DEFAULT, inputParams = Logger.DEFAULT, outputRet = Logger.DEFAULT, // debug
+                        ...systemInfor /* system_log */) {
+        switch (logLevel) {
+            case LOG_INFOR:
+                logInfor(message);    
+            break;
+            
+            case LOG_VERBOSE:
+                break;
+            
+            case LOG_DEBUG: 
+                break;
+            
+            case IN_DETAIL:
+                break;
+            
+            default: // LOG_SYSTEM
+                break;
+        }
+    }
 
     // INFO
-    // *  ˚˚˚ function name (caller's name); timestamp; message
+    // ˚˚˚ function name (caller's name); timestamp; message
+    //
     logInfor(message, bCallerName = true) {   
         
         if (Logger.Initialized == false) {
@@ -281,29 +307,28 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
     }
 
     //VERBOSE
-    // *  ˚˚˚ method name; class name; timestamp; message(s)
+    // ˚˚˚ method name; class name; timestamp; message(s)
     logVerbose(message, className = null, ...variables) {
 
     }
 
     //* DEBUG
-    // *  ˚˚˚ method+class name; timestamp; variable(s) on the broad space; message(s)
-     * 
+    // ˚˚˚ method+class name; timestamp; variable(s) on the broad space; message(s)
     // 
     logDebug(message, input = null, output = null, lineNumber = null, ...variables) {
 
     }
 
     //* IN_DETAIL
-    // *  ˚˚˚ method+class name; timestamp; variable(s) on broad; call-stack on deep space; message(s)
-    // * 
+    // ˚˚˚ method+class name; timestamp; variable(s) on broad; call-stack on deep space; message(s)
+    //
     logInDetail(message, listOfVariables, ...callstacks) {
 
     }
      
     //* SYSTEM_LOG
-    // *  ˚˚˚ browers; OS infor; weather conditions; user accounts; ...
-    // *
+    // ˚˚˚ browers; OS infor; weather conditions; user accounts; ...
+    //
     logSystem(message, bTimeStamp, className, method, browser, version, input, output, lineNumber, ...variables) { 
         
         /***
