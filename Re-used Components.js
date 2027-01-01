@@ -335,7 +335,7 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
     // ˚˚˚ method+class name; timestamp; variable(s) on the broad space; message(s)
     // 
     logDebug(message, functionName = Logger.DEFAULT, timestamp = Logger.DEFAULT, //infor
-                        className = Logger.DEFAULT, lineNumber = Logger.DEFAULT, callStack = Logger.DEFAULT, // verbose
+                        className = Logger.DEFAULT, lineNo = Logger.DEFAULT, callStack = Logger.DEFAULT, // verbose
                         variables = Logger.DEFAULT, inputParams = Logger.DEFAULT, outputRet = Logger.DEFAULT, // debug
                         ) {
 
@@ -348,7 +348,9 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
         let strMsg = bTimeStamp ? '[' + timeStamp + ']' : STR_LEN_ZERO;
 
         let bCallerName = true;
-        let method = bCallerName ? (new Error()).stack?.split("\n")[3]?.trim().split(" ")[1] : null;
+        let err = new Error();
+        let lineNo = err.lineNumber;
+        let method = bCallerName ? err.stack?.split("\n")[3]?.trim().split(" ")[1] : null;
         method = typeof bCallerName === 'string' ? bCallerName : method;
         strMsg += method ? '[' + method + ']' : STR_LEN_ZERO;
         strMsg += className !== Logger.DEFAULT ?  '[' + className + ']' : STR_LEN_ZERO;
@@ -357,7 +359,7 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
 
         strMsg += `<div><span style='display: inline; font-style: italic;'>    line number: `;
         strMsg += `</span>`;
-        strMsg += lineNumber != Logger.DEFAULT ? lineNumber : STR_LEN_ZERO;
+        strMsg += lineNumber != Logger.DEFAULT ? lineNo : STR_LEN_ZERO;
         strMsg +=`</div>`;
       
 
