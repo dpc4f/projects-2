@@ -354,6 +354,8 @@ export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms))
 
         strMsg += lineNumber != Logger.DEFAULT ? '[' + lineNumber + ']' : STR_LEN_ZERO;
 
+        strMsg += variables != Logger.DEFAULT ? '[' + variables.toString() + ']' : STR_LEN_ZERO;
+
         strMsg += inputParams != Logger.DEFAULT ? '[' + inputParams.toString() + ']' : STR_LEN_ZERO;
 
         strMsg += outputRet != Logger.DEFAULT ? '[' + outputRet.toString() + ']' : STR_LEN_ZERO;
