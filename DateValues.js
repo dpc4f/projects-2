@@ -692,15 +692,14 @@ export default class DateValues {
         try {
             this.#bDateMeasured = false;
 
+            /***
+             * [; nr] call API to check networking b4 requesting time
+             * 
+             */ // --> done
             const bNetworkGood = await isNetworkThrough();
             if (!bNetworkGood) {    
                 throw new Error('Network is having issue(s)');
             }
-
-            /***
-             * [; nr] call API to check networking b4 requesting time
-             * 
-             */
 
             const response = await fetch('http://localhost:8080/api/TimeRequester');
             if (!response.ok) {

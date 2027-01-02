@@ -163,7 +163,7 @@ static SOLE_DATE_LUNAR_CALENDAR = [
          * else (it is == 14) the day is the full moon day
          * 
          * cache the result so that we won't have to query the API each time the calendar is re-drawn
-         *
+         * we'll follow the convention, if drop 1 day of the set { 14; 15; 16 } <-- drop 14 'N' we will have { 15; 16 }
          *
          * 
          */
