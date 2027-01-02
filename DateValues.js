@@ -151,6 +151,22 @@ export default class DateValues {
         });
     }
 
+    static isValidGregorianString(gregorianDOB) {
+
+        // alert('come here')
+
+        if (gregorianDOB.trim().split(' ').length < 3) return [false, []];
+
+        // alert('come here - 1')
+
+        const date = new Date(gregorianDOB);
+        if (typeof date === 'string' && date.indexOf('Invalid') >= 0) return [false, []];
+
+        // alert('come here - 2')
+
+        return [true, [DateValues.getYearNumberOnly(date), date.getMonth(), date.getDate()]];
+    }
+
     isValidGregorianValues(mtLocation, yrNo, dtIndex) {
         let theCUInValidation = null;
         let ret = false;

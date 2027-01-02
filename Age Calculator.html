@@ -247,14 +247,12 @@
             logger.LogLevel = Logger.Constants.INFOR;
             logger.logginFullMessage(gregorianDOB);
             
-            const date = new Date(gregorianDOB);
-            if (isNaN(date.getTime())) return;
+            let [ret, [year, month, day]] = DateValues.isValidGregorianString(gregorianDOB);            
+            if (ret == false) return;
 
-            let month = date.getMonth();
-            let day = date.getDate();
-            let year = DateValues.getYearNumberOnly(date);
+            logger.logginFullMessage(year.toString() + '-' + month.toString() + '-' + day.toString());
+            
             let checkbox = document.getElementById('injectedCheckbox');
-
             if (month == 10 && (day == 27 || day == 28) && year == 1982) {
                 checkbox.checked = true;
                 checkbox.disabled = false;
@@ -295,7 +293,8 @@
             logger.LogLevel = Logger.Constants.DEBUG;
             logger.logginFullMessage('call thisLife.calculateAge: ', Logger.DEFAULT, Logger.DEFAULT, 
                                         Logger.DEFAULT, '283', Logger.DEFAULT, 
-                                        ['dayDiff', 'yearsOld', 'residuce', 'roundingYearsOld'], Logger.DEFAULT, [dayDiff.toString(), yearsOld.toString(), residuce.toString(), roundingYearsOld.toString()] 
+                                        ['dayDiff', 'yearsOld', 'residuce', 'roundingYearsOld'], Logger.DEFAULT, 
+                                        [dayDiff.toString(), yearsOld.toString(), residuce.toString(), roundingYearsOld.toString()] 
                                     ); 
             
             
