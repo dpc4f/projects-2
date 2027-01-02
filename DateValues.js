@@ -692,6 +692,11 @@ export default class DateValues {
         try {
             this.#bDateMeasured = false;
 
+            if (isNetworkThrough() == false) {
+                throw new Error('Network is having issue(s)');
+                
+            }
+
             /***
              * [; nr] call API to check networking b4 requesting time
              * 
@@ -736,6 +741,7 @@ export default class DateValues {
 
             // This catches the "Failed to fetch" error gracefully
             // console.error('Network error or CORS issue occurred:', error);
+            this.#logger.logInfor(error.toString());
             this.#logger.logInfor('Error!! Use the day of current_year as a replacement ...');
 
         } finally {
