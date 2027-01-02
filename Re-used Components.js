@@ -96,7 +96,7 @@ let bFullScreen = true;
  */ // --> done [use the existing method naming convention]
 
 
-export function toggleFullScreen() {
+export async function toggleFullScreen() {
     try {
         fullScreenZoom(bFullScreen);
         bFullScreen = !bFullScreen;
@@ -108,9 +108,10 @@ export function toggleFullScreen() {
 
 // 1. Helper function to check actual internet access
 // async 
-export async function isNetworkThrough() {
+async function isNetworkThrough() {
     // Quick check: If the browser says we are offline, we are definitely offline
-    if (!navigator.onLine) {
+    const online = navigator.onLine;
+    if (!online) {
         return false;
     }
 
@@ -129,6 +130,9 @@ export async function isNetworkThrough() {
         return false;
     }
 }
+
+export { isNetworkThrough };
+
 
 // 2. Application Logic: Using the check before your actual fetch
 // async function loadData() {
@@ -150,10 +154,9 @@ export async function isNetworkThrough() {
 //         console.error("Fetch execution failed:", err);
 //     }
 // }
+const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
 
-export const Sleep = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
-
-
+export { Sleep };
 
 
 /***

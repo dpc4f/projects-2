@@ -692,9 +692,9 @@ export default class DateValues {
         try {
             this.#bDateMeasured = false;
 
-            if (isNetworkThrough() == false) {
+            const bNetworkGood = await isNetworkThrough();
+            if (!bNetworkGood) {    
                 throw new Error('Network is having issue(s)');
-                
             }
 
             /***
