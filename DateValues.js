@@ -683,7 +683,7 @@ export default class DateValues {
         this.#logger.logInfor("timeTheDay gets called");
 
         /***
-         * [; nr] fix a bug on this fetch() funtion
+         * [; nr] fix a bug on this fetch() function
          * 
          */ // --> done
 
